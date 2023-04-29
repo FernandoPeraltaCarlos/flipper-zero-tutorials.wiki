@@ -229,9 +229,13 @@ view_dispatcher_send_custom_event(view_dispatcher, event_id);
 ```
 
 ### Navigation events
+If the View's previous_callback is not set, or returns VIEW_IGNORE, then the navigation_event_callback will be invoked.  If navigation_event_callback returns false, then the view_dispatcher_stop will be invoked.
+
 ```c
 bool my_view_dispatcher_navigation_event_callback(void* context) {
-  return false;
+  // Return true if you handled the event, or if you want to ignore the event.
+  // Only return false if you want the ViewDispatcher to stop.
+  return true; 
 }
 view_dispatcher_set_navigation_event_callback(view_dispatcher, my_view_dispatcher_navigation_event_callback);
 ```
