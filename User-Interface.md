@@ -11,7 +11,7 @@ Import the gui header file, which will import view_port, canvas. NOTE: This will
 #include <gui/gui.h>
 ```
 
-Define a callback function to get invoked for drawing.  You can name the function anything. In this example, we use "my_draw_callback".  Typically, your callback will render on the [Canvas](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Canvas).
+Define a callback function to get invoked for drawing.  You can name the function anything. In this example, we use "my_draw_callback".  Typically, your callback will render on the [Canvas](#canvas).
 ```c
 static void my_draw_callback(Canvas* canvas, void* context) {
   // TODO: If we need the context, cast the context to the correct type.
