@@ -64,4 +64,20 @@ view_port_free(view_port);
 - TODO: RESEARCH: I have only used default ViewPort orientation. Need to try ViewPortOrientationHorizontalFlip, ViewPortOrientationVertical, and ViewPortOrientationVerticalFlip.
 
 # Canvas
-The Canvas is an object for drawing on the display.  
+The Canvas is an object for drawing on the LCD monochrome display (128x64).  Depending on the orientation, the display may be a 64x128.  Methods are exposed to get the canvas_width and canvas_height of a canvas.  Typically, your drawing callback is invoked with a Canvas object that you can use to draw on.
+
+## Key concepts
+You can clear the canvas buffer.
+```c
+canvas_clear(canvas)
+```
+
+You can set the color.  The choices are ColorWhite, ColorBlack and ColorXOR.  If you use XOR then drawing will invert the existing pixels state (Black->White, White->Black).
+```c
+canvas_set_color(canvas, ColorWhite);
+```
+
+You can set the font.  The choices are FontPrimary, FontSecondary, FontKeyboard and FontBigNumbers.
+```c
+canvas_set_font(canvas, FontPrimary);
+```
