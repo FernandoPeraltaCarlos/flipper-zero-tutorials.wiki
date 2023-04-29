@@ -327,7 +327,7 @@ view_free(view);
 
 ## Advanced Topics
 ### Previous callback
-A navigation callback method that will get invoked when the Back button is pressed.  This method should return the view id that matches one of the ids registered in the ViewDispatcher.  You can use VIEW_NONE to hide the view_port and VIEW_IGNORE to ignore the request.  The context is the object specified by ```view_set_context(view, context);```
+The navigation callback method will get invoked when the Back button is pressed.  This method should return the view id that matches one of the identifiers registered in the ViewDispatcher.  You can use VIEW_NONE to hide the view_port and VIEW_IGNORE to ignore the request.  The context passed to the callback is the object specified in ```view_set_context(view, context);```
 
 Create the callback method that will get invoked when the Back button is pressed.  
 ```c
