@@ -176,12 +176,19 @@ Add the [View](#view) to your view dispatcher using the custom id.  See the [Vie
 view_dispatcher_add_view(view_dispatcher, MyDemoViewId, view);
 ```
 
+Attach the view dispatcher to the GUI.
+```c
+Gui* gui = furi_record_open(RECORD_GUI);
+view_dispatcher_attach_to_gui(view_dispatcher, gui, ViewDispatcherTypeFullscreen);
+```
+
 When your application is done, you should disable the free the resources you allocated.
 ```c
 view_dispatcher_remove_view(view_dispatcher, MyDemoViewId);
 view_free_model(view); // If your view allocated a model, you should free it.
 view_free(view);
 view_dispatcher_free(view_dispatcher);
+furi_record_close(RECORD_GUI);
 ```
 
 # View
