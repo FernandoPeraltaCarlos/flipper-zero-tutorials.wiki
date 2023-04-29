@@ -265,6 +265,8 @@ A View is the objects that are added to the [ViewDispatcher](#viewdispatcher) an
 
 In a View, a custom callback can be set which is invoked by the view_dispatcher_send_custom_event method.  A previous callback can be set, which gets invoked when the Back button is pressed.  If the previous callback returns a view id (that was previously registered with the ViewDispatcher) then the navigation is changed to view associated with that id.  There are also enter/exit callbacks that can be registered to know when a View is switched to/or away from.
 
+You can use the View* that is returned from the [Modules](#modules) _get_view(...)
+
 ## Key concepts
 Import the view header file, which will import canvas, input/input.h, and a few other headers.
 ```c
@@ -323,6 +325,9 @@ When your application is done, you should free the resources you allocated.
 view_free(view);
 ```
 
+
+# Modules
+Modules are found in the applications/services/gui/modules folder.  For a list of all of the modules available in applications/services/gui, please see [A Visual Guide to Flipper Zero GUI Components](https://brodan.biz/blog/a-visual-guide-to-flipper-zero-gui-components/) over on brodan.biz/blog.
 
 
 # SceneManager
