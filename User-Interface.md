@@ -211,6 +211,35 @@ view_dispatcher_free(view_dispatcher);
 furi_record_close(RECORD_GUI);
 ```
 
+## Advanced Topics
+### Custom events
+```c
+bool my_view_dispatcher_custom_event_callback(void* context, uint32_t event) {
+  return false;
+}
+view_dispatcher_set_custom_event_callback(view_dispatcher, my_view_dispatcher_custom_event_callback);
+
+uint32_t event_id = 42; // Send a custom event of 42 to the custom_event_callback.
+view_dispatcher_send_custom_event(view_dispatcher, event_id);
+```
+
+### Navigation events
+```c
+bool my_view_dispatcher_navigation_event_callback(void* context) {
+  return false;
+}
+view_dispatcher_set_navigation_event_callback(view_dispatcher, my_view_dispatcher_navigation_event_callback);
+```
+
+### Tick events
+The Tick event callback will get invoked whenever the ViewDispatcher did not have any events in its queue for the tick_period.
+
+```c
+void my_view_dispatcher_tick_event_callback(void* context) {
+}
+uint32_t tick_period = 1000; // How long is a tick?
+view_dispatcher_set_tick_event_callback(view_dispatcher, my_view_dispatcher_tick_event_callback, tick_period);
+```
 
 
 # View
