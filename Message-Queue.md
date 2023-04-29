@@ -17,9 +17,10 @@ typedef struct {
 } MyEvent;
 ```
 
-Allocate a queue.
+Allocate a queue.  The capacity of the queue (first parameter to furi_message_queue_alloc) mostly depends on how often you are dequeuing messages.  Typically, applications use sizes around 8, but 16 and 32 are also used in various examples.  The subghz_chat application uses 80, which is the largest I've seen so far. 
 ```c
 FuriMessageQueue* queue = furi_message_queue_alloc(8, sizeof(MyEvent));
+// if the allocation fails, then queue will be set to NULL (so you cannot use it & should probably just exit the app.)
 ```
 
 In one of your callback routines, queue a message.
