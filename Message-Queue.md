@@ -1,11 +1,15 @@
 The FuriMessageQueue is typically used in an application for communicating events.
 
-
+# Key concepts
+Create an enumeration of event types that you want to be able to queue. 
 ```c
 typedef enum {
     MyEventTypeKey,
 } MyEventType;
+```
 
+Create a structure with the event type and the associated data.
+```c
 typedef struct {
     MyEventType type; // The reason for this event.
     InputEvent input; // This data is specific to keypress data.
