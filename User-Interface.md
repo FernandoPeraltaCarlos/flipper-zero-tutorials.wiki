@@ -205,7 +205,6 @@ view_dispatcher_stop(view_dispatcher);
 When your application is done, you should disable the free the resources you allocated.
 ```c
 view_dispatcher_remove_view(view_dispatcher, MyDemoViewId);
-view_free_model(view); // If your view allocated a model, you should free it.
 view_free(view);
 view_dispatcher_free(view_dispatcher);
 furi_record_close(RECORD_GUI);
@@ -257,6 +256,11 @@ view_dispatcher_set_tick_event_callback(view_dispatcher, my_view_dispatcher_tick
 - Create sample that only uses ViewDispatcher.
 
 # View
+A View is the objects that are added to the [ViewDispatcher](#viewdispatcher) and referenced later in the ViewDispatcher by id.  A View is similar to a ViewPort, in that callbacks can be set for draw and input (view_set_draw_callback and view_set_input_callback), but there are a lot more callbacks that can also be registered with a View.  There are many Gui modules for various tasks, like input, file dialogs, menus, etc. and each of them have a View associated with the module (typically *module_name*_get_view(module) is the function that returns the View).
+
+In a View, a custom callback can be set which is invoked by the view_dispatcher_send_custom_event method.  A previous callback can be set, which gets invoked when the Back button is pressed.  If the previous callback returns a view id (that was previously registered with the ViewDispatcher) then the navigation is changed to view associated with that id.  There are also enter/exit callbacks that can be registered to know when a View is switched to/or away from.
+
+## Key concepts
 
 
 # SceneManager
