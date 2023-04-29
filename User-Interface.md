@@ -134,3 +134,11 @@ uint8_t x2 = 30;
 uint8_t y2 = 25;
 canvas_draw_line(canvas, x1, y1, x2, y2);
 ```
+
+Draws a circle at (x,y) with radius r.
+```c
+uint8_t x = 63;
+uint8_t y = 20;
+uint8_t r = 10;
+canvas_draw_circle(canvas, x, y, r);
+```
