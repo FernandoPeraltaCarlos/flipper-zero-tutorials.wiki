@@ -213,9 +213,14 @@ furi_record_close(RECORD_GUI);
 
 ## Advanced Topics
 ### Custom events
+view_dispatcher_send_custom_event can be used to send an event_id to the registered custom_event_callback method.  The view_dispatcher_send_custom_event will queue the event using the ViewDispatcher's queue.  The event will first be passed to the View's custom_callback handler, but it that returns false then the ViewDispatcher custom_event_callback will be invoked.
+
 ```c
 bool my_view_dispatcher_custom_event_callback(void* context, uint32_t event) {
-  return false;
+  // NOTE: The return value is not currently used by the ViewDispatcher,
+  // however I recommend returning true if you handled the event and false
+  // if it is still unhandled, since the API may change in the future.
+  return true; 
 }
 view_dispatcher_set_custom_event_callback(view_dispatcher, my_view_dispatcher_custom_event_callback);
 
