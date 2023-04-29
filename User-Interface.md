@@ -249,9 +249,12 @@ void my_view_dispatcher_tick_event_callback(void* context) {
 uint32_t tick_period = 1000; // See TODO section below.
 view_dispatcher_set_tick_event_callback(view_dispatcher, my_view_dispatcher_tick_event_callback, tick_period);
 ```
+## Sample
+- See TODO section below.
 
-### TODO
+## TODO
 - How long is a tick?
+- Create sample that only uses ViewDispatcher.
 
 # View
 
