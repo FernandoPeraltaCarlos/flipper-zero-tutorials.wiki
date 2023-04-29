@@ -166,7 +166,8 @@ view_dispatcher_enable_queue(view_dispatcher);
 Create an enum of view identifiers.
 ```c
 typedef enum {
-  MyDemoViewId
+  MyDemoViewId,
+  MyOtherDemoViewId,
 } MyViewIds;
 ```
 
@@ -174,12 +175,31 @@ Add the [View](#view) to your view dispatcher using the custom id.  See the [Vie
 ```c
 // View* view = replace_with_function_to_get_a_view_object(); // Get a populated View* object.
 view_dispatcher_add_view(view_dispatcher, MyDemoViewId, view);
+
+// view = replace_with_function_to_get_another_view_object(); // Get a populated View* object.
+view_dispatcher_add_view(view_dispatcher, MyOtherDemoViewId, view);
 ```
 
 Attach the view dispatcher to the GUI.
 ```c
 Gui* gui = furi_record_open(RECORD_GUI);
 view_dispatcher_attach_to_gui(view_dispatcher, gui, ViewDispatcherTypeFullscreen);
+```
+
+Switch to one of the registered views and start running the dispatcher.
+```c
+view_dispatcher_switch_to_view(view_dispatcher, MyDemoViewId);
+view_dispatcher_run(view_dispatcher);
+```
+
+In your callback code: switch to a different view when something interesting happens.
+```c
+view_dispatcher_switch_to_view(view_dispatcher, MyOtherDemoViewId);
+```
+
+In your callback code: stop view needed.
+```c
+view_dispatcher_stop(view_dispatcher);
 ```
 
 When your application is done, you should disable the free the resources you allocated.
@@ -190,5 +210,7 @@ view_free(view);
 view_dispatcher_free(view_dispatcher);
 furi_record_close(RECORD_GUI);
 ```
+
+
 
 # View
