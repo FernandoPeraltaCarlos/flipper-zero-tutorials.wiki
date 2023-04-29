@@ -252,3 +252,6 @@ view_dispatcher_set_tick_event_callback(view_dispatcher, my_view_dispatcher_tick
 
 
 # View
+
+
+# SceneManager
