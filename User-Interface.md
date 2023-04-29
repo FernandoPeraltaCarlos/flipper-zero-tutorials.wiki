@@ -332,23 +332,25 @@ Modules are found in the applications/services/gui/modules folder.  For a list o
 ## Key concepts
 Modules typically expose three core methods:
 
+- Allocate the module.
 ```c
-// Allocates a module.
 Modulename* module = modulename_alloc();
+```
 
-// Return the view associated with the module.
+- Get View* associated with the module.
+```c
 View* view = modulename_get_view(module);
+```
 
-// Free the module when our program exits.
+- Free the module when our program exits.
+```c
 modulename_free(module);
 ```
 
 For example, the Loading module:
 ```c
-// Allocates a module.
 Loading* module = loading_alloc();
 View* view = loading_get_view(module);
-
 // Free the module when our program exits.
 loading_free(module);
 ```
