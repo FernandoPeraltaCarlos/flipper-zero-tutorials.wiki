@@ -1,4 +1,6 @@
-The FuriMessageQueue is typically used in an application for communicating events.
+The FuriMessageQueue is typically used in an application for communicating events.  In your callback routine you will _put items into the queue and in your processing routine you will _get items from the queue.  Items are processed in First-In-First-Out (FIFO) order.
+
+Once you _put an item into the queue, the next line of your code will run -- which allows for a non-blocking coding pattern.  However, if the queue is full, then your _put statement will block for up to the duration specified.  If you have a value other than FuriWaitForever, you should check the return status to see if it is FuriStatusOk (or something else) if you care to handle timeouts, etc.
 
 # Key concepts
 Create an enumeration of event types that you want to be able to queue. 
