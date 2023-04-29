@@ -157,6 +157,11 @@ canvas_draw_icon(canvas, x, y, icon);
 The view dispatcher is used for applications that want multiple [View](#view) objects. The application can easily switch between views.  Views are registered with an id, and then the dispatcher can switch between the views. If the back button is pressed and the view does not return true from the input callback, then the view's navigation callback is used to determine the view id to switch to.
 
 ## Key concepts
+Import the view_dispatcher header file, which will import view, gui, and scene_manager.  NOTE: the gui header file, will import view_port, canvas, which will also end up importing input/input.h, furi_hal_resources.h, furi.h and a few other headers.
+```c
+#include <gui/view_dispatcher.h>
+```
+
 Allocate a ViewDispatcher and enable its queue.
 ```c
 ViewDispatcher* view_dispatcher = view_dispatcher_alloc();
@@ -261,6 +266,63 @@ A View is the objects that are added to the [ViewDispatcher](#viewdispatcher) an
 In a View, a custom callback can be set which is invoked by the view_dispatcher_send_custom_event method.  A previous callback can be set, which gets invoked when the Back button is pressed.  If the previous callback returns a view id (that was previously registered with the ViewDispatcher) then the navigation is changed to view associated with that id.  There are also enter/exit callbacks that can be registered to know when a View is switched to/or away from.
 
 ## Key concepts
+Import the view header file, which will import canvas, input/input.h, and a few other headers.
+```c
+#include <gui/view.h>
+```
+
+Define a callback function to get invoked for drawing.  You can name the function anything. In this example, we use "my_draw_callback".  Typically, your callback will render on the [Canvas](#canvas).
+```c
+static void my_draw_callback(Canvas* canvas, void* model) {
+  // TODO: If we need the model, cast the model to the correct type.
+  // TODO: Render something on the canvas.
+}
+```
+
+Define a callback function to get invoked for input.  You can name the function anything.  In this example, we use "my_input_callback".  Typically, your callback will _put messages in the [MessageQueue](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Message-Queue) to be processed by your application.
+```c
+static void my_input_callback(InputEvent* input_event, void* context) {
+  // TODO: queue an input event 
+}
+```
+
+Allocate the View using the view_alloc method.
+```c
+View* view = view_alloc();
+```
+
+Create a model structure to hold your View's data.
+```c
+typedef struct MyModel {
+  FuriString* buffer;
+  uint32_t counter;  
+} MyModel;
+```
+
+Allocate a model. If the model is all atomic types and partial update is okay use ViewModelTypeLockFree, otherwise use ViewModelTypeLocking to have the model guarded by a mutex.  The model is a void*, so you need to specify the sizeof your model struct.
+```c
+view_allocate_model(view, ViewModelTypeLockFree, sizeof(MyModel));
+```
+
+Register our draw callback.
+```c
+// The callback will be invoked with the model, if it was allocated.
+view_set_draw_callback(view_port, my_draw_callback);
+```
+
+Register our input callback and context.
+```c
+// Set context to whatever context you want when input callback gets invoked.
+void* context = NULL; 
+view_set_context(view_port, context);
+view_set_input_callback(view_port, my_input_callback);
+```
+
+When your application is done, you should free the resources you allocated.
+```c
+view_free(view);
+```
+
 
 
 # SceneManager
