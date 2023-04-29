@@ -154,6 +154,34 @@ canvas_draw_icon(canvas, x, y, icon);
 ```
 
 # ViewDispatcher
-The view dispatcher is used to manage views.
+The view dispatcher is used for applications that want multiple [View](#view) objects. The application can easily switch between views.  Views are registered with an id, and then the dispatcher can switch between the views. If the back button is pressed and the view does not return true from the input callback, then the view's navigation callback is used to determine the view id to switch to.
+
+## Key concepts
+Allocate a ViewDispatcher and enable its queue.
+```c
+ViewDispatcher* view_dispatcher = view_dispatcher_alloc();
+view_dispatcher_enable_queue(view_dispatcher);
+```
+
+Create an enum of view identifiers.
+```c
+typedef enum {
+  MyDemoViewId
+} MyViewIds;
+```
+
+Add the [View](#view) to your view dispatcher using the custom id.  See the [View](#view) section for more information on how to create a populated View object.
+```c
+// View* view = replace_with_function_to_get_a_view_object(); // Get a populated View* object.
+view_dispatcher_add_view(view_dispatcher, MyDemoViewId, view);
+```
+
+When your application is done, you should disable the free the resources you allocated.
+```c
+view_dispatcher_remove_view(view_dispatcher, MyDemoViewId);
+view_free_model(view); // If your view allocated a model, you should free it.
+view_free(view);
+view_dispatcher_free(view_dispatcher);
+```
 
 # View
