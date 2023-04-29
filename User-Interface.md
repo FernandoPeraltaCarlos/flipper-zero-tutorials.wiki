@@ -143,7 +143,7 @@ uint8_t r = 10;
 canvas_draw_circle(canvas, x, y, r);
 ```
 
-Draws an icon.  MyImage_96x59.png is in the folder specified in the fap_icon_assets property of the application.fam file. 
+Draws an icon.  In this example, the file MyImage_96x59.png is in the folder specified in the fap_icon_assets property of the application.fam file. 
 ```c
 Icon* icon = &I_MyImage_96x59;
 canvas_draw_icon(canvas, x, y, icon);
