@@ -2,6 +2,9 @@ The FuriMessageQueue is typically used in an application for communicating event
 
 Once you _put an item into the queue, the next line of your code will run -- which allows for a non-blocking coding pattern.  However, if the queue is full, then your _put statement will block for up to the duration specified.  If you have a value other than FuriWaitForever, you should check the return status to see if it is FuriStatusOk (or something else) if you care to handle timeouts, etc.
 
+In your processing code you _get an item from the queue.  This call will block if the queue is empty for up to the duration specified.  If you have a value other than FuriWaitForever, you should check the return status to see if it is FuriStatusOk (or something else) if you care to handle timeouts, etc.
+
+
 # Key concepts
 Create an enumeration of event types that you want to be able to queue. 
 ```c
@@ -43,6 +46,9 @@ bool keep_processing = true;
 while (keep_processing) {
    if(furi_message_queue_get(queue, &event, FuriWaitForever) == FuriStatusOk) {
       // Process the event, set keep_processing to false if this is the done event.
+   } else {
+      // We failed to get a message from a queue when timeout was FuriWaitForever!
+      keep_processing = false;
    }
 }
 ```
