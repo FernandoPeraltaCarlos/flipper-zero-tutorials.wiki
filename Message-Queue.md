@@ -24,9 +24,10 @@ FuriMessageQueue* queue = furi_message_queue_alloc(8, sizeof(MyEvent));
 
 In one of your callback routines, queue a message.
 ```c
-// For example, an input_callback has "InputEvent* input_event" as the first parameter and a context as the second parameter.
-// Typically, from the context you are able to access the queue object.  This is accomplished by 
-// having FuriMessageQueue as the callback context, or storing the queue as a property in your context.
+// For example, an input_callback has "InputEvent* input_event" as the first parameter and 
+// a context as the second parameter. Typically, from the context you are able to access 
+// the queue object.  This is accomplished by having FuriMessageQueue as the callback context, 
+// or storing the queue as a property in your context.
 MyEvent event = {.type = MyEventTypeKey, .input = *input_event};
 furi_message_queue_put(queue, &event, FuriWaitForever);
 ```
