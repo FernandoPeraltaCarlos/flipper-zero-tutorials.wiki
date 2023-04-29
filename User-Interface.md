@@ -325,6 +325,19 @@ When your application is done, you should free the resources you allocated.
 view_free(view);
 ```
 
+## Advanced Topics
+### Previous callback
+### Enter callback
+### Exit callback
+### With view model
+### Update callback w/context
+### Custom callback
+### Set orientation
+### Get model
+### Commit model
+
+## TODO
+- Write about all of the advanced topics.
 
 # Modules
 Modules are found in the applications/services/gui/modules folder.  For a list of all of the modules available in applications/services/gui, please see [A Visual Guide to Flipper Zero GUI Components](https://brodan.biz/blog/a-visual-guide-to-flipper-zero-gui-components/) over on brodan.biz/blog.
