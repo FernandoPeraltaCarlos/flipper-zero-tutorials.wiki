@@ -67,17 +67,34 @@ view_port_free(view_port);
 The Canvas is an object for drawing on the LCD monochrome display (128x64).  Depending on the orientation, the display may be a 64x128.  Methods are exposed to get the canvas_width and canvas_height of a canvas.  Typically, your drawing callback is invoked with a Canvas object that you can use to draw on.
 
 ## Key concepts
-You can clear the canvas buffer.
+Clear the canvas buffer, so the display memory is in the reset state.
 ```c
 canvas_clear(canvas)
 ```
 
-You can set the color.  The choices are ColorWhite, ColorBlack and ColorXOR.  If you use XOR then drawing will invert the existing pixels state (Black->White, White->Black).
+Set the color used for drawing.  The choices are ColorWhite, ColorBlack and ColorXOR.  If you use XOR then drawing will invert the existing pixels state (Black->White, White->Black).
 ```c
 canvas_set_color(canvas, ColorWhite);
 ```
 
-You can set the font.  The choices are FontPrimary, FontSecondary, FontKeyboard and FontBigNumbers.
+Set the font used for drawing strings.  The choices are FontPrimary, FontSecondary, FontKeyboard and FontBigNumbers.
 ```c
 canvas_set_font(canvas, FontPrimary);
 ```
+
+Draw a string using the current font (Left/bottom aligned).  NOTE: The message is a cstr (e.g. a pointer to a null-terminated array of char). If you have a FuriString, you can call furi_string_get_cstr(furiString) to get the cstr.
+```
+uint8_t x = 30;
+uint8_t y = 10;
+char* message = "hello";
+canvas_draw_str(canvas, x, y, message);
+```
+
+Draw an aligned string using the current font.  NOTE: The message is a cstr (e.g. a pointer to a null-terminated array of char). If you have a FuriString, you can call furi_string_get_cstr(furiString) to get the cstr.  Horizontal values are AlignLeft, AlignRight & AlignCenter.  Vertical values are AlignBottom, AlignTop & AlignCenter.
+```
+uint8_t x = 30;
+uint8_t y = 10;
+char* message = "hello";
+canvas_draw_str(canvas, x, y, AlignLeft, AlignBottom, message);
+```
+
