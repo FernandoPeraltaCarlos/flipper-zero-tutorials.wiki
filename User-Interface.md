@@ -83,7 +83,7 @@ canvas_set_font(canvas, FontPrimary);
 ```
 
 Draw a string using the current font (Left/bottom aligned).  NOTE: The message is a cstr (e.g. a pointer to a null-terminated array of char). If you have a FuriString, you can call furi_string_get_cstr(furiString) to get the cstr.
-```
+```c
 uint8_t x = 30;
 uint8_t y = 10;
 char* message = "hello";
@@ -91,10 +91,26 @@ canvas_draw_str(canvas, x, y, message);
 ```
 
 Draw an aligned string using the current font.  NOTE: The message is a cstr (e.g. a pointer to a null-terminated array of char). If you have a FuriString, you can call furi_string_get_cstr(furiString) to get the cstr.  Horizontal values are AlignLeft, AlignRight & AlignCenter.  Vertical values are AlignBottom, AlignTop & AlignCenter.
-```
+```c
 uint8_t x = 30;
 uint8_t y = 10;
 char* message = "hello";
 canvas_draw_str(canvas, x, y, AlignLeft, AlignBottom, message);
+```
+
+Draw a pixel using the current color.
+```c
+uint8_t x = 50;
+uint8_t y = 30;
+canvas_draw_dot(canvas, x, y);
+```
+
+Draw a box of the specified width and height.
+```c
+uint8_t x = 50;
+uint8_t y = 30;
+uint8_t w = 20;
+uint8_t h = 5;
+canvas_draw_box(canvas, x, y, w, h);
 ```
 
