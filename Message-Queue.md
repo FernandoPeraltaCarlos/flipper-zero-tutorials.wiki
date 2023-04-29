@@ -1,0 +1,1 @@
+The FuriMessageQueue is typically used in an application for communicating events.
