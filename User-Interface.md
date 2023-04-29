@@ -355,5 +355,8 @@ loading_free(module);
 
 Many modules also expose additional methods to configure the module and to set additional callbacks needed by the module (like result_callback, validator_callback, etc.)
 
+## TODO
+- Create a Modules page, with details about each module.
+
 
 # SceneManager
