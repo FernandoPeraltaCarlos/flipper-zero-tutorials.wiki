@@ -56,7 +56,7 @@ view_port_free(view_port);
 ```
 
 ## Sample
-
+- [Viewport example app](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/plugins/basic) shows a basic application that uses ViewPort for its UI.
 
 ## TODO
 - TODO: RESEARCH: There is a get/set width/height.  applications\services\gui\gui.c seems to default width to 8 and doesn't seem to use height?  Also, seems to be used only for viewports the status bar?  
