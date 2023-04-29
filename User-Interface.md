@@ -329,5 +329,31 @@ view_free(view);
 # Modules
 Modules are found in the applications/services/gui/modules folder.  For a list of all of the modules available in applications/services/gui, please see [A Visual Guide to Flipper Zero GUI Components](https://brodan.biz/blog/a-visual-guide-to-flipper-zero-gui-components/) over on brodan.biz/blog.
 
+## Key concepts
+Modules typically expose three core methods:
+
+```c
+// Allocates a module.
+Modulename* module = modulename_alloc();
+
+// Return the view associated with the module.
+View* view = modulename_get_view(module);
+
+// Free the module when our program exits.
+modulename_free(module);
+```
+
+For example, the Loading module:
+```c
+// Allocates a module.
+Loading* module = loading_alloc();
+View* view = loading_get_view(module);
+
+// Free the module when our program exits.
+loading_free(module);
+```
+
+Many modules also expose additional methods to configure the module and to set additional callbacks needed by the module (like result_callback, validator_callback, etc.)
+
 
 # SceneManager
