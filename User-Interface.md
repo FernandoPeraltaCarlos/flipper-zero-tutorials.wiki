@@ -105,12 +105,32 @@ uint8_t y = 30;
 canvas_draw_dot(canvas, x, y);
 ```
 
-Draw a box of the specified width and height.
+Draw a box or frame of the specified width and height.
 ```c
 uint8_t x = 50;
 uint8_t y = 30;
 uint8_t w = 20;
 uint8_t h = 5;
 canvas_draw_box(canvas, x, y, w, h);
+canvas_draw_frame(canvas, x, y, w, h);
 ```
 
+Draw a rounded corner box or frame of the specified width and height.
+```c
+uint8_t x = 50;
+uint8_t y = 30;
+uint8_t w = 20;
+uint8_t h = 5;
+uint8_t r = 2;
+canvas_draw_rbox(canvas, x, y, w, h, r);
+canvas_draw_rframe(canvas, x, y, w, h, r);
+```
+
+Draws a line from (x1,y1) to (x2,y2).
+```c
+uint8_t x1 = 10;
+uint8_t y1 = 20;
+uint8_t x2 = 30;
+uint8_t y2 = 25;
+canvas_draw_line(canvas, x1, y1, x2, y2);
+```
