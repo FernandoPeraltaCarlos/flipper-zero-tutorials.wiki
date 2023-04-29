@@ -150,3 +150,8 @@ uint8_t y = 20;
 Icon* icon = &I_MyImage_96x59;
 canvas_draw_icon(canvas, x, y, icon);
 ```
+
+# ViewDispatcher
+The view dispatcher is used to manage views.
+
+# View
