@@ -246,10 +246,12 @@ The Tick event callback will get invoked whenever the ViewDispatcher did not hav
 ```c
 void my_view_dispatcher_tick_event_callback(void* context) {
 }
-uint32_t tick_period = 1000; // How long is a tick?
+uint32_t tick_period = 1000; // See TODO section below.
 view_dispatcher_set_tick_event_callback(view_dispatcher, my_view_dispatcher_tick_event_callback, tick_period);
 ```
 
+### TODO
+- How long is a tick?
 
 # View
 
