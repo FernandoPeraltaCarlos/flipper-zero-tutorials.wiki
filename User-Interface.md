@@ -342,7 +342,33 @@ view_set_previous_callback(view, my_view_navigation_callback);
 ```
 
 ### Enter callback
+The enter callback method will get invoked when the view_dispatcher_set_current_view is called and the view is switched to.
+
+Create the callback method that will get invoked when the view is switched.
+```c
+void my_enter_view_callback(void* context) {
+}
+```
+
+Register the callback method.
+```c
+view_set_enter_callback(view, my_enter_view_callback)
+```
+
 ### Exit callback
+The exit callback method will get invoked on the previous View when the view_dispatcher_set_current_view is called.
+
+Create the callback method that will get invoked when the view is switched.
+```c
+void my_exit_view_callback(void* context) {
+}
+```
+
+Register the callback method.
+```c
+view_set_exit_callback(view, my_exit_view_callback)
+```
+
 ### With view model
 ### Update callback w/context
 ### Custom callback
