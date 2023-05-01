@@ -6,6 +6,11 @@ In your processing code you _get an item from the queue.  This call will block i
 
 
 # Key concepts
+Import furi.h to bring in the message queue feature.
+```c
+#include <furi.h>  // does a #include "core/message_queue.h"
+```
+
 Create an enumeration of event types that you want to be able to queue. 
 ```c
 typedef enum {
