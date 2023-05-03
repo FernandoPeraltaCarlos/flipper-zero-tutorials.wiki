@@ -22,3 +22,48 @@ NOTE: Once you switch to an STA, I'm not clear how you would switch back to an A
 ## USB/Serial
 If you are using Blackmagic USB, then plug the USB cable into your computer and two serial ports should appear.  The first port is used for debugging.  (I think the second port may be for logging, but I haven't tried yet.)
 
+# Attaching a debugger
+## Confirm you can detect Blackmagic probe
+From the root of your Flipper firmware project (e.g. where you ```git clone --recursive https://github.com/flipperdevices/flipperzero-firmware```) you should have the **fbt** command.
+
+Run the following command to detect your blackmagic probe:
+```
+fbt get_blackmagic
+```
+
+## Debugging with gdb (from command prompt)
+If you want to debug with GDB you can use fbt to launch the blackmagic probe:
+```
+fbt blackmagic
+```
+
+## Debugging with Visual Studio Code
+### VS Code Prerequisites
+You should have already setup your environment for Visual Studio Code by running the command:
+```
+fbt vscode_dist
+```
+You only need to run the command once.
+
+### Edit launch.json file
+I make a few tweaks to the launch.json file that is found in the ".vscode" folder.  In the inputs[] section I add the following BLACKMAGIC-menu entry (above the existing BLACKMAGIC entry that is there):
+```
+        {
+            "id": "BLACKMAGIC-menu",
+            "type": "pickString",
+            "default": "tcp:192.168.4.1:2345",
+            "description": "Blackmagic GDB server address",
+            "options": [
+                "tcp:192.168.4.1:2345",
+                "\\\\.\\COM3",
+                "/dev/cu.usbmodemblackmagic1"
+            ]
+        },
+```
+The advantage of the BLACKMAGIC-menu is you are able to debug quicker since you don't have to go through the auto-detect process.  To use the menu, change the line: ```"gdbTarget": "${input:BLACKMAGIC}",``` to ```"gdbTarget"gdbTarget": "${input:BLACKMAGIC-menu}",```.
+
+**NOTE:** In the "BLACKMAGIC" section I also change the line ```"FBT_QUIET": 1``` to ```// "FBT_QUIET": 1``` or else for some reason my computer doesn't seem to attach to the debugger?  (Let me know if it fixes it for you too.)
+
+### Launch the debugger
+On the left side of Visual Studio you should have a Run and Debug icon (bug with an arrow) -- my key bindings this is CTRL+SHIFT+D.  In the attach dropdown choose "Attach FW (Blackmagic)".  Then click the green arrow (my key bindings this is F5) to start debugging.  If all goes well, the debugger should launch and you should be paused in the debugger (and the Flipper Zero should be frozen).  Also switch your View / Debug Console -- my key bindings this is CTRL+SHIFT+Y.
+
