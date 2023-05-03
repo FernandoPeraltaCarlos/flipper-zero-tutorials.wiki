@@ -67,3 +67,15 @@ The advantage of the BLACKMAGIC-menu is you are able to debug quicker since you 
 ### Launch the debugger
 On the left side of Visual Studio you should have a Run and Debug icon (bug with an arrow) -- my key bindings this is CTRL+SHIFT+D.  In the attach dropdown choose "Attach FW (Blackmagic)".  Then click the green arrow (my key bindings this is F5) to start debugging.  If all goes well, the debugger should launch and you should be paused in the debugger (and the Flipper Zero should be frozen).  Also switch your View / Debug Console -- my key bindings this is CTRL+SHIFT+Y.
 
+# Debug a furi_assert failure
+Developers add ```furi_assert(_condition_);``` statements to help identify coding errors.  For example, a callback might do ```    furi_assert(context);``` to ensure that the context object is not null.  In debug builds, if the assertion is false then ```furi_crash(__FURI_ASSERT_MESSAGE_FLAG);``` will be invoked.  furi_assert is a #define so the code is not on the callstack, but the __furi_crash will be on the callstack (and the caller will be the code doing the assert).  In release builds, the furi_assert still evaluates the expression but the result is cast to a (void) -- it's not clear if the compiler optimizes away some of the checks?
+
+## VSCode
+To debug an application that is crashing with 'furi_assert', attach the debugger and then press the Continue button -- my key bindings this is F5.  The Flipper will be running and you should be able to reproduce the issue.  Once the assertion fails, the debugger should be at a breakpoint in the __furi_crash method.
+
+The call stack window should show the method that called furi_assert.  Clicking on that method should show the code and you should be able to inspect variables.
+
+## GDB
+To debug an application that is crashing with 'furi_assert', attach the debugger and then type "c" (for 'continue' and press enter).  The Flipper will be running and you should be able to reproduce the issue.  Once the assertion fails, the debugger should be at a breakpoint in the __furi_crash method.
+
+Type "bt" (for 'backtrace' and press enter).  You should then see all of the callstack.  Type "up" (for 'up to previous caller' and press enter).  Type "info locals" (to see the local variables and press enter).  Type "list" (to see the code and press enter).
