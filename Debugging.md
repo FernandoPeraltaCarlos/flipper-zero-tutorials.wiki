@@ -1,3 +1,6 @@
+# Video
+I have a [YouTube video](https://youtu.be/CLsLZO15S44) for debugging FURI_ASSERT failures on the Flipper Zero using ESP32.  This wiki page goes into even more detail on debugging.
+
 # Easy way (buy the wifi-devboard)
 You can purchase a [wifi-devboard](https://shop.flipperzero.one/collections/flipper-zero-accessories/products/wifi-devboard) from shop.flipperzero.one for $29 USD.  The devboard comes preinstalled with the BlackMagic firmware, which exposes the devboard as a WIFI access point and also a pair of serial ports for debugging the Flipper Zero.  Plug the board into the top of your Flipper and you are ready to go!
 
