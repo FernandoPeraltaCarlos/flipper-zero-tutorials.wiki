@@ -415,3 +415,8 @@ Many modules also expose additional methods to configure the module and to set a
 
 
 # SceneManager
+
+
+# Additional Resources
+Instantiator.dev has written about the Flipper Zero in these [posts](https://instantiator.dev)
+Instantiator also wrote some additional [experimental apps](https://github.com/instantiator/flipper-zero-experimental-apps) for learning about Flipper Zero.
