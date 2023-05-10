@@ -95,7 +95,7 @@ now your device with its unique name should show up `/dev/cu.usbmodemflip_UNIQUE
 5. now you should see the Flipper CLI welcome message
 6. with `help` you get a list of commands you can use
 7. use `log` to view the logs in real time, `Cltr+C` to get out of the logs
-8. to end your session, hit `Cltr+A`, release and then `k`. Confirm with `y`  
+8. to end your session, hit `Cltr+A`, release and then `k`. Confirm with `y` (test entry)  
 (don't use `Cltr+C` to end the session, it will get you back to your terminal, but the screen session will still be open and you cannot use the connection anymore)
 9. to see a log statement from your own FAP, use `FURI_LOG_D("my_app_name", "My first log statment, nice!");` in your code. (include `furi.h`)
 
