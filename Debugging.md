@@ -82,3 +82,23 @@ The call stack window should show the method that called furi_assert.  Clicking 
 To debug an application that is crashing with 'furi_assert', attach the debugger and then type "c" (for 'continue' and press enter).  The Flipper will be running and you should be able to reproduce the issue.  Once the assertion fails, the debugger should be at a breakpoint in the __furi_crash method.
 
 Type "bt" (for 'backtrace' and press enter).  You should then see all of the callstack.  Type "up" (for 'up to previous caller' and press enter).  Type "info locals" (to see the local variables and press enter).  Type "list" (to see the code and press enter).
+
+## Logging
+
+### MacOS
+
+1. connect Flipper Zero to your Mac via USB
+2. open a terminal window
+3. type in `ls /dev/cu.usbmodemflip*`  
+now your device with its unique name should show up `/dev/cu.usbmodemflip_UNIQUENAME`
+4. connect to your device with `screen /dev/cu.usbmodemflip_UNIQUENAME`
+5. now you should see the Flipper CLI welcome message
+6. with `help` you get a list of commands you can use
+7. use `log` to view the logs in real time, `Cltr+C` to get out of the logs
+8. to end your session, hit `Cltr+A`, release and then `k`. Confirm with `y`  
+(don't use `Cltr+C` to end the session, it will get you back to your terminal, but the screen session will still be open and you cannot use the connection anymore)
+9. to see a log statement from your own FAP, use `FURI_LOG_D("my_app_name", "My first log statment, nice!");` in your code. (include `furi.h`)
+
+### Windows
+
+TODO
