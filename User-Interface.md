@@ -464,9 +464,15 @@ view_commit_moodel(view, true);
 ```
 
 ### Commit model
+view_commit_model is used to release the mutex that was acquired via view_get_model.  The second parameter indicates if the update_callback should be invoked.  NOTE: If you update the model, a value of false does not put the view into the previous state.
 
-## TODO
-- Write about all of the advanced topics.
+```c
+// You should probably use with_view_model instead.
+
+ModuleModel* model = view_get_model(view);
+// do something here...
+view_commit_moodel(view, true);
+```
 
 # Modules
 Modules are found in the applications/services/gui/modules folder.  For a list of all of the modules available in applications/services/gui, please see [A Visual Guide to Flipper Zero GUI Components](https://brodan.biz/blog/a-visual-guide-to-flipper-zero-gui-components/) over on brodan.biz/blog.
