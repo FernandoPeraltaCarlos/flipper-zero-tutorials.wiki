@@ -430,6 +430,12 @@ The callback method with a signature like "void callback_name(View* view, void* 
 This callback routine is set via view_set_update_callback(view, callback).  The context parameter is set via view_set_update_callback_context(view, context).
 
 ### Custom callback
+When "bool view_custom(View* view, uint32_t event)" gets invoked, it will invoke the custom_callback if set and return the value from the callback.  If no callback routine is set, then view_custom will return false.
+
+The callback method with a signature like "bool callback_name(uint32_t event, void* context)".
+
+This callback routine is set via view_set_custom_callback(view, callback).  The context parameter is set via view_set_context(view, context) -- which is shared across input_callback, previous_callback, enter_callback & exit_callback (so caution should be used if changing the context).
+
 ### Set orientation
 ### Get model
 ### Commit model
