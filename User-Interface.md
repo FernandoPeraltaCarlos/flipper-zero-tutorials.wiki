@@ -370,6 +370,23 @@ view_set_exit_callback(view, my_exit_view_callback)
 ```
 
 ### With view model
+We used view_allocate_model to create storage for our view's model (data).  We also specified if access should be guarded or not (ViewModelTypeLockFree or ViewModelTypeLocking). When we want to access the view, we use the with_view_model method.
+
+- The first parameter is the view. This is typically accessed via ->view or using a {componentName}_get_view method.
+- The second parameter is a declaration for our model variable.
+- The third parameter is a code block, which access the model parameter defined in the second parameter.
+- The fourth parameter is a boolean expression, specifying if the model should be updated.  If true, then update_callback will get invoked.
+
+```c
+with_view_model(
+   module->view,
+   ModuleModel * model,
+   {
+     // code that updates model.
+   },
+   true);
+```
+
 ### Update callback w/context
 ### Custom callback
 ### Set orientation
