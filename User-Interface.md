@@ -426,14 +426,20 @@ with_view_model(
 ### Update callback w/context
 When the last parameter of with_view_model is set to true, then update_callback will get invoked.  update_callback will also get invoked when view_commit_model is invoked with the second parameter (update) set to true.  The third way update_callback will get invoked is when view_icon_animation_callback gets invoked.
 
-The callback method with a signature like "void callback_name(View* view, void* context)".
+The callback method with a signature like:
+   ```c
+   void callback_name(View* view, void* context)
+   ```
 
 This callback routine is set via view_set_update_callback(view, callback).  The context parameter is set via view_set_update_callback_context(view, context).
 
 ### Custom callback
 When "bool view_custom(View* view, uint32_t event)" gets invoked, it will invoke the custom_callback if set and return the value from the callback.  If no callback routine is set, then view_custom will return false.
 
-The callback method with a signature like "bool callback_name(uint32_t event, void* context)".
+The callback method with a signature like:
+   ```c
+  bool callback_name(uint32_t event, void* context)
+  ```
 
 This callback routine is set via view_set_custom_callback(view, callback).  The context parameter is set via view_set_context(view, context) -- which is shared across input_callback, previous_callback, enter_callback & exit_callback (so caution should be used if changing the context).
 
@@ -442,9 +448,20 @@ The ViewDispatcher's set_current_view method will use the View's orientation to 
 
 view_alloc will set the orientation to ViewOrientationHorizontal by default.  You can call view_set_orientation with a second parameter of ViewOrientationHorizontalFlip, ViewOrientationVertical, ViewOrientationVerticalFlip or ViewOrientationHorizontal to change the orientation.  The call to view_set_orientation needs to happen before the call to set_current_view, or else the update data will not be picked up.
 
+```c
+view_set_orientation(view, ViewOrientationVertical);
+```
+
 ### Get model
 You should probably use with_view_model to access the model.  If you decide instead to use view_get_model(view) the call will acquire the lock if the view model is ViewModelTypeLocking.  You must later call view_commit_model with a second parameter of true to invoke the update_callback or false to not invoke the update_callback.  If you update the model, a value of false does not put the view into the previous state.
 
+```c
+// You should probably use with_view_model instead.
+
+ModuleModel* model = view_get_model(view);
+// do something here...
+view_commit_moodel(view, true);
+```
 
 ### Commit model
 
