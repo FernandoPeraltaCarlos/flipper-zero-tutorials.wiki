@@ -423,6 +423,12 @@ with_view_model(
 ```
 
 ### Update callback w/context
+When the last parameter of with_view_model is set to true, then update_callback will get invoked.  update_callback will also get invoked when view_commit_model is invoked with the second parameter (update) set to true.  The third way update_callback will get invoked is when view_icon_animation_callback gets invoked.
+
+The callback method with a signature like "void callback_name(View* view, void* context)".
+
+This callback routine is set via view_set_update_callback(view, callback).  The context parameter is set via view_set_update_callback_context(view, context).
+
 ### Custom callback
 ### Set orientation
 ### Get model
