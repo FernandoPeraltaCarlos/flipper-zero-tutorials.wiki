@@ -333,7 +333,7 @@ typedef struct MyModel {
 } MyModel;
 ```
 
-### Allocate model.
+### Allocate model
 Allocate a model. If the model is all atomic types and partial update is okay use ViewModelTypeLockFree, otherwise use ViewModelTypeLocking to have the model guarded by a mutex.  The model is a void*, so you need to specify the sizeof your model struct.
 ```c
 view_allocate_model(view, ViewModelTypeLockFree, sizeof(MyModel));
