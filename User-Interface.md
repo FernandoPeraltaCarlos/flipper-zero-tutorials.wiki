@@ -295,11 +295,13 @@ In a View, a custom callback can be set which is invoked by the view_dispatcher_
 There are many pre-built modules, which expose a configured View object. You can use the View* that is returned from the [Modules](#modules) _get_view(...) function.
 
 ## Key concepts
+### Import <gui/view.h>
 Import the view header file, which will import canvas, input/input.h, and a few other headers.
 ```c
 #include <gui/view.h>
 ```
 
+### Define drawing callback
 Define a callback function to get invoked for drawing.  You can name the function anything. In this example, we use "my_draw_callback".  Typically, your callback will render on the [Canvas](#canvas).
 ```c
 static void my_draw_callback(Canvas* canvas, void* model) {
@@ -308,6 +310,7 @@ static void my_draw_callback(Canvas* canvas, void* model) {
 }
 ```
 
+### Define input callback
 Define a callback function to get invoked for input.  You can name the function anything.  In this example, we use "my_input_callback".  Typically, your callback will _put messages in the [MessageQueue](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Message-Queue) to be processed by your application.
 ```c
 static void my_input_callback(InputEvent* input_event, void* context) {
@@ -315,11 +318,13 @@ static void my_input_callback(InputEvent* input_event, void* context) {
 }
 ```
 
+### Allocate View
 Allocate the View using the view_alloc method.
 ```c
 View* view = view_alloc();
 ```
 
+### Struct for model (data)
 Create a model structure to hold your View's data.
 ```c
 typedef struct MyModel {
@@ -328,11 +333,13 @@ typedef struct MyModel {
 } MyModel;
 ```
 
+### Allocate model.
 Allocate a model. If the model is all atomic types and partial update is okay use ViewModelTypeLockFree, otherwise use ViewModelTypeLocking to have the model guarded by a mutex.  The model is a void*, so you need to specify the sizeof your model struct.
 ```c
 view_allocate_model(view, ViewModelTypeLockFree, sizeof(MyModel));
 ```
 
+### Register callbacks
 Register our draw callback.
 ```c
 // The callback will be invoked with the model, if it was allocated.
@@ -347,6 +354,7 @@ view_set_context(view_port, context);
 view_set_input_callback(view_port, my_input_callback);
 ```
 
+### Free resources
 When your application is done, you should free the resources you allocated.
 ```c
 view_free(view);
