@@ -76,21 +76,25 @@ view_port_free(view_port);
 The Canvas is an object for drawing on the LCD monochrome display (128x64).  Depending on the orientation, the display may be a 64x128.  Methods are exposed to get the canvas_width and canvas_height of a canvas.  Typically, your drawing callback is invoked with a Canvas object that you can use to draw on.
 
 ## Key concepts
+### Clear buffer
 Clear the canvas buffer, so the display memory is in the reset state.
 ```c
 canvas_clear(canvas)
 ```
 
+### Set drawing color
 Set the color used for drawing.  The choices are ColorWhite, ColorBlack and ColorXOR.  If you use XOR then drawing will invert the existing pixels state (Black->White, White->Black).
 ```c
 canvas_set_color(canvas, ColorWhite);
 ```
 
+### Set font
 Set the font used for drawing strings.  The choices are FontPrimary, FontSecondary, FontKeyboard and FontBigNumbers.
 ```c
 canvas_set_font(canvas, FontPrimary);
 ```
 
+### Draw string
 Draw a string using the current font (Left/bottom aligned).  NOTE: The message is a cstr (e.g. a pointer to a null-terminated array of char). If you have a FuriString, you can call furi_string_get_cstr(furiString) to get the cstr.
 ```c
 uint8_t x = 30;
@@ -99,6 +103,7 @@ char* message = "hello";
 canvas_draw_str(canvas, x, y, message);
 ```
 
+### Draw aligned string
 Draw an aligned string using the current font.  NOTE: The message is a cstr (e.g. a pointer to a null-terminated array of char). If you have a FuriString, you can call furi_string_get_cstr(furiString) to get the cstr.  Horizontal values are AlignLeft, AlignRight & AlignCenter.  Vertical values are AlignBottom, AlignTop & AlignCenter.
 ```c
 uint8_t x = 30;
@@ -107,6 +112,7 @@ char* message = "hello";
 canvas_draw_str(canvas, x, y, AlignLeft, AlignBottom, message);
 ```
 
+### Draw pixel
 Draw a pixel using the current color.
 ```c
 uint8_t x = 50;
@@ -114,6 +120,7 @@ uint8_t y = 30;
 canvas_draw_dot(canvas, x, y);
 ```
 
+### Draw box
 Draw a box or frame of the specified width and height.
 ```c
 uint8_t x = 50;
@@ -124,6 +131,7 @@ canvas_draw_box(canvas, x, y, w, h);
 canvas_draw_frame(canvas, x, y, w, h);
 ```
 
+### Draw rounded box/frame
 Draw a rounded corner box or frame of the specified width and height.
 ```c
 uint8_t x = 50;
@@ -135,6 +143,7 @@ canvas_draw_rbox(canvas, x, y, w, h, r);
 canvas_draw_rframe(canvas, x, y, w, h, r);
 ```
 
+### Draw line
 Draws a line from (x1,y1) to (x2,y2).
 ```c
 uint8_t x1 = 10;
@@ -144,6 +153,7 @@ uint8_t y2 = 25;
 canvas_draw_line(canvas, x1, y1, x2, y2);
 ```
 
+### Draw circle
 Draws a circle at (x,y) with radius r.
 ```c
 uint8_t x = 63;
@@ -152,6 +162,7 @@ uint8_t r = 10;
 canvas_draw_circle(canvas, x, y, r);
 ```
 
+### Draw icon
 Draws an icon.  In this example, the file MyImage_96x59.png is in the folder specified in the fap_icon_assets property of the application.fam file. 
 ```c
 uint8_t x = 63;
