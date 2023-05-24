@@ -515,7 +515,97 @@ Many modules also expose additional methods to configure the module and to set a
 # SceneManager
 The scene manager is typically used in conjunction with the view dispatcher.  When you allocate the scene manager, you pass configuration to register your scenes (each scene has an on_enter, on_event and on_exit callback handler).  The scene manager has methods to navigate (previous, back, another, next) to a scene.  Each scene has a state (which is a 32-bit number, or more specifically a uint32_t) with methods to get and set the state for a scene.  When a scene is transitioned the ```on_exit``` handler will be invoked for the current scene and the ```on_enter``` handler will be invoked for the new scene.  Tick, Back and Custom events will invoke the ```on_event``` handler for the current scene.  In the case of Back, if the ```on_event``` returns false, then the ```scene_manager_previous_scene``` will be invoked.
 
+## Key Concepts
+### Create on_enter callbacks
+The on_enter callbacks take a single void* context.  This method will get invoked when the scene manager switches to a scene with matching this registered on_enter handler.
+```c
+// In our demo we have two scenes: MainMenu and GreetingMessage.  We define on_enter handlers...
+void demo_main_menu_scene_on_enter(void* context) {
+  UNUSED(context);
+}
 
+void demo_greeting_message_scene_on_enter(void* context) {
+  UNUSED(context);
+}
+```
+
+### Create on_exit callbacks
+The on_exit callbacks take a single void* context.  This method will get invoked when the scene manager switches away from a scene with matching this registered on_exit handler.
+```c
+// In our demo we have two scenes: MainMenu and GreetingMessage.  We define on_exit handlers...
+void demo_main_menu_scene_on_exit(void* context) {
+  UNUSED(context);
+}
+
+void demo_greeting_message_scene_on_exit(void* context) {
+  UNUSED(context);
+}
+```
+
+### Create on_event callbacks
+The on_event callbacks take a void* context and an event.  The event has a type (SceneManagerEventTypeCustom, SceneManagerEventTypeBack or SceneManagerEventTypeTick) and optionally an event (uint32_t). This method will get invoked on the current scene when custom, back or tick events happen.  If the event was handled, the method should return true.
+```c
+// In our demo we have two scenes: MainMenu and GreetingMessage.  We define on_event handlers...
+bool demo_main_menu_scene_on_event(void* context, SceneManagerEvent event) {
+  UNUSED(context);
+  UNUSED(event);
+  return false; // event not handled.
+}
+
+bool demo_greeting_message_scene_on_event(void* context, SceneManagerEvent event) {
+  UNUSED(context);
+  UNUSED(event);
+  return false; // event not handled.
+}
+```
+
+### Populate SceneManagerHandlers
+The SceneManagerHandlers object has the various callbacks (handlers) and the total number of scenes.  Often an enum is created with the IDs of all of the scenes.  Sometimes macros are used to create the callback definitions (in the below example they are all created manually).
+
+```c
+// In our demo we have two scenes: MainMenu and GreetingMessage.
+typedef enum {
+    DemoMainMenuScene,
+    DemoGreetingMessageScene,
+    DemoSceneCount, // Last element should be "Count".
+} DemoScene;
+void (*const demo_scene_on_enter_handlers[])(void*) = {
+    demo_main_menu_scene_on_enter,
+    demo_greeting_message_scene_on_enter,
+};
+void (*const demo_scene_on_exit_handlers[])(void*) = {
+    demo_main_menu_scene_on_exit,
+    demo_greeting_message_scene_on_exit,
+};
+bool (*const demo_scene_on_event_handlers[])(void*, SceneManagerEvent) = {
+    demo_main_menu_scene_on_event,
+    demo_greeting_message_scene_on_event,
+};
+static const SceneManagerHandlers demo_scene_manager_handlers = {
+    .on_enter_handlers = demo_scene_on_enter_handlers,
+    .on_event_handlers = demo_scene_on_event_handlers,
+    .on_exit_handlers = demo_scene_on_exit_handlers,
+    .scene_num = DemoSceneCount,
+};
+```
+
+### Define an object for context
+Typically, you will define an application object context.  This object will be passed as the void* context to your on_enter, on_exit and on_event handlers.  You could define any object you wanted for context; but it is common to pass on object containing the SceneManager, ViewDispatcher and various registered modules (so your ```on_enter``` callback can configure a view and then request the view dispatcher to switch to a particular view).
+
+```c
+typedef struct App {
+    SceneManager* scene_manager;
+    ViewDispatcher* view_dispatcher;
+    Submenu* submenu;
+    Widget* widget;
+} App;
+```
+
+### Allocate the scene manager
+```c
+App* app = malloc(sizeof(App));
+app->scene_manager = scene_manager_alloc(&demo_scene_manager_handlers, app);
+```
 
 # Additional Resources
 - My [plugins](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/plugins) tutorials cover various UI topics.
