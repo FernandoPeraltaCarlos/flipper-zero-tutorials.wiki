@@ -6,11 +6,13 @@ In your processing code you _get an item from the queue.  This call will block i
 
 
 # Key concepts
+## Import furi.h
 Import furi.h to bring in the message queue feature.
 ```c
 #include <furi.h>  // does a #include "core/message_queue.h"
 ```
 
+## enumeration of event types
 Create an enumeration of event types that you want to be able to queue. 
 ```c
 typedef enum {
@@ -18,6 +20,7 @@ typedef enum {
 } MyEventType;
 ```
 
+## struct w/event type & data
 Create a structure with the event type and the associated data.
 ```c
 typedef struct {
@@ -27,6 +30,7 @@ typedef struct {
 } MyEvent;
 ```
 
+## allocate queue
 Allocate a queue.  The capacity of the queue (first parameter to furi_message_queue_alloc) mostly depends on how often you are dequeuing messages.  Typically, applications use sizes around 8, but 16 and 32 are also used in various examples.  The subghz_chat application uses 80, which is the largest I've seen so far. 
 ```c
 FuriMessageQueue* queue = furi_message_queue_alloc(8, sizeof(MyEvent));
@@ -34,6 +38,7 @@ FuriMessageQueue* queue = furi_message_queue_alloc(8, sizeof(MyEvent));
 //  (so you cannot use it & should probably just exit the app.)
 ```
 
+## queue message
 In one of your callback routines, queue a message.
 ```c
 // For example, an input_callback has "InputEvent* input_event" as the first parameter and 
@@ -44,6 +49,7 @@ MyEvent event = {.type = MyEventTypeKey, .input = *input_event};
 furi_message_queue_put(queue, &event, FuriWaitForever);
 ```
 
+## dequeue message
 Dequeue messages in a loop until you get done event.
 ```c
 MyEvent event;
@@ -58,6 +64,7 @@ while (keep_processing) {
 }
 ```
 
+## free queue
 Free the queue when your application is exiting.
 ```c
 furi_message_queue_free(queue);
