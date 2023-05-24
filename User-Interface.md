@@ -411,6 +411,7 @@ We used view_allocate_model to create storage for our view's model (data).  We a
 - The second parameter is a declaration for our model variable.
 - The third parameter is a code block, which access the model parameter defined in the second parameter.
 - The fourth parameter is a boolean expression, specifying if the model should be updated.  If true, then update_callback will get invoked.
+If you update the model, a value of false does not put the view into the previous state.
 
 ```c
 with_view_model(
@@ -442,6 +443,9 @@ The ViewDispatcher's set_current_view method will use the View's orientation to 
 view_alloc will set the orientation to ViewOrientationHorizontal by default.  You can call view_set_orientation with a second parameter of ViewOrientationHorizontalFlip, ViewOrientationVertical, ViewOrientationVerticalFlip or ViewOrientationHorizontal to change the orientation.  The call to view_set_orientation needs to happen before the call to set_current_view, or else the update data will not be picked up.
 
 ### Get model
+You should probably use with_view_model to access the model.  If you decide instead to use view_get_model(view) the call will acquire the lock if the view model is ViewModelTypeLocking.  You must later call view_commit_model with a second parameter of true to invoke the update_callback or false to not invoke the update_callback.  If you update the model, a value of false does not put the view into the previous state.
+
+
 ### Commit model
 
 ## TODO
