@@ -175,17 +175,20 @@ canvas_draw_icon(canvas, x, y, icon);
 The view dispatcher is used for applications that want multiple [View](#view) objects. The application can easily switch between views.  Views are registered with an id, and then the dispatcher can switch between the views. If the back button is pressed and the view does not return true from the input callback, then the view's navigation callback is used to determine the view id to switch to.
 
 ## Key concepts
+### Import <gui/view_dispatcher.h>
 Import the view_dispatcher header file, which will import view, gui, and scene_manager.  NOTE: the gui header file, will import view_port, canvas, which will also end up importing input/input.h, furi_hal_resources.h, furi.h and a few other headers.
 ```c
 #include <gui/view_dispatcher.h>
 ```
 
+### Allocate ViewDispatcher 
 Allocate a ViewDispatcher and enable its queue.
 ```c
 ViewDispatcher* view_dispatcher = view_dispatcher_alloc();
 view_dispatcher_enable_queue(view_dispatcher);
 ```
 
+### Enumeration of identifiers
 Create an enum of view identifiers.
 ```c
 typedef enum {
@@ -194,6 +197,7 @@ typedef enum {
 } MyViewIds;
 ```
 
+### Add view to view dispatcher
 Add the [View](#view) to your view dispatcher using the custom id.  See the [View](#view) section for more information on how to create a populated View object.
 ```c
 // View* view = replace_with_function_to_get_a_view_object(); // Get a populated View* object.
@@ -203,28 +207,33 @@ view_dispatcher_add_view(view_dispatcher, MyDemoViewId, view);
 view_dispatcher_add_view(view_dispatcher, MyOtherDemoViewId, view);
 ```
 
+### Attach view dispatcher to Gui
 Attach the view dispatcher to the GUI.
 ```c
 Gui* gui = furi_record_open(RECORD_GUI);
 view_dispatcher_attach_to_gui(view_dispatcher, gui, ViewDispatcherTypeFullscreen);
 ```
 
+### Switch to view
 Switch to one of the registered views and start running the dispatcher.
 ```c
 view_dispatcher_switch_to_view(view_dispatcher, MyDemoViewId);
 view_dispatcher_run(view_dispatcher);
 ```
 
+### Switch to another view
 In your callback code: switch to a different view when something interesting happens.
 ```c
 view_dispatcher_switch_to_view(view_dispatcher, MyOtherDemoViewId);
 ```
 
+### Stop view dispatcher when done
 In your callback code: stop view needed.
 ```c
 view_dispatcher_stop(view_dispatcher);
 ```
 
+### Free resources
 When your application is done, you should disable the free the resources you allocated.
 ```c
 view_dispatcher_remove_view(view_dispatcher, MyDemoViewId);
