@@ -8,11 +8,13 @@ The most basic UI application uses a ViewPort object.  In this case, the GUI wil
 An application using the ViewPort typically registers the callbacks on application start and uses the draw/input callbacks for the lifetime of the application.  Currently official firmware allows view_port_draw_callback_set and view_port_input_callback_set to be invoked multiple times (and subsequent calls will replace the current callbacks) so it is possible to have your input handler switch the draw_callback/input_callback methods to render very different experiences.  Most applications seem to have the input_callback/draw_callback switch based on application state and call different helper methods rather than swapping the callbacks (or they use a [ViewDispatcher](#viewdispatcher) instead of the ViewPort).
 
 ## Key concepts
+### Import <gui/gui.h> 
 Import the gui header file, which will import view_port, canvas. NOTE: This will also end up importing input/input.h, furi_hal_resources.h, furi.h and a few other headers.
 ```c
 #include <gui/gui.h>
 ```
 
+### Define drawing callback
 Define a callback function to get invoked for drawing.  You can name the function anything. In this example, we use "my_draw_callback".  Typically, your callback will render on the [Canvas](#canvas).
 ```c
 static void my_draw_callback(Canvas* canvas, void* context) {
@@ -21,6 +23,7 @@ static void my_draw_callback(Canvas* canvas, void* context) {
 }
 ```
 
+### Define input callback
 Define a callback function to get invoked for input.  You can name the function anything.  In this example, we use "my_input_callback".  Typically, your callback will _put messages in the [MessageQueue](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Message-Queue) to be processed by your application.
 ```c
 static void my_input_callback(InputEvent* input_event, void* context) {
@@ -28,11 +31,13 @@ static void my_input_callback(InputEvent* input_event, void* context) {
 }
 ```
 
+### Allocate ViewPort
 Allocate the ViewPort using the view_port_alloc method.
 ```c
 ViewPort* view_port = view_port_alloc();
 ```
 
+### Register callbacks
 Register our draw callback.
 ```c
 view_port_draw_callback_set(view_port, my_draw_callback, my_context);
@@ -43,12 +48,14 @@ Register our input callback.
 view_port_input_callback_set(view_port, my_input_callback, my_context);
 ```
 
+### Add ViewPort to Gui
 Get a reference to the Gui and add the viewport.
 ```c
 Gui* gui = furi_record_open(RECORD_GUI);
 gui_add_view_port(gui, view_port, GuiLayerFullscreen);
 ```
 
+### Free resources
 When your application is done, you should disable the viewport and free the resources you allocated.
 ```c
 view_port_enabled_set(view_port, false);
