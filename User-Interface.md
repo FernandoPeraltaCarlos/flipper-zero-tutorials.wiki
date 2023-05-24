@@ -513,6 +513,8 @@ Many modules also expose additional methods to configure the module and to set a
 
 
 # SceneManager
+The scene manager is typically used in conjunction with the view dispatcher.  When you allocate the scene manager, you pass configuration to register your scenes (each scene has an on_enter, on_event and on_exit callback handler).  The scene manager has methods to navigate (previous, back, another, next) to a scene.  Each scene has a state (which is a 32-bit number, or more specifically a uint32_t) with methods to get and set the state for a scene.  When a scene is transitioned the ```on_exit``` handler will be invoked for the current scene and the ```on_enter``` handler will be invoked for the new scene.  Tick, Back and Custom events will invoke the ```on_event``` handler for the current scene.  In the case of Back, if the ```on_event``` returns false, then the ```scene_manager_previous_scene``` will be invoked.
+
 
 
 # Additional Resources
