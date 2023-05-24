@@ -437,6 +437,10 @@ The callback method with a signature like "bool callback_name(uint32_t event, vo
 This callback routine is set via view_set_custom_callback(view, callback).  The context parameter is set via view_set_context(view, context) -- which is shared across input_callback, previous_callback, enter_callback & exit_callback (so caution should be used if changing the context).
 
 ### Set orientation
+The ViewDispatcher's set_current_view method will use the View's orientation to rotate keyboard input & rendering.
+
+view_alloc will set the orientation to ViewOrientationHorizontal by default.  You can call view_set_orientation with a second parameter of ViewOrientationHorizontalFlip, ViewOrientationVertical, ViewOrientationVerticalFlip or ViewOrientationHorizontal to change the orientation.  The call to view_set_orientation needs to happen before the call to set_current_view, or else the update data will not be picked up.
+
 ### Get model
 ### Commit model
 
