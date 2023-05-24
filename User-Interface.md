@@ -227,7 +227,7 @@ In your callback code: switch to a different view when something interesting hap
 view_dispatcher_switch_to_view(view_dispatcher, MyOtherDemoViewId);
 ```
 
-### Stop view dispatcher when done
+### Stop view dispatcher
 In your callback code: stop view needed.
 ```c
 view_dispatcher_stop(view_dispatcher);
