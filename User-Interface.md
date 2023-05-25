@@ -607,6 +607,32 @@ App* app = malloc(sizeof(App));
 app->scene_manager = scene_manager_alloc(&demo_scene_manager_handlers, app);
 ```
 
+### Switch to another scene:
+```c
+scene_manager_next_scene(app->scene_manager, BasicScenesMainMenuScene);
+```
+
+### Handle back event:
+In your code that gets invoked when the back button is pressed, you want to notify the scene manager.  ``scene_manager_handle_back_event`` will first invoke the current scenes ``on_event`` handler with a ``SceneManagerEventTypeBack`` type event.  If that method returns false, then it will invoke the ``scene_manager_previous_scene`` method.
+
+```c
+scene_manager_handle_back_event(app->scene_manager);
+```
+
+In an example where you are using a SceneManager with a ViewDispatcher:
+- Create a callback for your view dispatcher, that will invoke the ``scene_manager_handle_back_event`` method:
+   ```c
+   bool demo_back_event_callback(void* context) {
+     furi_assert(context);
+     App* app = context;
+     return scene_manager_handle_back_event(app->scene_manager);
+   }
+   ```
+- In the method that allocates the view dispatcher, register your callback with the view dispatcher:
+   ```c
+      view_dispatcher_set_navigation_event_callback(app->view_dispatcher, demo_back_event_callback);
+   ```
+
 # Additional Resources
 - My [plugins](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/plugins) tutorials cover various UI topics.
 - Instantiator.dev has written about the Flipper Zero in these [posts](https://instantiator.dev).
