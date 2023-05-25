@@ -608,6 +608,8 @@ app->scene_manager = scene_manager_alloc(&demo_scene_manager_handlers, app);
 ```
 
 ### Switch to another scene
+Every time you switch to another scene (even with the same id) the current scene will have the ``on_exit`` handler get called, and the new scene will have the ``on_enter`` handler get called.  The new scene is pushed onto the stack of visited scenes. Later, the code can use either the ``scene_manager_handle_back_event`` or ``scene_manager_previous_scene`` to go back to the previous scenes.  When you are initially creating a scene manager, you can still use ``scene_manager_next_scene`` to load the initial scene (and its ``on_enter`` will get invoked).
+
 ```c
 scene_manager_next_scene(app->scene_manager, BasicScenesMainMenuScene);
 ```
@@ -632,6 +634,23 @@ In an example where you are using a SceneManager with a ViewDispatcher:
    ```c
       view_dispatcher_set_navigation_event_callback(app->view_dispatcher, demo_back_event_callback);
    ```
+
+### Stop scene manager
+Calling ``scene_manager_stop`` will invoke the current scene's ``on_exit`` handler.
+
+```c
+scene_manager_stop(app->scene_manager);
+```
+
+### Free scene manager
+Calling ``scene_manager_free`` will free any resources used by the scene_manager.  You should call ``scene_manager_stop``, if you need to ensure the current scene had its ``on_exit`` handler invoked.
+
+```c
+scene_manager_free(app->scene_manager);
+```
+
+## Advanced Topics
+
 
 # Additional Resources
 - My [plugins](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/plugins) tutorials cover various UI topics.
