@@ -650,6 +650,14 @@ scene_manager_free(app->scene_manager);
 ```
 
 ## Advanced Topics
+- scene_manager_set_scene_state
+- scene_manager_get_scene_state
+- scene_manager_handle_custom_event
+- scene_manager_handle_tick_event
+- scene_manager_has_previous_scene
+- scene_manager_search_and_switch_to_previous_scene
+- scene_manager_search_and_switch_to_previous_scene_one_of
+- scene_manager_search_and_switch_to_another_scene
 
 
 # Additional Resources
