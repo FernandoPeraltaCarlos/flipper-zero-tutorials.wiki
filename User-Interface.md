@@ -627,20 +627,6 @@ In your code that gets invoked when the back button is pressed, you want to noti
 scene_manager_handle_back_event(app->scene_manager);
 ```
 
-In an example where you are using a SceneManager with a ViewDispatcher:
-- Create a callback for your view dispatcher, that will invoke the ``scene_manager_handle_back_event`` method:
-   ```c
-   bool demo_back_event_callback(void* context) {
-     furi_assert(context);
-     App* app = context;
-     return scene_manager_handle_back_event(app->scene_manager);
-   }
-   ```
-- In the method that allocates the view dispatcher, register your callback with the view dispatcher:
-   ```c
-      view_dispatcher_set_navigation_event_callback(app->view_dispatcher, demo_back_event_callback);
-   ```
-
 ### Stop scene manager
 Calling ``scene_manager_stop`` will invoke the current scene's ``on_exit`` handler.
 
@@ -654,6 +640,24 @@ Calling ``scene_manager_free`` will free any resources used by the scene_manager
 ```c
 scene_manager_free(app->scene_manager);
 ```
+
+## SceneManager with ViewDispatcher
+If you are using the SceneManager in combination with a ViewDispatcher, there are some common patterns that you may find helpful.
+
+### Handle back event
+- Create a back_event callback for your view dispatcher, that will invoke the ``scene_manager_handle_back_event`` method:
+   ```c
+   bool demo_back_event_callback(void* context) {
+     furi_assert(context);
+     App* app = context;
+     return scene_manager_handle_back_event(app->scene_manager);
+   }
+   ```
+- In the method that allocates the view dispatcher, register your navigation callback with the view dispatcher:
+   ```c
+      view_dispatcher_set_navigation_event_callback(app->view_dispatcher, demo_back_event_callback);
+   ```
+
 
 ## Advanced Topics
 - scene_manager_set_scene_state
