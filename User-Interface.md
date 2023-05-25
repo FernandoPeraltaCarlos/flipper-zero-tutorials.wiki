@@ -607,12 +607,12 @@ App* app = malloc(sizeof(App));
 app->scene_manager = scene_manager_alloc(&demo_scene_manager_handlers, app);
 ```
 
-### Switch to another scene:
+### Switch to another scene
 ```c
 scene_manager_next_scene(app->scene_manager, BasicScenesMainMenuScene);
 ```
 
-### Handle back event:
+### Handle back event
 In your code that gets invoked when the back button is pressed, you want to notify the scene manager.  ``scene_manager_handle_back_event`` will first invoke the current scenes ``on_event`` handler with a ``SceneManagerEventTypeBack`` type event.  If that method returns false, then it will invoke the ``scene_manager_previous_scene`` method.
 
 ```c
