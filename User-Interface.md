@@ -67,9 +67,13 @@ view_port_free(view_port);
 ## Sample
 - [Viewport example app](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/plugins/basic) shows a basic application that uses ViewPort for its UI.
 
-## TODO
-- TODO: RESEARCH: There is a get/set width/height.  applications\services\gui\gui.c seems to default width to 8 and doesn't seem to use height?  Also, seems to be used only for viewports the status bar?  
+## TODO -Research- Get/Set Width/Height
+- TODO: RESEARCH: There is a get/set width/height.  applications\services\gui\gui.c seems to default width to 8 and doesn't seem to use height?  Also, seems to be used only for viewports the status bar?
+ 
+## TODO -Research- GuiLayerWindow
 - TODO: RESEARCH: I have only used GuiLayerFullscreen (passing to gui_add_view_port). Need to try  GuiLayerWindow, GuiLayerStatusBarLeft, GuiLayerStatusBarRight.
+
+## TODO -Research- ViewPortOrientationVertical
 - TODO: RESEARCH: I have only used default ViewPort orientation. Need to try ViewPortOrientationHorizontalFlip, ViewPortOrientationVertical, and ViewPortOrientationVerticalFlip.
 
 # Canvas
@@ -283,8 +287,10 @@ view_dispatcher_set_tick_event_callback(view_dispatcher, my_view_dispatcher_tick
 ## Sample
 - See TODO section below.
 
-## TODO
+## TODO -Research- Tick duration
 - How long is a tick?
+
+## TODO -Sample- ViewDispatcher
 - Create sample that only uses ViewDispatcher.
 
 # View
@@ -508,7 +514,7 @@ loading_free(module);
 
 Many modules also expose additional methods to configure the module and to set additional callbacks needed by the module (like result_callback, validator_callback, etc.)
 
-## TODO
+## TODO -Page- Modules page
 - Create a Modules page, with details about each module.
 
 
