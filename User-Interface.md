@@ -702,8 +702,8 @@ If you are using the SceneManager in combination with a ViewDispatcher, there ar
    view_dispatcher_add_view(app->view_dispatcher, DemoWidgetView, widget_get_view(app->widget));
    ```
 
-### leverage scene_manager for custom events
-- If you have a callback (like a menu callback) that callback should leverage ``scene_manager_handle_custom_event`` passing a custom event id as the second parameter.  This will end up forwarding the event back to your on_event callback for the scene.
+### callbacks forward to on_event
+- If you have a callback (like a menu callback) that callback should leverage ``scene_manager_handle_custom_event`` passing a custom event id as the second parameter.  This will end up forwarding the event back to your on_event callback for the scene.  This helps keep all of the scene's logic in the on_event method.
    ```c
    void demo_menu_callback(void* context, uint32_t index) {
       App* app = context;
