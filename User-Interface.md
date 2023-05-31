@@ -770,7 +770,7 @@ Example:
    ```
 
 ### scene_manager_handle_tick_event
-Invokes the current scene's on_event callback, passing .type = SceneManagerEventTypeTick, and returns the result of the callback.
+Invokes the current scene's on_event callback, passing .type = SceneManagerEventTypeTick, and returns the result of the callback.  This is sometimes used to update progress bars in applications (but those applications still return false instead of true).  There doesn't appear to be any fallback behavior defined for when false is retuned from the callback so I'm not sure why they don't return true for the consumed value (maybe it's a bug in the code that everyone is copying)?
 
 Example:
    ```c
