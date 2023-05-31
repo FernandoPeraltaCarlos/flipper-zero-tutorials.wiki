@@ -702,7 +702,40 @@ If you are using the SceneManager in combination with a ViewDispatcher, there ar
    view_dispatcher_add_view(app->view_dispatcher, DemoWidgetView, widget_get_view(app->widget));
    ```
 
-
+### leverage scene_manager for custom events
+- If you have a callback (like a menu callback) that callback should leverage ``scene_manager_handle_custom_event`` passing a custom event id as the second parameter.  This will end up forwarding the event back to your on_event callback for the scene.
+   ```c
+   void demo_menu_callback(void* context, uint32_t index) {
+      App* app = context;
+      switch(index) {
+        case DemoMenuSceneGreeting:
+          scene_manager_handle_custom_event(
+            app->scene_manager,
+            DemoGreetingEvent); // Some custom event id that we will handle.
+        break;
+      }
+   }
+   ```
+- In your on_event for the scene handle the custom events that you sent.
+   ```c
+   bool basic_scenes_main_menu_scene_on_event(void* context, SceneManagerEvent event) {
+      App* app = context;
+      bool consumed = false; // by default return false (so back logic, etc. will work)
+      switch(event.type) {
+         case SceneManagerEventTypeCustom:
+            switch(event.event) {
+               case DemoGreetingEvent:
+                  scene_manager_next_scene(app->scene_manager, DemoGreetingScene);
+                  consumed = true; // We handled event, so return true.
+                break;
+            }
+        break;
+    default:
+        break;
+    }
+    return consumed;
+   }
+   ```
 
 ## Advanced Topics
 - scene_manager_set_scene_state
