@@ -781,7 +781,17 @@ Example:
    }
    ```
 
-- scene_manager_has_previous_scene
+### scene_manager_has_previous_scene
+Returns true if any of the previous scenes have an id matching the specified scene id.  This is sometimes used when the app wants to switch to a specific scene based on some past scenes.  It is also used when the app wants to award some behavior based on how you got to a specific scene; for example, rewarding the Dolphin experience points [XP](https://docs.flipperzero.one/basics/dolphin#h0Vo-) for an iButton add action.
+
+Example:
+   ```c
+   if(scene_manager_has_previous_scene(
+      ibutton->scene_manager, iButtonSceneAddType)) {
+         DOLPHIN_DEED(DolphinDeedIbuttonAdd);
+   }
+   ```
+
 - scene_manager_search_and_switch_to_previous_scene
 - scene_manager_search_and_switch_to_previous_scene_one_of
 - scene_manager_search_and_switch_to_another_scene
