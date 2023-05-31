@@ -2,10 +2,16 @@ The Flipper Zero user interface is composed of a LCD monochrome display (128x64)
 
 For this section of the wiki, User Interface, is focused on rendering and d-pad input.
 
+Basic applications use a [ViewPort](#viewport) and do all of the draw and input handling themselves.  For drawing, your callback in invoked with a [Canvas](#canvas) that has methods you can use to draw or render text on.  A little more advanced application will use a [View](#view) and a [ViewDispatcher](#viewdisptacher) to switch between Views.  Each view has its own draw and input routines.  The [View](#view) also has the concept of the previous View that you can set (which makes handling the Back button to go back one screen easy).  [Modules](#modules) are configurable components that contain a [View](#view) and typically have a method to return the view.  For more complex applications, the [SceneManager](#scenemanager) is typically used -- which maintains a stack of Scenes.  The [SceneManager](#scenemanager) allows for pressing back multiple times to go back many scenes.  When transitioning to a new Scene, you can choose how to manipulate the stack of Scenes.  The typical usage of the [SceneManager] is to have the Scene's on_enter callback leverage a [ViewDispatcher](#viewdispatcher) and switch which [View](#view) is being displayed.
+
+
 # ViewPort
 The most basic UI application uses a ViewPort object.  In this case, the GUI will invoke your callback for Draw and Input.  Orientation is handled for you, mapping the screen canvas and directional pad.  Your code can enable/disable rendering.
 
-An application using the ViewPort typically registers the callbacks on application start and uses the draw/input callbacks for the lifetime of the application.  Currently official firmware allows view_port_draw_callback_set and view_port_input_callback_set to be invoked multiple times (and subsequent calls will replace the current callbacks) so it is possible to have your input handler switch the draw_callback/input_callback methods to render very different experiences.  Most applications seem to have the input_callback/draw_callback switch based on application state and call different helper methods rather than swapping the callbacks (or they use a [ViewDispatcher](#viewdispatcher) instead of the ViewPort).
+An application using the ViewPort typically registers the callbacks on application start and uses the draw/input callbacks for the lifetime of the application.  Currently official firmware allows view_port_draw_callback_set and view_port_input_callback_set to be invoked multiple times (and subsequent calls will replace the current callbacks) so it is possible to have your input handler switch the draw_callback/input_callback methods to render very different experiences.  Most applications seem to have the input_callback/draw_callback switch based on application state and call different helper methods rather than swapping the callbacks (or they use a [ViewDispatcher](#viewdispatcher) instead of the ViewPort).  
+
+[]
+
 
 ## Key concepts
 ### Import <gui/gui.h> 
