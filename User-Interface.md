@@ -739,7 +739,7 @@ If you are using the SceneManager in combination with a ViewDispatcher, there ar
 
 ## Advanced Topics
 ### scene_manager_set_scene_state
-Sets the state (uint32_t) associated with a given scene_id.  This is often used when a menu item is selected, so that when the user returns to the scene, the current menu item can be reselected.
+``scene_manager_set_scene_state`` sets the state (uint32_t) associated with a given scene_id.  This is often used when a menu item is selected, so that when the user returns to the scene, the current menu item can be reselected.
 
 Example:
    ```c
@@ -748,7 +748,7 @@ Example:
    ```
 
 ### scene_manager_get_scene_state
-Gets the state (uint32_t) associated with a given scene_id.  This is often used to recall which menu item was previously selected, so reselect the menu item when the scene's on_enter is getting invoked due to a back button being pressed.
+``scene_manager_get_scene_state`` gets the state (uint32_t) associated with a given scene_id.  This is often used to recall which menu item was previously selected, so reselect the menu item when the scene's on_enter is getting invoked due to a back button being pressed.
 
 Example:
    ```c
@@ -758,7 +758,7 @@ Example:
    ```
 
 ### scene_manager_handle_custom_event
-Invokes the current scene's on_event callback, passing the custom_event (uint32_t) data in .event & .type = SceneManagerEventTypeCustom, and returns the result of the callback.
+``scene_manager_handle_custom_event`` invokes the current scene's on_event callback, passing the custom_event (uint32_t) data in .event & .type = SceneManagerEventTypeCustom, and returns the result of the callback.
 
 Example:
    ```c
@@ -770,7 +770,7 @@ Example:
    ```
 
 ### scene_manager_handle_tick_event
-Invokes the current scene's on_event callback, passing .type = SceneManagerEventTypeTick, and returns the result of the callback.  This is sometimes used to update progress bars in applications (but those applications still return false instead of true).  There doesn't appear to be any fallback behavior defined for when false is retuned from the callback so I'm not sure why they don't return true for the consumed value (maybe it's a bug in the code that everyone is copying)?
+``scene_manager_handle_tick_event`` invokes the current scene's on_event callback, passing .type = SceneManagerEventTypeTick, and returns the result of the callback.  This is sometimes used to update progress bars in applications (but those applications still return false instead of true).  There doesn't appear to be any fallback behavior defined for when false is retuned from the callback so I'm not sure why they don't return true for the consumed value (maybe it's a bug in the code that everyone is copying)?
 
 Example:
    ```c
@@ -782,7 +782,7 @@ Example:
    ```
 
 ### scene_manager_has_previous_scene
-Returns true if any of the previous scenes have an id matching the specified scene id.  This is sometimes used when the app wants to switch to a specific scene based on some past scenes.  It is also used when the app wants to award some behavior based on how you got to a specific scene; for example, rewarding the Dolphin experience points [XP](https://docs.flipperzero.one/basics/dolphin#h0Vo-) for an iButton add action.
+``scene_manager_has_previous_scene`` returns true if any of the previous scenes have an id matching the specified scene id.  This is sometimes used when the app wants to switch to a specific scene based on some past scenes.  It is also used when the app wants to award some behavior based on how you got to a specific scene; for example, rewarding the Dolphin experience points [XP](https://docs.flipperzero.one/basics/dolphin#h0Vo-) for an iButton add action.
 
 Example:
    ```c
@@ -792,7 +792,15 @@ Example:
    }
    ```
 
-- scene_manager_search_and_switch_to_previous_scene
+### scene_manager_search_and_switch_to_previous_scene
+If a previous scene with matching id is found on the stack, ``scene_manager_search_and_switch_to_previous_scene`` will remove all scenes between the current scene and this past scene (it searches most recent scenes to oldest - LIFO).  It will then call on_exit handler for the current scene followed by on_enter handler for the previous scene with matching id, and then return true.  If the stack of scenes did not match the requested id, then this method will return false.
+
+Example:
+   ```c
+   scene_manager_search_and_switch_to_previous_scene(
+      app->scene_manager, AvrIspSceneChipDetect);
+   ```
+
 - scene_manager_search_and_switch_to_previous_scene_one_of
 - scene_manager_search_and_switch_to_another_scene
 
