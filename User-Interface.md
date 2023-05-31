@@ -801,7 +801,16 @@ Example:
       app->scene_manager, AvrIspSceneChipDetect);
    ```
 
-- scene_manager_search_and_switch_to_previous_scene_one_of
+### scene_manager_search_and_switch_to_previous_scene_one_of
+``scene_manager_search_and_switch_to_previous_scene_one_of`` takes a list of scene ids and the total number of scenes in the list.  It will start at the beginning of the list and if that scene is anywhere on the stack, it will invoke ``scene_manager_search_and_switch_to_previous_scene`` with that scene.  The list of scene ids are a prioritized list of scenes to switch to, with the higher priority choices being at the beginning of the list.  If none of the choices are found, then it will return false.
+
+Example:
+   ```c
+   const uint32_t possible_scenes[] = {
+      iButtonSceneReadKeyMenu, iButtonSceneSavedKeyMenu, iButtonSceneAddType};
+   scene_manager_search_and_switch_to_previous_scene_one_of(
+      ibutton->scene_manager, possible_scenes, COUNT_OF(possible_scenes));
+
 - scene_manager_search_and_switch_to_another_scene
 
 
