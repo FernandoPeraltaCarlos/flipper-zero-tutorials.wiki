@@ -757,8 +757,30 @@ Example:
     view_dispatcher_switch_to_view(app->view_dispatcher, StorageSettingsViewSubmenu);
    ```
 
-- scene_manager_handle_custom_event
+### scene_manager_handle_custom_event
+Invokes the current scene's on_event callback, passing the custom_event (uint32_t) data in .event & .type = SceneManagerEventTypeCustom, and returns the result of the callback.
+
+Example:
+   ```c
+   bool demo_custom_callback(void* context, uint32_t custom_event) {
+     furi_assert(context);
+     App* app = context;
+     return scene_manager_handle_custom_event(app->scene_manager, custom_event); // invoke on_event for current scene.
+   }
+   ```
+
 - scene_manager_handle_tick_event
+Invokes the current scene's on_event callback, passing .type = SceneManagerEventTypeTick, and returns the result of the callback.
+
+Example:
+   ```c
+   static void file_browser_app_tick_event_callback(void* context) {
+      furi_assert(context);
+      FileBrowserApp* app = context;
+      scene_manager_handle_tick_event(app->scene_manager);
+   }
+   ```
+
 - scene_manager_has_previous_scene
 - scene_manager_search_and_switch_to_previous_scene
 - scene_manager_search_and_switch_to_previous_scene_one_of
