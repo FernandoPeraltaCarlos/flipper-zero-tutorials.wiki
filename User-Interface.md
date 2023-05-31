@@ -769,7 +769,7 @@ Example:
    }
    ```
 
-- scene_manager_handle_tick_event
+### scene_manager_handle_tick_event
 Invokes the current scene's on_event callback, passing .type = SceneManagerEventTypeTick, and returns the result of the callback.
 
 Example:
