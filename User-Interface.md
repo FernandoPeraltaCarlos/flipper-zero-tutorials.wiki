@@ -662,8 +662,46 @@ If you are using the SceneManager in combination with a ViewDispatcher, there ar
    ```
 - In the method that allocates the view dispatcher, register your navigation callback with the view dispatcher:
    ```c
-      view_dispatcher_set_navigation_event_callback(app->view_dispatcher, demo_back_event_callback);
+   view_dispatcher_set_event_callback_context(app->view_dispatcher, app); // make sure context is app.
+   view_dispatcher_set_navigation_event_callback(app->view_dispatcher, demo_back_event_callback);
    ```
+
+### Handle custom callback event
+- Create a custom callback for your view dispatcher, that will invoke the ``scene_manager_handle_custom_event`` method:
+   ```c
+   bool demo_custom_callback(void* context, uint32_t custom_event) {
+     furi_assert(context);
+     App* app = context;
+     return scene_manager_handle_custom_event(app->scene_manager, custom_event);
+   }
+   ```
+- In the method that allocates the view dispatcher, register your custom callback with the view dispatcher:
+   ```c
+   app->view_dispatcher = view_dispatcher_alloc();
+   view_dispatcher_enable_queue(app->view_dispatcher);
+   view_dispatcher_set_event_callback_context(app->view_dispatcher, app); // make sure context is app.
+   view_dispatcher_set_custom_event_callback(app->view_dispatcher, demo_custom_callback); // here
+   // navigation callback from previous step.
+   view_dispatcher_set_navigation_event_callback(app->view_dispatcher, demo_back_event_callback);
+   ```
+
+### on_enter switches View
+- In your on_enter callbacks, you should configure your view (or module) and then switch to the view.
+   ```c
+   void demo_greeting_message_scene_on_enter(void* context) {
+      App* app = context;
+      widget_reset(app->widget);
+      widget_add_string_element(
+        app->widget, 25, 15, AlignLeft, AlignCenter, FontPrimary, "Hello World!");
+      view_dispatcher_switch_to_view(app->view_dispatcher, DemoWidgetView);
+   }
+   ```
+- This example assumes that "DemoWidgetView" is defined in an enum (similar to ``typedef enum { DemoWidgetView, } DemoView;``) and was registered earlier (typically in an ``app_alloc`` method) with code similar to the following:
+   ```c
+   app->widget = widget_alloc();
+   view_dispatcher_add_view(app->view_dispatcher, DemoWidgetView, widget_get_view(app->widget));
+   ```
+
 
 
 ## Advanced Topics
