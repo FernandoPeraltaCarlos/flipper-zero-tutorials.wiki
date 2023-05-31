@@ -738,8 +738,25 @@ If you are using the SceneManager in combination with a ViewDispatcher, there ar
    ```
 
 ## Advanced Topics
-- scene_manager_set_scene_state
-- scene_manager_get_scene_state
+### scene_manager_set_scene_state
+Sets the state (uint32_t) associated with a given scene_id.  This is often used when a menu item is selected, so that when the user returns to the scene, the current menu item can be reselected.
+
+Example:
+   ```c
+   scene_manager_set_scene_state(
+      app->scene_manager, StorageSettingsStart, StorageSettingsStartSubmenuIndexSDInfo);
+   ```
+
+### scene_manager_get_scene_state
+Gets the state (uint32_t) associated with a given scene_id.  This is often used to recall which menu item was previously selected, so reselect the menu item when the scene's on_enter is getting invoked due to a back button being pressed.
+
+Example:
+   ```c
+    submenu_set_selected_item(
+        submenu, scene_manager_get_scene_state(app->scene_manager, StorageSettingsStart));
+    view_dispatcher_switch_to_view(app->view_dispatcher, StorageSettingsViewSubmenu);
+   ```
+
 - scene_manager_handle_custom_event
 - scene_manager_handle_tick_event
 - scene_manager_has_previous_scene
