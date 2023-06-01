@@ -811,8 +811,17 @@ Example:
    scene_manager_search_and_switch_to_previous_scene_one_of(
       ibutton->scene_manager, possible_scenes, COUNT_OF(possible_scenes));
 
-- scene_manager_search_and_switch_to_another_scene
+### scene_manager_search_and_switch_to_another_scene
+``scene_manager_search_and_switch_to_another_scene`` will remove all but the first scene and then add the second scene.  It will then call on_exit on the current scene and on_enter new scene.
 
+Example:
+   ```c
+   // ibutton_scene_save_success_on_event code...
+   if(event.event == iButtonCustomEventBack) {
+      scene_manager_search_and_switch_to_another_scene(
+         ibutton->scene_manager, iButtonSceneSelectKey);
+   }
+   ```
 
 # Additional Resources
 - My [plugins](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/plugins) tutorials cover various UI topics.
