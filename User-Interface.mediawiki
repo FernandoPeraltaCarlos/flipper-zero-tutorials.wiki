@@ -810,6 +810,7 @@ Example:
       iButtonSceneReadKeyMenu, iButtonSceneSavedKeyMenu, iButtonSceneAddType};
    scene_manager_search_and_switch_to_previous_scene_one_of(
       ibutton->scene_manager, possible_scenes, COUNT_OF(possible_scenes));
+   ```
 
 ### scene_manager_search_and_switch_to_another_scene
 ``scene_manager_search_and_switch_to_another_scene`` will remove all but the first scene and then add the second scene.  It will then call on_exit on the current scene and on_enter new scene.
