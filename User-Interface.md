@@ -11,9 +11,6 @@ The most basic UI application uses a ViewPort object.  In this case, the GUI wil
 
 An application using the ViewPort typically registers the callbacks on application start and uses the draw/input callbacks for the lifetime of the application.  Currently official firmware allows view_port_draw_callback_set and view_port_input_callback_set to be invoked multiple times (and subsequent calls will replace the current callbacks) so it is possible to have your input handler switch the draw_callback/input_callback methods to render very different experiences.  Most applications seem to have the input_callback/draw_callback switch based on application state and call different helper methods rather than swapping the callbacks (or they use a [ViewDispatcher](#viewdispatcher) instead of the ViewPort).  
 
-[]
-
-
 ## Key concepts
 ### Import <gui/gui.h> 
 Import the gui header file, which will import view_port, canvas. NOTE: This will also end up importing input/input.h, furi_hal_resources.h, furi.h and a few other headers.
