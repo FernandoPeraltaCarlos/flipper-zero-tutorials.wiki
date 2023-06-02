@@ -52,8 +52,16 @@ Register our input callback.
 view_port_input_callback_set(view_port, my_input_callback, my_context);
 ```
 
+### Set orientation
+The default orientation for the Flipper Zero is ViewPortOrientationHorizontal.  The other options are:  ViewOrientationHorizontalFlip (upside down), ViewPortOrientationVertical (D-pad on bottom), ViewPortOrientationVerticalFlip (D-pad on top).
+
+```c
+view_port_set_orientation(view_port, ViewPortOrientationVertical); // USB/D-pad on bottom
+```
+
 ### Add ViewPort to Gui
-Get a reference to the Gui and add the viewport.
+Get a reference to the Gui and add the viewport.  Although there are additional layouts GuiLayerWindow, GuiLayerStatusBarLeft, GuiLayerStatusBarRight & (system reserved GuiLayerDesktop) you should typically use GuiLayerFullscreen.  The reason is that the GuiLayer will attempt to render GuiLayerFullscreen (and only if not present will it render Window and StatusBar).  The application loader (which is the typical way your application will be launched) uses a GuiLayerFullscreen with an animated hour-glass when it transfers execution to your application.  Therefore, if you use Window and StatusBar they will not show, since you will see the Fullscreen hour-glass animation.  (In some firmware, it may be possible for the Desktop to direction launch your application, so potentially in this case you could use Window.)
+
 ```c
 Gui* gui = furi_record_open(RECORD_GUI);
 gui_add_view_port(gui, view_port, GuiLayerFullscreen);
@@ -68,18 +76,28 @@ furi_record_close(RECORD_GUI);
 view_port_free(view_port);
 ```
 
+## Advanced topics
+### Enabling ViewPort
+You can enable and disable a ViewPort using ``view_port_enabled_set``.  If multiple ViewPort objects are registered and enabled, the one in the 'front' (added most recently) will render.
+
+```c
+view_port_enabled_set(view_port,false); // disable view_port
+view_port_enabled_set(view_port,true); // enable view_port
+```
+
+### Updating ViewPort
+You can request a redraw using ``view_port_update``.
+
+```c
+view_port_update(view_port);
+```
+
+### Height and Width
+Height and Width for ViewPort are only used by GuiLayoutStatusBarLeft/GuiLayoutStatusBarRight.  In general, your code should not use ``view_port_set_width``, ``view_port_get_width``, ``view_port_set_height`` & ``view_port_get_height``; since your ViewPort is likely FullScreen.  You can use ``view_port_get_orientation(view_port);`` to determine the Horizontal/Vertical orientation.
+
 ## Sample
-- [Viewport example app](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/plugins/basic) shows a basic application that uses ViewPort for its UI.
-
-## TODO -Research- Get/Set Width/Height
-- TODO: RESEARCH: There is a get/set width/height.  applications\services\gui\gui.c seems to default width to 8 and doesn't seem to use height?  Also, seems to be used only for viewports the status bar?
+- [Viewport example app](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/ui/viewport_demo) shows a basic application that uses ViewPort for its UI.
  
-## TODO -Research- GuiLayerWindow
-- TODO: RESEARCH: I have only used GuiLayerFullscreen (passing to gui_add_view_port). Need to try  GuiLayerWindow, GuiLayerStatusBarLeft, GuiLayerStatusBarRight.
-
-## TODO -Research- ViewPortOrientationVertical
-- TODO: RESEARCH: I have only used default ViewPort orientation. Need to try ViewPortOrientationHorizontalFlip, ViewPortOrientationVertical, and ViewPortOrientationVerticalFlip.
-
 # Canvas
 The Canvas is an object for drawing on the LCD monochrome display (128x64).  Depending on the orientation, the display may be a 64x128.  Methods are exposed to get the canvas_width and canvas_height of a canvas.  Typically, your drawing callback is invoked with a Canvas object that you can use to draw on.
 
