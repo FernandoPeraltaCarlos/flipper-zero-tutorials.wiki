@@ -233,6 +233,18 @@ view_dispatcher_add_view(view_dispatcher, MyDemoViewId, view);
 view_dispatcher_add_view(view_dispatcher, MyOtherDemoViewId, view);
 ```
 
+### Navigation events
+If the View's previous_callback is not set, or returns VIEW_IGNORE, then the navigation_event_callback will be invoked.  If navigation_event_callback returns false, then the view_dispatcher_stop will be invoked.  You must use ``view_dispatcher_set_navigation_event_callback`` if you want the back button to eventually terminate your application.  There is currently a comment in ``view_dispatcher_handle_input`` that says ``TODO: should we allow view_dispatcher to stop without navigation_event_callback?``, so this requirement may change in the future.
+
+```c
+bool my_view_dispatcher_navigation_event_callback(void* context) {
+  // Return true if you handled the event, or if you want to ignore the event.
+  // Only return false if you want the ViewDispatcher to stop.
+  return true; 
+}
+view_dispatcher_set_navigation_event_callback(view_dispatcher, my_view_dispatcher_navigation_event_callback);
+```
+
 ### Attach view dispatcher to Gui
 Attach the view dispatcher to the GUI.
 ```c
@@ -262,7 +274,7 @@ view_dispatcher_stop(view_dispatcher);
 ### Free resources
 When your application is done, you should disable the free the resources you allocated.
 ```c
-view_dispatcher_remove_view(view_dispatcher, MyDemoViewId);
+view_dispatcher_remove_view(view_dispatcher, MyDemoViewId); // Be sure to remove your view.
 view_free(view);
 view_dispatcher_free(view_dispatcher);
 furi_record_close(RECORD_GUI);
@@ -283,18 +295,6 @@ view_dispatcher_set_custom_event_callback(view_dispatcher, my_view_dispatcher_cu
 
 uint32_t event_id = 42; // Send a custom event of 42 to the custom_event_callback.
 view_dispatcher_send_custom_event(view_dispatcher, event_id);
-```
-
-### Navigation events
-If the View's previous_callback is not set, or returns VIEW_IGNORE, then the navigation_event_callback will be invoked.  If navigation_event_callback returns false, then the view_dispatcher_stop will be invoked.
-
-```c
-bool my_view_dispatcher_navigation_event_callback(void* context) {
-  // Return true if you handled the event, or if you want to ignore the event.
-  // Only return false if you want the ViewDispatcher to stop.
-  return true; 
-}
-view_dispatcher_set_navigation_event_callback(view_dispatcher, my_view_dispatcher_navigation_event_callback);
 ```
 
 ### Tick events
