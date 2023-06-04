@@ -308,10 +308,7 @@ uint32_t tick_period = furi_ms_to_ticks(1000);
 view_dispatcher_set_tick_event_callback(view_dispatcher, my_view_dispatcher_tick_event_callback, tick_period);
 ```
 ## Sample
-- See TODO section below.
-
-## TODO -Sample- ViewDispatcher
-- Create sample that only uses ViewDispatcher.
+- [ViewDispatcher example app](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/ui/viewdispatcher_demo) shows a basic application that uses ViewDispatcher for its UI.
 
 # View
 A View is the objects that are added to the [ViewDispatcher](#viewdispatcher) and referenced later in the ViewDispatcher by id.  A View is similar to a ViewPort, in that callbacks can be set for draw and input (view_set_draw_callback and view_set_input_callback), but there are a lot more callbacks that can also be registered with a View.  There are many Gui modules for various tasks, like input, file dialogs, menus, etc. and each of them have a View associated with the module (typically *module_name*_get_view(module) is the function that returns the View).
