@@ -829,6 +829,9 @@ Example:
    }
    ```
 
+## Sample
+- [Scenes example app](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/ui/basic_scenes) shows a basic application that uses SceneManager and ViewDispatcher for controlling its UI.
+
 # Additional Resources
 - My [plugins](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/plugins) tutorials cover various UI topics.
 - Instantiator.dev has written about the Flipper Zero in these [posts](https://instantiator.dev).
