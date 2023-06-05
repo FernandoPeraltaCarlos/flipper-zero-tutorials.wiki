@@ -19,6 +19,9 @@ Clears the buffers, cursors and header text that is associated with the TextInpu
 ## text_input_set_header_text
 Sets the header text (prompt at the top of input).  
 
+## text_input_set_validator
+When ENTER is pressed on the keyboard, if a validator is set it will invoke the validation callback to confirm the entry is valid.  The callback returns true if the entry is valid, and false if it is invalid. ``text_input_set_validator`` sets the ``TextInputValidatorCallback`` and context parameter to pass to the validation callback.  The TextInputValidator takes three parameters.  The first parameter (const char* text) is the text to validate. The second parameter is a FuriString* with the error message to display.  The third parameter is the context that was originally passed to ``text_input_set_validator``.
+
 ## text_input_get_view
 Returns the View associated with a TextInput.
 
