@@ -3,6 +3,7 @@ Here are a few ideas that I hope to add soon:
 - Debugging
 - UI Modules
 - UI Widgets
+- Icon animation & elements.
 - UI - Writing your own Module
 - GPIO
 - SubGHZ (file formats, APIs)
