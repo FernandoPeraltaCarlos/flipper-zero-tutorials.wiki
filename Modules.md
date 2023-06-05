@@ -8,3 +8,19 @@ For a list of all of the modules available in applications/services/gui, please 
 Lots of information we can add about Widget. I wonder if Instantiator has anything written already?
 
 # TODO - Write about each module
+
+# Text Input
+## text_input_alloc
+Returns a TextInput object & allocates resources (such as model and timer).
+
+## text_input_reset
+Clears the buffers, cursors and header text that is associated with the TextInput.  This is already called for your during ``text_input_alloc``.
+
+## text_input_set_header_text
+Sets the header text (prompt at the top of input).  
+
+## text_input_get_view
+Returns the View associated with a TextInput.
+
+## text_input_free
+
