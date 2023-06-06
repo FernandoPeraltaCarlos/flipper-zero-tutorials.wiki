@@ -10,7 +10,7 @@ Lots of information we can add about Widget. I wonder if Instantiator has anythi
 # TODO - Write about each module
 
 # TextInput
-<img alt='text-input' src='https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/a37a36c7-53cf-430f-aff3-95f4d74140a4' width=30%>
+<img alt='text-input' src='https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/a37a36c7-53cf-430f-aff3-95f4d74140a4' width=30%><br/>
 TextInput is a Module that has a header row (prompt text) and a keyboard for the user to enter data.  When the user clicks on 'ENTER' it will run a validator.  If the validation fails, it will show the validation messsage.  If the validation passes (or there is no validator) then it will invoke the result callback with the text from the user.  Long press on the keyboard inverts the case (lower/upper) from what is displayed.  This keyboard only seems to support uppercase A-Z, lowercase a-z, digits 0-9, space, underscore.
 
 ## header file
