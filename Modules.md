@@ -10,7 +10,7 @@ Lots of information we can add about Widget. I wonder if Instantiator has anythi
 # TODO - Write about each module
 
 # Text Input
-![text-input](https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/a37a36c7-53cf-430f-aff3-95f4d74140a4)
+<img alt='text-input' src='https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/a37a36c7-53cf-430f-aff3-95f4d74140a4' width=30%>
 
 ## text_input_alloc
 Returns a TextInput object & allocates resources (such as model and timer).
@@ -22,8 +22,30 @@ Clears the buffers, cursors and header text that is associated with the TextInpu
 Sets the header text (prompt at the top of input).  
 
 ## text_input_set_validator
-![text-input-validation-error](https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/ccb4fb21-92c2-499d-b1cf-e329e869b9fb)
-When ENTER is pressed on the keyboard, if a validator is set it will invoke the validation callback to confirm the entry is valid.  The callback returns true if the entry is valid, and false if it is invalid. ``text_input_set_validator`` sets the ``TextInputValidatorCallback`` and context parameter to pass to the validation callback.  The TextInputValidator takes three parameters.  The first parameter (const char* text) is the text to validate. The second parameter is a FuriString* with the error message to display.  The third parameter is the context that was originally passed to ``text_input_set_validator``.  NOTE: The validation message does not automatically wrap, so you need to test your message to ensure it fits properly (use \n for forced line breaks).
+<img alt='text-input' src='https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/ccb4fb21-92c2-499d-b1cf-e329e869b9fb' width=30%><br/>
+When ENTER is pressed on the keyboard, if a validator is set it will invoke the validation callback to confirm the entry is valid.  The callback returns true if the entry is valid, and false if it is invalid. ``text_input_set_validator`` sets the ``TextInputValidatorCallback`` and context parameter to pass to the validation callback.  The TextInputValidator takes three parameters.  The first parameter (const char* text) is the text to validate. The second parameter is a FuriString* with the error message to display.  The third parameter is the context that was originally passed to ``text_input_set_validator``.  NOTE: The validation message does not automatically wrap, so you need to test your message to ensure it fits properly (use \n for forced line breaks).  
+
+```c
+// The first parameter is the text the user entered.
+// The second parameter is a FuriString that you can set for returning error message.
+// The third parameter is the context that was passed when registering the callback.
+bool text_input_validator(const char* text, FuriString* error, void* context) {
+    UNUSED(context);
+    bool validated = true;
+    if(strlen(text) < 3) {
+        furi_string_set(error, "123456789012345\nWWWWWWWWWWWW\niiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii!");
+        validated = false;
+    }
+
+    return validated;
+}
+```
+
+When configuring your text_input, you would use code similar to the following:
+  ```c
+  // The context parameter will be the void* context your callback will get.
+  text_input_set_validator(app->text_input, text_input_validator, my_context);
+  ```
 
 ## text_input_set_result_callback
 Sets the result callback that gets invoked when the user presses ENTER on the keyboard and validation passed (or no validator was present).
