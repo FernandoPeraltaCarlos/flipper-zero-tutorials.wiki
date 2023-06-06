@@ -9,7 +9,7 @@ Lots of information we can add about Widget. I wonder if Instantiator has anythi
 
 # TODO - Write about each module
 
-# Text Input
+# TextInput
 <img alt='text-input' src='https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/a37a36c7-53cf-430f-aff3-95f4d74140a4' width=30%>
 
 ## text_input_alloc
