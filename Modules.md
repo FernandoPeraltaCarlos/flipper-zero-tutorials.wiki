@@ -30,8 +30,17 @@ TextInput* text_input = text_input_alloc();
 ## text_input_reset
 Clears the buffers, cursors and header text that is associated with the TextInput.  This is already called for your during ``text_input_alloc``.
 
+```c
+// Clear everything, including the header text.
+text_input_reset(text_input);
+```
+
 ## text_input_set_header_text
 Sets the header text (prompt at the top of input).  
+
+```c
+text_input_set_header_text(text_input, "Enter your name");
+```
 
 ## text_input_set_validator
 <img alt='text-input' src='https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/ccb4fb21-92c2-499d-b1cf-e329e869b9fb' width=30%><br/>
@@ -62,8 +71,31 @@ When configuring your text_input, you would use code similar to the following:
 ## text_input_set_result_callback
 Sets the result callback that gets invoked when the user presses ENTER on the keyboard and validation passed (or no validator was present).
 
+```c
+void text_input_callback(void* context) {
+  UNUSED(context);
+  // User has entered text, which is stored in the buffer we provided when registering this callback.
+}
+```
+
+When configuring your text_input, you would use code similar to the following:
+  ```c
+  uint8_t user_name_size = 16;
+  char* user_name = malloc(user_name_size);
+  text_input_set_result_callback(text_input, text_input_callback, my_context, user_name, user_name_size, true);
+  ```
+
 ## text_input_get_view
 Returns the View associated with a TextInput.
 
+```c
+View* input_view = text_input_get_view(text_input);
+// Typically, apps register the returned View with a view dispatcher, then switch to it to show the view.
+```
+
 ## text_input_free
 Frees all resources allocated by text_input_alloc, including the timer resource.
+
+```c
+text_input_free(text_input);
+```
