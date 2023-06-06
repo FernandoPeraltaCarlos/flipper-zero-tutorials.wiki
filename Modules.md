@@ -11,9 +11,21 @@ Lots of information we can add about Widget. I wonder if Instantiator has anythi
 
 # TextInput
 <img alt='text-input' src='https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/a37a36c7-53cf-430f-aff3-95f4d74140a4' width=30%>
+TextInput is a Module that has a header row (prompt text) and a keyboard for the user to enter data.  When the user clicks on 'ENTER' it will run a validator.  If the validation fails, it will show the validation messsage.  If the validation passes (or there is no validator) then it will invoke the result callback with the text from the user.  Long press on the keyboard inverts the case (lower/upper) from what is displayed.  This keyboard only seems to support uppercase A-Z, lowercase a-z, digits 0-9, space, underscore.
+
+## header file
+Import the header file for the TextInput object.
+
+```c
+#include <gui/modules/text_input.h>
+```
 
 ## text_input_alloc
 Returns a TextInput object & allocates resources (such as model and timer).
+
+```c
+TextInput* text_input = text_input_alloc();
+```
 
 ## text_input_reset
 Clears the buffers, cursors and header text that is associated with the TextInput.  This is already called for your during ``text_input_alloc``.
