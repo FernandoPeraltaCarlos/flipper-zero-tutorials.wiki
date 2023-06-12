@@ -130,20 +130,26 @@ variable_item_list_reset(variable_item_list);
 ## variable_item_list_add
 Adds an item to the list.  Specify the label, total entries for this item, callback, and a context for the item.  The returned object is a VariableItem*, which is updated with ``variable_item_set_current_value_index`` and ``variable_item_set_current_value_text`` to display the current values.
 
+Typically, you have a callback that will update the text based on current item index:
 ```c
-// Typically, you have a callback that will update the text based on current item index.
 void x_offset_change_callback(VariableItem* item) {
    App* app = variable_item_get_context(item); // get context passed during variable_item_list_add.
    uint8_t index = variable_item_get_current_value_index(item);
    variable_item_set_current_value_text(item, x_offset_strings[index]);
    app->x_offset = x_offset_values[index];
 }
-
-VariableItem* item = variable_item_list_add(variable_item_list, "X offset", 10, x_offset_change_callback, app);
-variable_item_set_current_value_index(item, 3);
-variable_item_set_current_value_text(item, x_offset_strings[3]);
 ```
 
+Here is the code that adds an item to the list...
+```c
+VariableItem* item = variable_item_list_add(variable_item_list, "X offset", COUNT_OF(x_offset_strings), x_offset_change_callback, app);
+```
+
+And then you will want to use the returned value to add the current index and text...
+```c
+variable_item_set_current_value_index(item, 0);
+variable_item_set_current_value_text(item, x_offset_strings[0]);
+```
 
 ## variable_item_list_get_view
 Returns the View associated with a VariableItemList.
