@@ -99,3 +99,8 @@ Frees all resources allocated by text_input_alloc, including the timer resource.
 ```c
 text_input_free(text_input);
 ```
+
+# VariableItemList
+![VariableItemList](https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/8c0e3041-d64e-44b3-bf05-88c36245df6f)
+VariableItemList is a Module that is often used for configuration.  Each add item has a label, a current value, an index & a count.  Left and right arrows appear/disappear depending on where your index is relative to the count.  When left or right button is pressed, a callback for that item is invoked.  The callback has access to context and the new index.  The callback typically returns the updated text to display.
+
