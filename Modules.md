@@ -155,6 +155,13 @@ variable_item_set_current_value_index(item, 0);
 variable_item_set_current_value_text(item, x_offset_strings[0]);
 ```
 
+## variable_item_set_current_value_index
+Used to set the current index of the VariableItem* that was returned by ``variable_item_list_add``.  This should be less than the total count that was passed to the add method.  If the index is 0, there will be no left arrow icon.  If the index is (total-1) there will be no right arrow icon.
+
+```c
+variable_item_set_current_value_index(item, 0);
+```
+
 ## variable_item_list_get_view
 Returns the View associated with a VariableItemList.
 
