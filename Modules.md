@@ -104,3 +104,26 @@ text_input_free(text_input);
 <img alt='variable item list' src='https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/8c0e3041-d64e-44b3-bf05-88c36245df6f' width=30%><br/>
 VariableItemList is a Module that is often used for configuration.  Each added item has a label, a current value, an index, a count, and a callback.  Left and right arrows appear/disappear depending on where your index is relative to the count.  When left or right button is pressed, a callback for that item is invoked.  The callback has access to context and the new index.  The callback typically returns the updated text to display.  When up or down is pressed, the selected item changes.  When OK is pressed, the enter callback is invoked.
 
+
+## header file
+Import the header file for the VariableItemList object.
+
+```c
+#include <gui/modules/variable_item_list.h>
+```
+
+## variable_item_list_alloc
+Returns a VariableItemList object & allocates resources (such as model).
+
+```c
+VariableItemList* variable_item_list = variable_item_list_alloc();
+```
+
+## variable_item_list_reset
+Clears the items and strings associated with the list.  TODO: It does not clear out position or window_position; so what happens if different size number of items are added?
+
+```c
+// Remove all the items from the list.
+variable_item_list_reset(variable_item_list);
+```
+
