@@ -101,6 +101,6 @@ text_input_free(text_input);
 ```
 
 # VariableItemList
-![VariableItemList](https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/8c0e3041-d64e-44b3-bf05-88c36245df6f)
-VariableItemList is a Module that is often used for configuration.  Each add item has a label, a current value, an index & a count.  Left and right arrows appear/disappear depending on where your index is relative to the count.  When left or right button is pressed, a callback for that item is invoked.  The callback has access to context and the new index.  The callback typically returns the updated text to display.
+<img alt='variable item list' src='https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/8c0e3041-d64e-44b3-bf05-88c36245df6f' width=30%><br/>
+VariableItemList is a Module that is often used for configuration.  Each add item has a label, a current value, an index & a count.  Left and right arrows appear/disappear depending on where your index is relative to the count.  When left or right button is pressed, a callback for that item is invoked.  The callback has access to context and the new index.  The callback typically returns the updated text to display.  When up or down is pressed, the selected item changes.  When OK is pressed, the enter callback is invoked.
 
