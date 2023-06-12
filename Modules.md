@@ -142,7 +142,11 @@ void x_offset_change_callback(VariableItem* item) {
 
 Here is the code that adds an item to the list...
 ```c
-VariableItem* item = variable_item_list_add(variable_item_list, "X offset", COUNT_OF(x_offset_strings), x_offset_change_callback, app);
+VariableItem* item = variable_item_list_add(variable_item_list, 
+                                            "X offset", // label to display
+                                            COUNT_OF(x_offset_strings), // number of choices
+                                            x_offset_change_callback, // callback
+                                            app); // context [use variable_item_get_context(item) to access]
 ```
 
 And then you will want to use the returned value to add the current index and text...
