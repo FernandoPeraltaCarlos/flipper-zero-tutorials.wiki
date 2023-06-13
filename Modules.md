@@ -176,6 +176,12 @@ Gets the context of the VariableItem* that was specified when the item was added
 App* app = variable_item_get_context(item); // get context passed during variable_item_list_add.
 ```
 
+## variable_item_get_current_value_index
+Gets the current index of the VariableItem*.  Typically, this is used in the update callback to get the current index and then set the new text based on this index.
+
+```c
+uint8_t index = variable_item_get_current_value_index(item);
+```
 
 ## variable_item_list_get_view
 Returns the View associated with a VariableItemList.
@@ -183,6 +189,23 @@ Returns the View associated with a VariableItemList.
 ```c
 View* list_view = variable_item_list_get_view(variable_item_list);
 // Typically, apps register the returned View with a view dispatcher, then switch to it to show the view.
+```
+
+## variable_item_list_set_enter_callback
+Sets a callback to invoke when the OK button is pressed.
+
+Define a callback to invoke:
+```c
+// The selected item index is a uint32_t but the internal position index is actually a uint8_t.
+void enter_callback(void* context, uint32_t index) {
+}
+```
+
+Register the callback to invoke when the OK button is pressed
+```c
+variable_item_list_set_enter_callback(variable_item_list, 
+                                      enter_callback, // callback function to invoke on OK press
+                                      app); // context object to pass to the callback function
 ```
 
 ## variable_item_list_free
