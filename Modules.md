@@ -162,6 +162,21 @@ Used to set the current index of the VariableItem* that was returned by ``variab
 variable_item_set_current_value_index(item, 0);
 ```
 
+## variable_item_set_current_value_text
+Used to set the current text of the VariableItem* that was returned by ``variable_item_list_add``.  This is used both to set the initial value and also in the update callback to change the text based on the ``variable_item_get_current_value_index``.
+
+```c
+variable_item_set_current_value_text(item, x_offset_strings[i]);
+```
+
+## variable_item_get_context
+Gets the context of the VariableItem* that was specified when the item was added.
+
+```c
+App* app = variable_item_get_context(item); // get context passed during variable_item_list_add.
+```
+
+
 ## variable_item_list_get_view
 Returns the View associated with a VariableItemList.
 
