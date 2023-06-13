@@ -214,3 +214,32 @@ Frees all resources allocated by variable_item_list_alloc.
 ```c
 variable_item_list_free(variable_item_list);
 ```
+
+## advanced scenarios
+### variable_item_list_set_selected_item
+Sets which item is selected.  This is helpful if you want restore a previous selection (like have a config screen that continues where it was before).
+
+```c
+variable_item_list_set_selected_item(variable_item_list, index);
+```
+
+### variable_item_set_current_value_index
+Sets which entry is selected within the item.
+
+```c
+variable_item_set_current_value_index(variable_item, index);
+```
+
+### variable_item_set_values_count
+Sets the total number of entries for an item.
+
+```c
+### variable_item_set_values_count(variable_item, new_count);
+```
+
+### variable_item_list_get_selected_item_index
+Gets which item index is selected.  Typically, you would register an enter callback, which will already be provided this index.
+
+```c
+uint8_t current_index = variable_item_list_get_selected_item_index(variable_item_list);
+```
