@@ -32,4 +32,8 @@ The Flipper Zero Sub-GHz communicates with the CC1101 using asynchronous serial 
 ## ASK/OOK decision boundary
 The CC1101 supports 4 dB, 8 dB, 12 dB and 16 dB decision boundary.  This boundary is the strength of the signal relative to the off signal, for the signal to be considered the on signal.
 
+## RSSI
+The RSSI value is an estimate of the signal power level.  The rate at which the RSSI value is updated is based on the bandwidth and the filter length.  You can use RSSI to help the Flipper Zero only start recording data when the signal is at least a certain average strength.  This can be helpful if there are other devices far away broadcasting on the same frequency range as the device you are trying to record.
+
 ## AGC
+The CC1101 supports many settings for automatic gain control.  The primary registers used are [AGCCTRL2](https://www.ti.com/lit/ds/symlink/cc1101.pdf?#page=85), AGCCTRL1 and AGCCTRL0.  These values impact RSSI, Carrier Sense and other aspects.
