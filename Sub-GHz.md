@@ -57,3 +57,25 @@ The Frequency Analyzer is helpful to determine what frequency a device is broadc
 | Freq D | Ordered by frequency (high to low) |
 | Freq A | Ordered by frequency (low to high) |
 
+# Read RAW - SubGHz
+The Read RAW is used to read a signal without interpreting it, just store the RAW data (duration in microseconds of HIGH/LOW signal from CC1101 chip).  You can press the left button to go into a Config menu.  You can set the Frequency in MHz.  You can set the Modulation (which as is really the preset information).  You can set Sound ON/OFF - which will click the speaker each time the data switches from HIGH to LOW.  You can set the RSSI Threshold, which is the minimum signal strength needed for capturing data.
+
+| Modulation | Description |
+|------------|-------------|
+| AM270      | AM (OOK/ASK). 270 kHz bandwidth.  4 dB decision boundary. 3794 data rate. |
+| AM650      | AM (OOK/ASK). 650 kHz bandwidth.  8 dB decision boundary. 3794 data rate. |
+| FM238      | FM (2FSK). 2.380 kHz deviation. 270 kHz bandwidth. 4798 data rate. 16 chan filter w/carrier-sense |
+| FM476      | FM (2FSK). 47.607 kHz deviation. 270 kHz bandwidth. 4798 data rate. 16 chan filter w/carrier-sense |
+| FM95 *     | POCSAG - FM (2FSK). 9.521 kHz deviation. 270 kHz bandwidth. 4798 data rate. 16 chan filter w/carrier-sense |
+| FM15k *    | FM (2FSK). 15.869 kHz deviation. 135 kHz bandwidth. 3794 data rate. 32 chan filter w/carrier-sense |
+| Pagers *   | FM (2FSK). 5.157 kHz deviation. 270 kHz bandwidth. 625 data rate. 16 chan filter w/carrier-sense |
+| HND_1 *    | Honda_1 - FM (2FSK). 15.869 kHz deviation. 270 kHz bandwidth. 15373 data rate. 16 chan filter w/carrier-sense |
+| HND_2 *    | Honda_2 - FM (2FSK). 15.869 kHz deviation. 67 kHz bandwidth. 15373 data rate. 32 chan filter w/carrier-sense |
+
+NOTE: The items above marked with * are not part of the official firmware settings.
+
+Press OK button to start recording the data, then press it again to stop recording.  Once you have a recorded signal, you can:
+- press Left button to erase your recording & arm for recording.
+- press OK button to send the signal (if the frequency is allowed in your region)
+- press Right button to save the file, for analysis or playback later. One you save it, the right button will allow you to rename or delete the file.
+
