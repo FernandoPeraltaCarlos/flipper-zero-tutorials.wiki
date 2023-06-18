@@ -44,7 +44,7 @@ Official firmware has a "Region Information" menu option.  This will display you
 If you try to transmit on an unsupported frequency, you will get the "Transmission is blocked" error message.
 
 # Frequency Analyzer - SubGHz
-The Frequency Analyzer is helpful to determine what frequency a device is broadcasting on.  If you press the right button on the Flipper Zero you can then use the OK button to toggle how to sort the information.
+The Frequency Analyzer is helpful to determine what frequency a device is broadcasting on.  If you press the right button on the Flipper Zero you can then use the OK button to toggle how to sort the information.  When looking at this extended view, there is a box showing the max RSSI for the value (if it exceeds a certain limit) each pixel represents 3dB (in groups of 4 pixels or 12dB groups).
 
 | Label | Description |
 |-------|-------------|
