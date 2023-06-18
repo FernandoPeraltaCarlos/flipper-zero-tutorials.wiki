@@ -36,4 +36,24 @@ The CC1101 supports 4 dB, 8 dB, 12 dB and 16 dB decision boundary.  This boundar
 The RSSI value is an estimate of the signal power level.  The rate at which the RSSI value is updated is based on the bandwidth and the filter length.  You can use RSSI to help the Flipper Zero only start recording data when the signal is at least a certain average strength.  This can be helpful if there are other devices far away broadcasting on the same frequency range as the device you are trying to record.
 
 ## AGC
-The CC1101 supports many settings for automatic gain control.  The primary registers used are [AGCCTRL2](https://www.ti.com/lit/ds/symlink/cc1101.pdf?#page=85), AGCCTRL1 and AGCCTRL0.  These values impact RSSI, Carrier Sense and other aspects.
+The CC1101 supports many settings for automatic gain control (AGC).  The primary registers used are [AGCCTRL2](https://www.ti.com/lit/ds/symlink/cc1101.pdf?#page=85), AGCCTRL1 and AGCCTRL0.  These values impact RSSI, Carrier Sense and other aspects.  
+
+# Region Information - SubGHz
+Official firmware has a "Region Information" menu option.  This will display your region (like "US") and the transmit frequency bands that are supported.  See the list of [frequencies](https://docs.flipperzero.one/sub-ghz/frequencies) based on your region.  Your flipper can still do receive in frequencies outside of this list, for example, in the US one of the receive frequencies is 868.35MHz (even though you can't transmit).
+
+If you try to transmit on an unsupported frequency, you will get the "Transmission is blocked" error message.
+
+# Frequency Analyzer - SubGHz
+The Frequency Analyzer is helpful to determine what frequency a device is broadcasting on.  If you press the right button on the Flipper Zero you can then use the OK button to toggle how to sort the information.
+
+| Label | Description |
+|-------|-------------|
+| Seq D | Order in which frequency was first received. (newest to oldest) |
+| Seq A | Order in which frequency was first received. (oldest to newest) |
+| Count D | Ordered by occurrences of the frequency. (most to least) |
+| Count A | Ordered by occurrences of the frequency. (least to most) |
+| RSSI D | Ordered by RSSI [signal strength] of strongest signal for frequency. (strong to weak) |
+| RSSI A | Ordered by RSSI [signal strength] of strongest signal for frequency. (weak to strong) |
+| Freq D | Ordered by frequency. (high to low) |
+| Freq A | Ordered by frequency. (low to high) |
+
