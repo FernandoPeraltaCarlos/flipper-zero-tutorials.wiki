@@ -58,7 +58,7 @@ The Frequency Analyzer is helpful to determine what frequency a device is broadc
 | Freq A | Ordered by frequency (low to high) |
 
 # Read RAW - SubGHz
-The Read RAW is used to read a signal without interpreting it, just store the RAW data (duration in microseconds of HIGH/LOW signal from CC1101 chip).  You can press the left button to go into a Config menu.  You can set the Frequency in MHz.  You can set the Modulation (which as is really the preset information).  You can set Sound ON/OFF - which will click the speaker each time the data switches from HIGH to LOW.  You can set the RSSI Threshold, which is the minimum signal strength needed for capturing data.
+Read RAW is used to read a signal without interpreting it, just store the RAW data (duration in microseconds of HIGH/LOW signal from CC1101 chip).  You can press the left button to go into a Config menu.  You can set the Frequency in MHz.  You can set the Modulation (which is really the preset information).  You can set Sound ON/OFF - which will click the speaker each time the data switches from HIGH to LOW.  You can set the RSSI Threshold, which is the minimum signal strength needed for capturing data.
 
 | Modulation | Description |
 |------------|-------------|
@@ -78,4 +78,18 @@ Press OK button to start recording the data, then press it again to stop recordi
 - press Left button to erase your recording & arm for recording.
 - press OK button to send the signal (if the frequency is allowed in your region)
 - press Right button to save the file, for analysis or playback later. One you save it, the right button will allow you to rename or delete the file.
+
+The saved data is a text file that contains the frequency, the modulation and mostly the raw data.  The positive numbers are the duration in microseconds where there was tone, and the negative numbers are the microseconds where there was silence.
+
+# Read - SubGHz
+Read is used to read a signal and try to match it to an existing known protocol.  You can press the left button to go into a Config menu.  You can set the Frequency in MHz.  You can enable Hopping to hop between a small set of frequencies to be monitored (instead of choosing the frequency). You can set the Modulation (which is really the preset information).  You can set Sound ON/OFF - which will click the speaker each time the data switches from HIGH to LOW.  You can enable "Bin_RAW" (I still need to learn more about this feature).  You can choose to lock the keyboard, which will require you to press Back button three times to reenable the keyboard.  Some firmware has options to Ignore certain protocols (for example to ignore a signal from car alarms).
+
+If a signal matches a protocol, the protocol and id will be displayed.  You can use the Up and Down buttons on the Flipper Zero to choose a signal (the oldest signal is at the top of the list).  Pressing the Ok button will display details about the signal.  You can then use the Ok button again to send the signal (if the frequency is allowed in your region) or you can press the Right button to save the signal.
+
+When you send the signal, the protocol code will use the data to create a transmit timing.  The encoder is interpreting the data from the decoded signal, so it may be slightly different than the received signal.  For example, the encoder could choose to transmit 300 microseconds of tone and 200 microseconds of silence, even though the received signal was 270 microseconds of tone and 230 microseconds of silence.  Typically, the encoder will play a more "ideal to the spec" signal vs. what is captured during a RAW capture.
+
+The saved data is a text file, that contains the details the protocol code needs to be able to recreate the signal.
+
+## TODO - Bin_RAW details
+How does it bucketize?  Does anything above some RSSI match?
 
