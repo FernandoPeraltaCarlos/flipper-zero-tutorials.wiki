@@ -14,3 +14,5 @@ Hopping is the act of bouncing between a small set of frequencies looking for a 
 The CC1101 supports OOK, ASK, 2FSK, GFSK, 4FSK & MSK.  The Flipper Zero Sub-GHz application uses the CC1101 in async mode which only OOK, ASK, 2FSK and GFSK.  OOK and ASK are called "AM" where the amplitude of the carrier frequency is altered.  OOK (On-Off-Keying) the signal is either present or not. ASK (Amplitude Shift Keying) the signal is either low amplitude or large amplitude.  2FSK and GFSK are called "FM" where the signal is either lower than the carrier frequency or higher than the carrier frequency.  In GFSK, instead of the signal instantly jumping from one frequency to another, it quickly slides over to the other frequency.
 
 NOTE: In the Flipper Zero the "Modulation" setting is actually picking a CC1101 preset configuration, which includes attributes like modulation, bandwidth, deviation, data rate, ASK db delta, etc. 
+
+## Bandwidth
