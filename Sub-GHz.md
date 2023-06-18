@@ -97,3 +97,9 @@ How does it bucketize?  Does anything above some RSSI match?
 Add Manually feature will create a random saved signal, without needing to receive the signal.  This uses subghz_scene_set_type which will generate a random number and use that for the key and then feed that to the protocol for saving the signal to the Flipper Zero.  Choose the protocol you would like to create and then enter a name for the saved file.
 
 The saved data is a text file, that contains the details the protocol code needs to be able to recreate the signal (exactly the same as a file that was saved using the Read feature).
+
+# Saved - SubGHz
+Saved feature will allow you to load a saved file.  (These are just text files, so you can edit these files to represent different data than what was originally saved.)
+
+- If the signal is a RAW file, you will go to the RAW menu as if you had just saved a Read RAW signal.
+- If the signal is a known protocol, you will go to a menu with Emulate, Rename, Delete options.  Choosing Emulate will display the technical details of the signal and the Ok button will send the signal (similar UI to clicking on a Read signal, but without the Save option).
