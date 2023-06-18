@@ -13,7 +13,11 @@ Information about ViewPort, View, Canvas, ViewDispatcher & SceneManager.
 Debugging Asserts (with hardware debugger) and doing Logging (no special hardware needed).
 
 ## [Modules](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Modules)
-I haven't started on this page yet (for now, just link to a blog that describes modules at high-level).
+I have only added two modules to this page (for now, mostly a link to a blog that describes modules at high-level).
+
+## [Sub-GHz](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz)
+I'm just starting to document this feature (file formats, APIs, etc.)
+
 
 # Future Pages
 Here are a few ideas that I hope to add soon:
@@ -24,7 +28,6 @@ Here are a few ideas that I hope to add soon:
 - Icon animation & elements.
 - UI - Writing your own Module
 - GPIO
-- SubGHZ (file formats, APIs)
 - CC1101 (details on how to tweak what we receive)
 - IR (file formats, APIs)
 
