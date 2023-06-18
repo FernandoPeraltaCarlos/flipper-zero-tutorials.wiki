@@ -111,7 +111,7 @@ Test feature has three options - Carrier, Packet, Static.
 In Carrier mode, the application displays the RSSI.  Use the Left and Right buttons to change the frequency the Flipper Zero is listening on.  Up and Down buttons change the path (isolate, 315 MHz, 433Mhz, 868 Mhz).  The Flipper has [second stage components](https://docs.flipperzero.one/development/hardware/schematic#t7n8l) which are picked.
 
 ## Packet
-In Packet mode, the application displays the RSSI and number of packets detected.  Use the Left and Right buttons to change the frequency the Flipper Zero is listening on.  Up and Down buttons change the path (isolate, 315 MHz, 433Mhz, 868 Mhz).  The Flipper has [second stage components](https://docs.flipperzero.one/development/hardware/schematic#t7n8l) which are picked.
+In Packet mode, the application displays the RSSI and number of packets detected.  Use the Left and Right buttons to change the frequency the Flipper Zero is listening on.  Up and Down buttons change the path (isolate, 315 MHz, 433Mhz, 868 Mhz).  The Flipper has [second stage components](https://docs.flipperzero.one/development/hardware/schematic#t7n8l) which are picked.  Press the Ok button to switch between receiving Priceton packets and transmitting them.
 
 ## Static
 In Static model, the application will broadcast 1 of 4 static Princeton codes.  Use the Left and Right buttons to change the frequency the Flipper Zero will transmit on.  Up and Down buttons change the static key used.  Ok button transmits the code.
