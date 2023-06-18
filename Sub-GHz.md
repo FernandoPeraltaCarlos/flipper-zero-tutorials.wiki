@@ -103,3 +103,15 @@ Saved feature will allow you to load a saved file.  (These are just text files, 
 
 - If the signal is a RAW file, you will go to the RAW menu as if you had just saved a Read RAW signal.
 - If the signal is a known protocol, you will go to a menu with Emulate, Rename, Delete options.  Choosing Emulate will display the technical details of the signal and the Ok button will send the signal (similar UI to clicking on a Read signal, but without the Save option).
+
+# Test - SubGHz
+Test feature has three options - Carrier, Packet, Static.
+
+## Carrier
+In Carrier mode, the application displays the RSSI.  Use the Left and Right buttons to change the frequency the Flipper Zero is listening on.  Up and Down buttons change the path (isolate, 315 MHz, 433Mhz, 868 Mhz).  The Flipper has [second stage components](https://docs.flipperzero.one/development/hardware/schematic#t7n8l) which are picked.
+
+## Packet
+In Packet mode, the application displays the RSSI and number of packets detected.  Use the Left and Right buttons to change the frequency the Flipper Zero is listening on.  Up and Down buttons change the path (isolate, 315 MHz, 433Mhz, 868 Mhz).  The Flipper has [second stage components](https://docs.flipperzero.one/development/hardware/schematic#t7n8l) which are picked.
+
+## Static
+In Static model, the application will broadcast 1 of 4 static Princeton codes.  Use the Left and Right buttons to change the frequency the Flipper Zero will transmit on.  Up and Down buttons change the static key used.  Ok button transmits the code.
