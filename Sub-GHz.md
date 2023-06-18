@@ -16,7 +16,7 @@ Hopping is the act of bouncing between a small set of frequencies looking for a 
 ## Modulation
 The CC1101 supports OOK, ASK, 2FSK, GFSK, 4FSK & MSK.  The Flipper Zero Sub-GHz application uses the CC1101 in async mode which only OOK, ASK, 2FSK and GFSK.  OOK and ASK are called "AM" where the amplitude of the carrier frequency is altered.  OOK (On-Off-Keying) the signal is either present or not. ASK (Amplitude Shift Keying) the signal is either low amplitude or large amplitude.  2FSK and GFSK are called "FM" where the signal is either lower than the carrier frequency or higher than the carrier frequency.  In GFSK, instead of the signal instantly jumping from one frequency to another, it quickly slides over to the other frequency.
 
-NOTE: In the Flipper Zero the "Modulation" setting is actually picking a CC1101 preset configuration, which includes attributes like modulation, deviation, bandwidth, data rate, ASK db delta, etc. 
+NOTE: In the Flipper Zero the "Modulation" setting is actually picking a CC1101 preset configuration, which includes attributes like modulation, deviation, bandwidth, data rate, ASK decision boundary, AGC settings, etc. 
 
 ## Deviation
 For FM signals, like 2FSK, the signal is not sent on the carrier frequency, but instead is some distance above/below that frequency.  For 2FSK, this distance is the deviation.  Having the proper deviation is almost as important as getting the correct frequency for an FM device, especially when trying to retransmit the signal (as the receiver may be finely tuned to the two frequencies it expects the transmitter to use).  
@@ -29,3 +29,7 @@ Bandwidth concept in Sub-GHz refers to receiving (RX) a signal.  This applies a 
 ## Data rate
 The Flipper Zero Sub-GHz communicates with the CC1101 using asynchronous serial mode.  In this mode, a GPIO pin is used to represent the current state of the received signal.  This GPIO pin is updated at 8x the configured data rate.  For example, if your data rate is 4000 then the data will be updated 32,000 times a second or every 31.25 microseconds.  The higher the data rate, the more accurate the Flipper Zero will time the length of the pulses.  Internal CC1101 seems to be find running at a data rate of 115K (which is within 2 microsecond accuracy) however external CC1101 have been reported to only support rates around 15-20K.  When trying to clone a remote with short pulses, you may need to use higher data rates, so your pulses are properly timed.
 
+## ASK/OOK decision boundary
+The CC1101 supports 4 dB, 8 dB, 12 dB and 16 dB decision boundary.  This boundary is the strength of the signal relative to the off signal, for the signal to be considered the on signal.
+
+## AGC
