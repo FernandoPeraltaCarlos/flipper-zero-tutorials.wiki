@@ -94,7 +94,7 @@ The saved data is a text file, that contains the details the protocol code needs
 How does it bucketize?  Does anything above some RSSI match?
 
 # Add Manually - SubGhz
-Add Manually feature will create a random saved signal, without needing to receive the signal.  This uses subghz_scene_set_type which will generate a random number and use that for the key and then feed that to the protocol for saving the signal to the Flipper Zero.  Choose the protocol you would like to create and then enter a name for the saved file.
+Add Manually feature will create a random saved signal, without needing to receive the signal.  This uses subghz_scene_set_type which will generate a random number and use that for the key and then feed that to the protocol for saving the signal to the Flipper Zero.  Choose [the protocol](https://docs.flipperzero.one/sub-ghz/add-new-remote) you would like to create and then enter a name for the saved file.
 
 The saved data is a text file, that contains the details the protocol code needs to be able to recreate the signal (exactly the same as a file that was saved using the Read feature).
 
@@ -102,7 +102,7 @@ The saved data is a text file, that contains the details the protocol code needs
 Saved feature will allow you to load a saved file.  (These are just text files, so you can edit these files to represent different data than what was originally saved.)
 
 - If the signal is a RAW file, you will go to the RAW menu as if you had just saved a Read RAW signal.
-- If the signal is a known protocol, you will go to a menu with Emulate, Rename, Delete options.  Choosing Emulate will display the technical details of the signal and the Ok button will send the signal (similar UI to clicking on a Read signal, but without the Save option).
+- If the signal is a known protocol, you will go to a menu with Emulate, Rename, Delete options.  Choosing Emulate will display the technical details of the signal and the Ok button will send the signal (similar UI to clicking on a Read signal, but without the Save option).  If the code is a Dynamic code, the SUB file will be updated once the signal is sent.
 
 # Test - SubGHz
 Test feature has three options - Carrier, Packet, Static.
@@ -117,7 +117,7 @@ In Packet mode, the application displays the RSSI and number of packets detected
 In Static model, the application will broadcast 1 of 4 static Princeton codes.  Use the Left and Right buttons to change the frequency the Flipper Zero will transmit on.  Up and Down buttons change the static key used.  Ok button transmits the code.
 
 # Radio Settings - (Some firmware)
-These settings are not enabled in original firmware, however some firmware expose additional options for SubGHz.  
+These settings are not enabled in official firmware, however some firmware expose additional options for SubGHz.  
 
 ## Module
 You can choose between Internal and External radio.  You must connect a CC1101 to the SPI pins to enable the External Radio, otherwise you will get an error.
@@ -133,3 +133,13 @@ Choose how file names are incremented.
 
 ## Debug pin
 Enable a pin to mirror the CC1101 raw data.  Note: This pin will have the signal data even when the signal has not met the RSSI threshold value.
+
+# Static and Dynamic Codes
+Static codes are codes that are broadcast the same time each time the remote is pressed.  The Flipper Zero official firmware supports saving codes that are registered as Static.  
+
+Dynamic codes are codes that change based on some algorithm each time the remote is pressed.  An internal counter is updated and the SUB (SubGHz file) is updated with the new information.  Replaying a dynamic (also known as rolling code) has a high probability of getting out of sync with the remote.  If you replay the old signal, the receiving device may detect this condition.  If you play a newer signal, then the original remote will have an old count (and so it will be sending old signals that will not work).  It is difficult to keep multiple remotes in sync.  The Flipper Zero official firmware does not support saving dynamic codes.  
+
+The Flipper Zero official firmware does allow you to use the [Add Manually](#add-manually) to create a new SUB file, which you can then associate with the receiver.  This is a better solution, since you do not risk getting the original remote out of sync and having to resync the device.  Every time you send a code, the SUB file is updated with new information, so the next code will be later in the sequence.
+
+## Sync with another Flipper
+As mentioned above, it is better to [Add Manually](#add-manually) and just create a new device that you pair with.  If you look at the SUB file and the detailed data presented by the Flipper, and then press Ok to generate a new code, looking at the data & look at the SUB file... eventually you will realize how to modify the SUB file on a second Flipper to match a transmission by your first Flipper.  The data has to be in the SUB file, otherwise the Flipper couldn't keep sending an incrementing code.  You will likely be able to edit a SUB file originally created with [Add Manually[(#add-manually) using a text editor.  If you figure all of the bytes of data you receive, when you emulate your hand-edited SUB file, it should be able to match the signal that your other Flipper will send in the future.  Depending on your firmware, the counters might not increment at the same rate, so it is still possible to get out of sync with the other device (like having to press the button twice as often on one Flipper with one firmware vs another).
