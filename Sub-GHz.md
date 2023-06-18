@@ -48,12 +48,12 @@ The Frequency Analyzer is helpful to determine what frequency a device is broadc
 
 | Label | Description |
 |-------|-------------|
-| Seq D | Order in which frequency was first received. (newest to oldest) |
-| Seq A | Order in which frequency was first received. (oldest to newest) |
-| Count D | Ordered by occurrences of the frequency. (most to least) |
-| Count A | Ordered by occurrences of the frequency. (least to most) |
-| RSSI D | Ordered by RSSI [signal strength] of strongest signal for frequency. (strong to weak) |
-| RSSI A | Ordered by RSSI [signal strength] of strongest signal for frequency. (weak to strong) |
-| Freq D | Ordered by frequency. (high to low) |
-| Freq A | Ordered by frequency. (low to high) |
+| Seq D | Order in which frequency was first received (newest to oldest) |
+| Seq A | Order in which frequency was first received (oldest to newest) |
+| Count D | Ordered by occurrences of the frequency (most to least) |
+| Count A | Ordered by occurrences of the frequency (least to most) |
+| RSSI D | Ordered by RSSI [signal strength] of strongest signal for frequency (strong to weak) |
+| RSSI A | Ordered by RSSI [signal strength] of strongest signal for frequency (weak to strong) |
+| Freq D | Ordered by frequency (high to low) |
+| Freq A | Ordered by frequency (low to high) |
 
