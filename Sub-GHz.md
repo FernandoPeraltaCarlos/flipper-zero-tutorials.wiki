@@ -142,4 +142,56 @@ Dynamic codes are codes that change based on some algorithm each time the remote
 The Flipper Zero official firmware does allow you to use the [Add Manually](#add-manually---subghz) to create a new SUB file, which you can then associate with the receiver.  This is a better solution, since you do not risk getting the original remote out of sync and having to resync the device.  Every time you send a code, the SUB file is updated with new information, so the next code will be later in the sequence.
 
 ## Sync with another Flipper
-As mentioned above, it is better to [Add Manually](#add-manually---subghz) and just create a new device that you pair with.  If you look at the SUB file and the detailed data presented by the Flipper, and then press Ok to generate a new code, looking at the data & look at the SUB file... eventually you will realize how to modify the SUB file on a second Flipper to match a transmission by your first Flipper.  The data has to be in the SUB file, otherwise the Flipper couldn't keep sending an incrementing code.  You will likely be able to edit a SUB file originally created with [Add Manually[(#add-manually---subghz) using a text editor.  If you figure all of the bytes of data you receive, when you emulate your hand-edited SUB file, it should be able to match the signal that your other Flipper will send in the future.  Depending on your firmware, the counters might not increment at the same rate, so it is still possible to get out of sync with the other device (like having to press the button twice as often on one Flipper with one firmware vs another).
+As mentioned above, it is better to [Add Manually](#add-manually---subghz) and just create a new device that you pair with.  If you look at the SUB file and the detailed data presented by the Flipper, and then press Ok to generate a new code, looking at the data & look at the SUB file... eventually you will realize how to modify the SUB file on a second Flipper to match a transmission by your first Flipper.  The data has to be in the SUB file, otherwise the Flipper couldn't keep sending an incrementing code.  You will likely be able to edit a SUB file originally created with [Add Manually](#add-manually---subghz) using a text editor.  If you figure all of the bytes of data you receive, when you emulate your hand-edited SUB file, it should be able to match the signal that your other Flipper will send in the future.  Depending on your firmware, the counters might not increment at the same rate, so it is still possible to get out of sync with the other device (like having to press the button twice as often on one Flipper with one firmware vs another) so it is highly recommended to use Add Manually a new code and register that with the receiver.
+
+# Modulations
+There are a variety of modulations, depending on the firmware you have.
+
+| Modulation | Description |
+|------------|-------------|
+| AM270      | AM (OOK/ASK). 270 kHz bandwidth.  4 dB decision boundary. 3794 data rate. |
+| AM650      | AM (OOK/ASK). 650 kHz bandwidth.  8 dB decision boundary. 3794 data rate. |
+| FM238      | FM (2FSK). 2.380 kHz deviation. 270 kHz bandwidth. 4798 data rate. 16 chan filter w/carrier-sense |
+| FM476      | FM (2FSK). 47.607 kHz deviation. 270 kHz bandwidth. 4798 data rate. 16 chan filter w/carrier-sense |
+| FM95 *     | POCSAG - FM (2FSK). 9.521 kHz deviation. 270 kHz bandwidth. 4798 data rate. 16 chan filter w/carrier-sense |
+| FM15k *    | FM (2FSK). 15.869 kHz deviation. 135 kHz bandwidth. 3794 data rate. 32 chan filter w/carrier-sense |
+| Pagers *   | FM (2FSK). 5.157 kHz deviation. 270 kHz bandwidth. 625 data rate. 16 chan filter w/carrier-sense |
+| HND_1 *    | Honda_1 - FM (2FSK). 15.869 kHz deviation. 270 kHz bandwidth. 15373 data rate. 16 chan filter w/carrier-sense |
+| HND_2 *    | Honda_2 - FM (2FSK). 15.869 kHz deviation. 67 kHz bandwidth. 15373 data rate. 32 chan filter w/carrier-sense |
+
+NOTE: The items above marked with * are not part of the official firmware settings.
+
+# Custom Settings
+In the firmware, the applications\main\subghz\helpers\subghz_txrx.c file loads a "subghz/assets/setting_user" file to further configure the SubGHz application.  In some firmware, this file may be renamed, like "setting_user.txt".  Some firmware use this file for their own configuration, while other firmware set their own configuration in code.  An example of the "setting_user" file may be found in "setting_user.example", where you can rename the file to "setting_user" (or "setting_user.txt") and copy it to your SD CARD/subghz/assets folder to make it apply.  If you have debug logging enabled (Settings, System, LogLevel Debug) then messages should be logged if the file fails to load.
+
+## Comments
+The "setting_user" file is a text file.  If the line starts with a "#" character, the line will be treated as a comment and the Flipper Zero will ignore the contents of that line.  Remove the "#" to uncomment the line.
+
+## Add Standard Frequencies
+If you uncomment the line and set the value to "Add_standard_frequencies: true" then the Flipper will populate the list of standard frequencies for Read and Read RAW.  It will also populate the list of hopper frequencies.
+
+If you uncomment the line and set the value to "Add_standard_frequencies: false" then the Flipper will not populate the frequencies or hopper frequencies.  You must provide at least one uncommented "Frequency" and one uncommented "Hopper_frequency" for your settings file to be valid.
+
+## Default frequency
+If you uncomment the line "Default_frequency: 433920000" then that value will be the default frequency to use when Read or Read RAW is selected.
+
+## Frequency
+If you uncomment the line "Frequency: 300000000" then that frequency will be used for Read, Read RAW and Frequency Analyzer.  You can change the frequency to any valid frequency that the Flipper Zero supports.  The list of frequencies are not in order (so your frequency may be at the beginning or end of the configuration selection when doing Read or Read RAW).  The Flipper Zero does not need to be able to transmit on the frequency for you to add it to this list.  If you set "Add_standard_frequencies: false" then you must provide at least one of these entries.
+
+## Hopper_frequency
+If you uncomment the line "Hopper_frequency: 300000000" then that frequency will be added to the list of hopper frequencies to use when frequency hopping is enabled.  If you set "Add_standard_frequencies: false" then you must provide at least one of these entries.
+
+## Custom preset
+Set the "Custom_preset_name" to a name you would like to show up in Modulation.  Set "Custom_preset_module: CC1101" to specify the module.  Set "Custom_preset_data" to the data for your preset.
+
+AM650 is the following preset data:
+"02 0D 03 07 08 32 0B 06 14 00 13 00 12 30 11 32 10 17 18 18 19 18 1D 91 1C 00 1B 07 20 FB 22 11 21 B6 00 00 00 C0 00 00 00 00 00 00"
+
+### Preset data
+The data is a hexadecimal register number of the CC1101 followed by the hexadecimal value to set for the register.  For example, in AM650 register 0x02 is set to a value of 0x0D and then register 0x03 is set to a value of 0x07.  The pattern continues until "00 00" which signals the end of the register list.  The 8 bytes following that are the PATable, which is the signal strength for transmitting. In the AM650 example, the PATable is "00 C0 00 00 00 00 00 00" (the first byte means the OFF signal will be "00" strength, and the second byte means the ON signal will be "C0" strength, or about 10 dBm).
+
+#### CC1101 Registers
+The [CC1101 datasheet](https://www.ti.com/lit/ds/symlink/cc1101.pdf) contains detailed information about the various registers.
+
+#### PATable
+The value to use in PATable is somewhat complex. This [PATable document](https://www.ti.com/lit/an/swra151a/swra151a.pdf) explains the values.  You should avoid using 0x61 to 0x6F for the CC1101, even though the values are listed in the table.
