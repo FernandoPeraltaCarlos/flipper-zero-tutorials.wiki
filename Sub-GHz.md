@@ -115,3 +115,21 @@ In Packet mode, the application displays the RSSI and number of packets detected
 
 ## Static
 In Static model, the application will broadcast 1 of 4 static Princeton codes.  Use the Left and Right buttons to change the frequency the Flipper Zero will transmit on.  Up and Down buttons change the static key used.  Ok button transmits the code.
+
+# Radio Settings - (Some firmware)
+These settings are not enabled in original firmware, however some firmware expose additional options for SubGHz.  
+
+## Module
+You can choose between Internal and External radio.  You must connect a CC1101 to the SPI pins to enable the External Radio, otherwise you will get an error.
+
+## External Radio 5v
+You can enable the +5 volt GPIO pin.  Typically +5 volts is only supplied when the Flipper is connected to USB-C cable, but this option will provide 5 volts without needing the cable.
+
+## Time in names
+Enable this setting will make your save files have a timestamp by default.
+
+## Counter increment
+Choose how file names are incremented.
+
+## Debug pin
+Enable a pin to mirror the CC1101 raw data.  Note: This pin will have the signal data even when the signal has not met the RSSI threshold value.
