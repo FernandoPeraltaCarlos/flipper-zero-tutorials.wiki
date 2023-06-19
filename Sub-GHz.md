@@ -347,3 +347,17 @@ The [CC1101 datasheet](https://www.ti.com/lit/ds/symlink/cc1101.pdf) contains de
 
 #### PATable
 The value to use in PATable is somewhat complex. This [PATable document](https://www.ti.com/lit/an/swra151a/swra151a.pdf) explains the values.  You should avoid using 0x61 to 0x6F for the CC1101, even though the values are listed in the table.
+
+The table in the document uses dBm, which is a log scale, so mW value is 10^(dBm/10).  Here is a table of common dBm values...
+
+| dBm | mW |
+|---|---|
+| 10 dBm | 10 mW |
+| 7 dBm  | 5.0mW |
+| 5 dBm  | 3.2 mW |
+| 0 dBm | 1.0 mW |
+| -5 dBm | 0.316 mW |
+| -10 dBm | 0.100 mW (100 μW) |
+| -15 dBm | 0.032 mW (32 μW) |
+| -20 dBm | 0.01 mW (10 μW) |
+| -30 dBm | 0.001 mW (1 μW) |
