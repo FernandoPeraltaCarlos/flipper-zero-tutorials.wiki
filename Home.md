@@ -9,7 +9,7 @@ The goal of this wiki is to help document the [Flipper Zero](https://flipperzero
 Feel free to contribute content to the Wiki.  If you'd like to support my work, feel free to [buy me a coffee ☕](https://ko-fi.com/codeallnight). Thanks for reading!
 
 ## Wiki Contributors
-- [Derek Jamison](https://github.com/jamisonderek) - Discord: codeallnight#1337 
+- [Derek Jamison](https://github.com/jamisonderek) - Discord: codeallnight
 
 ## Additional Resources
 - 
