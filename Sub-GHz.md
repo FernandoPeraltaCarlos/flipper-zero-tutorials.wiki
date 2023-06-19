@@ -347,8 +347,9 @@ The [CC1101 datasheet](https://www.ti.com/lit/ds/symlink/cc1101.pdf) contains de
 
 #### PATable
 The value to use in PATable is somewhat complex. This [PATable document](https://www.ti.com/lit/an/swra151a/swra151a.pdf) explains the values.  You should avoid using 0x61 to 0x6F for the CC1101, even though the values are listed in the table.
+The two most common values use are "00" and "C0".  For most frequencies, a value of "C0" represents about 10 dBm (or 10 mW) of power.  A value of "00" represents little-to-no power.
 
-The table in the document uses dBm, which is a log scale, so mW value is 10^(dBm/10).  Here is a table of common dBm values...
+The table in the [document](https://www.ti.com/lit/an/swra151a/swra151a.pdf) uses dBm, which is a log scale.  To convert to mW the formula is 10^(dBm/10).  Here is a table of common dBm values...
 
 | dBm | mW |
 |---|---|
