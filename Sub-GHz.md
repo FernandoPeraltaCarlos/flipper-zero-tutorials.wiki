@@ -317,10 +317,10 @@ The [CC1101 datasheet](https://www.ti.com/lit/ds/symlink/cc1101.pdf) contains de
 |-------------------|-------------|
 | 12 | Modulation: 2FSK or ASK/OOK |
 | 10-11 | Bandwidth & Data rate |
-| 1B-1D | RX: AGC, ASK decision boundaries |
 | 15 | Deviation (for 2FSK) |
 | 22 + PATABLE (last 8 bytes) | broadcast power & ramp |
-|-------------------|-------------|
+| 1B-1D | RX: AGC, ASK decision boundaries |
+| | |
 | 21 | Front-end RX config. 0xB6 is Flipper recommendation, 0x56 is CC1101 default. |
 | 02 + 08 | "02 0D 08 32" - GDO0 output pin is async data w/infinite packet length. |
 | 07 | "07 04" - CRC_AutoFlush (used in most 2FSK profiles, but not relevant for async?) |
@@ -330,17 +330,19 @@ The [CC1101 datasheet](https://www.ti.com/lit/ds/symlink/cc1101.pdf) contains de
 | 19* | "19 16" = 3K, K/2, Bwchan/4 -- Freq offset (Rx vs Tx diff). |
 | 19* | "19 1D" = 4K, K/2, BWchan/8 -- Freq offset (Rx vs Tx diff). |
 | 20 | "20 FB" = Wake on Radio  (WOR @ hours) |
-| 22* | "22 11" = PA1 [OOK]. |
-| 22* | "22 10" = PA0 [2FSK, NO RAMP]. |
-| 22* | "22 17" = PA0 [2FSK, WITH RAMP (7 values)]. |
 | 03 | "03 47" is same as "03 07". Same as defaults. Sets the unused FIFO buffers & can be ignored for async? |
 | 14 + 13 | "14 00 13 02" = 101,562Hz - Channel Spacing (2FSK) |
 | 14 + 13 | "14 00 13 00" = 25,390Hz - Channel Spacing (OOK) |
 | 0A | "0A 00" = (default value) Channel number |
 
-| 1B - 1D | AGC (ASK/OOK decision boundaries) |
-
-
+##### Details
+| Register (in hex) | Details |
+| 12 | "12 #x" - The first digit (Most Significant) is: 0 = 2-FSK. 3 = ASK/OOK. 1 = GFSK. 7 = MSK (>26kBaud) |
+| 12 | "12 x#" - The second digit (Least Significant) is: 0 = No preamble/sync. 4 = No preamble/sync, carrier-sense above threshold. C = Manchester, 15/16, carrier-sense above threshold (not valid for async). 7 = 30/32, carrier-sense above threshold (not valid for async). |
+| 22* | "22 11" = PA1 [OOK]. |
+| 22* | "22 10" = PA0 [2FSK, NO RAMP]. |
+| 22* | "22 17" = PA0 [2FSK, WITH RAMP (7 values)]. |
+| | |
 
 #### PATable
 The value to use in PATable is somewhat complex. This [PATable document](https://www.ti.com/lit/an/swra151a/swra151a.pdf) explains the values.  You should avoid using 0x61 to 0x6F for the CC1101, even though the values are listed in the table.
