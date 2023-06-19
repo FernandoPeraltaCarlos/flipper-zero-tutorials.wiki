@@ -337,6 +337,7 @@ The [CC1101 datasheet](https://www.ti.com/lit/ds/symlink/cc1101.pdf) contains de
 
 ##### Details
 | Register (in hex) | Details |
+|--|--|
 | 12 | "12 #x" - The first digit (Most Significant) is: 0 = 2-FSK. 3 = ASK/OOK. 1 = GFSK. 7 = MSK (>26kBaud) |
 | 12 | "12 x#" - The second digit (Least Significant) is: 0 = No preamble/sync. 4 = No preamble/sync, carrier-sense above threshold. C = Manchester, 15/16, carrier-sense above threshold (not valid for async). 7 = 30/32, carrier-sense above threshold (not valid for async). |
 | 22* | "22 11" = PA1 [OOK]. |
