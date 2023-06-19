@@ -194,65 +194,71 @@ The data is a hexadecimal register number of the CC1101 followed by the hexadeci
 ##### AM650
 ```
 02 0D 03 07 08 32 0B 06 14 00 13 00 12 30 11 32 10 17 18 18 19 18 1D 91 1C 00 1B 07 20 FB 22 11 21 B6 00 00 00 C0 00 00 00 00 00 00
-Modulation: "12 30" 6:4 MOD_FORMAT[2:0] =>  OOK
+
+Modulation: "12 30" 6:4 MOD_FORMAT[2:0] => OOK
 Bandwidth:  "10 17" 7:6 CHANBW_E[1:0] & 5:4 CHANBW_M[1:0] => 650kHz
 Data rate: "10 17" 3:0 DRATE_E[3:0] & "11 32" 7:0 DRATE_M[7:0] => 3,794
 Decision boundary: "1D 91" 1:0 FILTER_LENGTH[1:0] => 8 dB
 Sync: "12 30" 2:0 SYNC_MODE[2:0] => no preamble/sync
-PATABLE: 00 C0 00 00 00 00 00 00  => OOK, max power [no ramp]
+PATABLE: 00 C0 00 00 00 00 00 00 => OOK, max power [no ramp]
 ```
 
 ##### AM270
 ```  
 02 0D 03 47 08 32 0B 06 14 00 13 00 12 30 11 32 10 67 18 18 19 18 1D 40 1C 00 1B 03 20 FB 22 11 21 B6 00 00 00 C0 00 00 00 00 00 00
-Modulation: "12 30" 6:4 MOD_FORMAT[2:0] =>  OOK
+
+Modulation: "12 30" 6:4 MOD_FORMAT[2:0] => OOK
 Bandwidth:  "10 67" 7:6 CHANBW_E[1:0] & 5:4 CHANBW_M[1:0] => 270.833kHz
 Data rate: "10 67" 3:0 DRATE_E[3:0] & "11 32" 7:0 DRATE_M[7:0] => 3,794
 Decision boundary: "1D 40" 1:0 FILTER_LENGTH[1:0] => 4 dB
 Sync: "12 30" 2:0 SYNC_MODE[2:0] => no preamble/sync
-PATABLE: 00 C0 00 00 00 00 00 00  => OOK, max power [no ramp]
+PATABLE: 00 C0 00 00 00 00 00 00 => OOK, max power [no ramp]
 ```
 
 ##### FM238
 ```
 02 0D 0B 06 08 32 07 04 14 00 13 02 12 04 11 83 10 67 15 04 18 18 19 16 1D 91 1C 00 1B 07 20 FB 22 10 21 56 00 00 C0 00 00 00 00 00 00 00
-Modulation: "12 04" 6:4 MOD_FORMAT[2:0] =>  2FSK
+
+Modulation: "12 04" 6:4 MOD_FORMAT[2:0] => 2FSK
 Deviation: "15 04" 6:4 DEVIATION_E[2:0] & 2:0 DEVIATION_M[2:0] => 2.380kHz
 Bandwidth:  "10 67" 7:6 CHANBW_E[1:0] & 5:4 CHANBW_M[1:0] => 270.833kHz
 Data rate: "10 67" 3:0 DRATE_E[3:0] & "11 83" 7:0 DRATE_M[7:0] => 4,798
 Channel filter samples: "1D 91" 1:0 FILTER_LENGTH[1:0] => 16
 Sync: "12 04" 2:0 SYNC_MODE[2:0] => no preamble/sync, carrier-sense above threshold
-PATABLE: C0 00 00 00 00 00 00 00  => 2FSK, max power [no ramp]
+PATABLE: C0 00 00 00 00 00 00 00 => 2FSK, max power [no ramp]
 ```
 
 ##### FM476
 ```
 02 0D 0B 06 08 32 07 04 14 00 13 02 12 04 11 83 10 67 15 47 18 18 19 16 1D 91 1C 00 1B 07 20 FB 22 10 21 56 00 00 C0 00 00 00 00 00 00 00
-Modulation: "12 04" 6:4 MOD_FORMAT[2:0] =>  2FSK
+
+Modulation: "12 04" 6:4 MOD_FORMAT[2:0] => 2FSK
 Deviation: "15 47" 6:4 DEVIATION_E[2:0] & 2:0 DEVIATION_M[2:0] => 47.607kHz
 Bandwidth:  "10 67" 7:6 CHANBW_E[1:0] & 5:4 CHANBW_M[1:0] => 270.833kHz
 Data rate: "10 67" 3:0 DRATE_E[3:0] & "11 83" 7:0 DRATE_M[7:0] => 4,798
 Channel filter samples: "1D 91" 1:0 FILTER_LENGTH[1:0] => 16
 Sync: "12 04" 2:0 SYNC_MODE[2:0] => no preamble/sync, carrier-sense above threshold
-PATABLE: C0 00 00 00 00 00 00 00  => 2FSK, max power [no ramp]
+PATABLE: C0 00 00 00 00 00 00 00 => 2FSK, max power [no ramp]
 ```
 
 ##### FM95 "POCSAG settings"
 ```
 02 0D 0B 06 08 32 07 04 14 00 13 02 12 04 11 83 10 67 15 24 18 18 19 16 1D 91 1C 00 1B 07 20 FB 22 10 21 56 00 00 C0 00 00 00 00 00 00 00
-Modulation: "12 04" 6:4 MOD_FORMAT[2:0] =>  2FSK
+
+Modulation: "12 04" 6:4 MOD_FORMAT[2:0] => 2FSK
 Deviation: "15 24" 6:4 DEVIATION_E[2:0] & 2:0 DEVIATION_M[2:0] => 9.521kHz
 Bandwidth:  "10 67" 7:6 CHANBW_E[1:0] & 5:4 CHANBW_M[1:0] => 270.833kHz
 Data rate: "10 67" 3:0 DRATE_E[3:0] & "11 83" 7:0 DRATE_M[7:0] => 4,798
 Channel filter samples: "1D 91" 1:0 FILTER_LENGTH[1:0] => 16
 Sync: "12 04" 2:0 SYNC_MODE[2:0] => no preamble/sync, carrier-sense above threshold
-PATABLE: C0 00 00 00 00 00 00 00  => 2FSK, max power [no ramp]
+PATABLE: C0 00 00 00 00 00 00 00 => 2FSK, max power [no ramp]
 ```
 
 ##### FM15k
 ```
 02 0D 03 47 08 32 0B 06 15 32 14 00 13 00 12 00 11 32 10 A7 18 18 19 1D 1D 92 1C 00 1B 04 20 FB 22 17 21 B6 00 00 00 12 0E 34 60 C5 C1 C0
-Modulation: "12 00" 6:4 MOD_FORMAT[2:0] =>  2FSK
+
+Modulation: "12 00" 6:4 MOD_FORMAT[2:0] => 2FSK
 Deviation: "15 32" 6:4 DEVIATION_E[2:0] & 2:0 DEVIATION_M[2:0] => 15.869kHz
 Bandwidth:  "10 A7" 7:6 CHANBW_E[1:0] & 5:4 CHANBW_M[1:0] => 135.417kHz
 Data rate: "10 A7" 3:0 DRATE_E[3:0] & "11 32" 7:0 DRATE_M[7:0] => 3,794
@@ -264,7 +270,8 @@ PATABLE: 00 12 0E 34 60 C5 C1 C0 + "22 17" 2:0 PA_POWER[2:0] => Ramp to full pow
 ##### Pagers
 ```
 02 0D 07 04 08 32 0B 06 10 64 11 93 12 0C 13 02 14 00 15 15 18 18 19 16 1B 07 1C 00 1D 91 20 FB 21 56 22 10 00 00 C0 00 00 00 00 00 00 00
-Modulation: "12 0C" 6:4 MOD_FORMAT[2:0] =>  2FSK
+
+Modulation: "12 0C" 6:4 MOD_FORMAT[2:0] => 2FSK
 Deviation: "15 15" 6:4 DEVIATION_E[2:0] & 2:0 DEVIATION_M[2:0] => 5.157kHz
 Bandwidth:  "10 64" 7:6 CHANBW_E[1:0] & 5:4 CHANBW_M[1:0] => 270.833kHz
 Data rate: "10 64" 3:0 DRATE_E[3:0] & "11 93" 7:0 DRATE_M[7:0] => 625
@@ -272,32 +279,34 @@ Channel filter samples: "1D 91" 1:0 FILTER_LENGTH[1:0] => 16
 Sync: "12 0C" 2:0 SYNC_MODE[2:0] => no preamble/sync, carrier-sense above threshold
 Manchester_en: "12 0C" 3 MANCHESTER_EN => Enabled (but "async" disabled per 27.1)
 Maybe treated as "12 04"?
-PATABLE:  C0 00 00 00 00 00 00 00  => 2FSK, max power [no ramp]
+PATABLE:  C0 00 00 00 00 00 00 00 => 2FSK, max power [no ramp]
 ```
 
 ##### HND_1 "Honda1"
 ```
 02 0D 0B 06 08 32 07 04 14 00 13 02 12 04 11 36 10 69 15 32 18 18 19 16 1D 91 1C 00 1B 07 20 FB 22 10 21 56 00 00 C0 00 00 00 00 00 00 00
-Modulation: "12 04" 6:4 MOD_FORMAT[2:0] =>  2FSK
+
+Modulation: "12 04" 6:4 MOD_FORMAT[2:0] => 2FSK
 Deviation: "15 32" 6:4 DEVIATION_E[2:0] & 2:0 DEVIATION_M[2:0] => 15.869kHz
 Bandwidth:  "10 69" 7:6 CHANBW_E[1:0] & 5:4 CHANBW_M[1:0] => 270.833kHz
 Data rate: "10 69" 3:0 DRATE_E[3:0] & "11 36" 7:0 DRATE_M[7:0] => 15,373
 Channel filter samples: "1D 91" 1:0 FILTER_LENGTH[1:0] => 16
 Sync: "12 04" 2:0 SYNC_MODE[2:0] => no preamble/sync, carrier-sense above threshold
-PATABLE: C0 00 00 00 00 00 00 00  => 2FSK, max power [no ramp]
+PATABLE: C0 00 00 00 00 00 00 00 => 2FSK, max power [no ramp]
 ```
 
 ##### HND_2 "Honda2"
 ```
 02 0D 0B 06 08 32 07 04 14 00 13 02 12 07 11 36 10 E9 15 32 18 18 19 16 1D 92 1C 40 1B 03 20 FB 22 10 21 56 00 00 C0 00 00 00 00 00 00 00
-Modulation: "12 07" 6:4 MOD_FORMAT[2:0] =>  2FSK
+
+Modulation: "12 07" 6:4 MOD_FORMAT[2:0] => 2FSK
 Deviation: "15 32" 6:4 DEVIATION_E[2:0] & 2:0 DEVIATION_M[2:0] => 15.869kHz
 Bandwidth:  "10 E9" 7:6 CHANBW_E[1:0] & 5:4 CHANBW_M[1:0] => 67.708kHz
 Data rate: "10 E9" 3:0 DRATE_E[3:0] & "11 36" 7:0 DRATE_M[7:0] => 15,373
 Channel filter samples: "1D 92" 1:0 FILTER_LENGTH[1:0] => 32
 Sync: "12 07" 2:0 SYNC_MODE[2:0] => 30/32 + carrier-sense (but "30/32" disabled per 27.1)
 Maybe treated as "12 04"?
-PATABLE: C0 00 00 00 00 00 00 00  => 2FSK, max power [no ramp]
+PATABLE: C0 00 00 00 00 00 00 00 => 2FSK, max power [no ramp]
 ```
 
 
