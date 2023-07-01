@@ -191,7 +191,7 @@ canvas_draw_circle(canvas, x, y, r);
 ### Draw icon
 Draws an icon.  In this example, the file MyImage_96x59.png is in the folder specified in the fap_icon_assets property of the application.fam file. 
 
-First you need to include the auto-generated icon file that will get created by your fap_icon_assets property being set.  The file will be named "the name of your appid followed by underscore icons.h".  For example, if your appid is "awesome_demo" then you would include "awesome_demo_icons.h", which should get auto-generated in the "\build\latest\.extapps\awesome_demo" folder.
+First you need to include the auto-generated icon file that will get created by your fap_icon_assets property being set.  The file will be named "the name of your appid followed by underscore icons.h".  For example, if your appid is "awesome_demo" then you would include "awesome_demo_icons.h", which should get auto-generated in the "\\build\\latest\\.extapps\\awesome_demo" folder.
 ```c
 #include "awesome_demo_icons.h"
 ```
