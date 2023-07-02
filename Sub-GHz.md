@@ -364,3 +364,7 @@ The table in the [document](https://www.ti.com/lit/an/swra151a/swra151a.pdf) use
 | -15 dBm | 0.032 mW (32 μW) |
 | -20 dBm | 0.01 mW (10 μW) |
 | -30 dBm | 0.001 mW (1 μW) |
+
+
+
+- [SUB to CSV](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/subghz/scripts/SUB2CSV#readme) script
