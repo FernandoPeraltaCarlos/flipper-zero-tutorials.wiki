@@ -8,15 +8,15 @@ The FuriMessageQueue is typically used in an application for communicating event
 ## [User Interface](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/User-Interface)
 Information about ViewPort, View, Canvas, ViewDispatcher & SceneManager.
 
+## [Sub-GHz](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz)
+Information about the SubGHz CC1101 feature.
+
 # In-progress Pages
 ## [Debugging](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Debugging)
 Debugging Asserts (with hardware debugger) and doing Logging (no special hardware needed).
 
 ## [Modules](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Modules)
 I have only added two modules to this page (for now, mostly a link to a blog that describes modules at high-level).
-
-## [Sub-GHz](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz)
-I'm just starting to document this feature (file formats, APIs, etc.)
 
 
 # Future Pages
