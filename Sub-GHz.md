@@ -369,6 +369,16 @@ For FSK (FM modulated) signals, deviation is the frequency away from the carrier
 7|  2,975 |  5,951 |  11,902 |  23,804 |  47,607 |  95,215 |  190,430 |  380,859 ||
 M (low nibble)||||||||||
 
+##### Decision Boundary
+The lowest 2-bits of register 0x1D set the decision boundary. For ASK (AM modulation) this is the difference between an ON/OFF signal in dB.  For FSK (FM modulation) this is the channel filter samples.
+
+|Lowest two bits of Register 0x1D|Description (FSK)|Description (ASK)|
+|-|-|-|
+|00|8 samples|4dB|
+|01|16 samples|8dB|
+|10|32 samples|12dB|
+|11|64 samples|16dB|
+
 #### PATable
 The value to use in PATable is somewhat complex. This [PATable document](https://www.ti.com/lit/an/swra151a/swra151a.pdf) explains the values.  You should avoid using 0x61 to 0x6F for the CC1101, even though the values are listed in the table.
 The two most common values use are "00" and "C0".  For most frequencies, a value of "C0" represents about 10 dBm (or 10 mW) of power.  A value of "00" represents little-to-no power.
