@@ -1,6 +1,3 @@
-# ** Page under development
-This page is currently under development. I still want to add details on setting the registers for bandwidth, deviation, data rate, etc.  
-
 # Introduction
 Flipper Zero can receive and transmit radio frequencies in the range of 300-348, 387-464, 779-928 MHz with its built-in CC1101 module.  Some firmware also allow connecting an external CC1101 module, which can end up adding extended range (but typically cannot handle higher data rates).  Sub-GHz feature can read, save, and emulate remote controls that operate in the 300-928MHz range (below 1000MHz or 1GHz). These controls are used for interaction with gates, barriers, radio locks, remote control switches, wireless doorbells, smart lights, and more. This feature will not work for remote controls that use Infrared or for remote controls that use Bluetooth, BLE, 2.4GHz, etc.  Flipper Zero can help you to learn if your security is compromised and susceptible to replay attacks.
 
@@ -356,6 +353,21 @@ Higher data rates will make the RAW value timings more accurate, as shown in thi
 
 Data rate is set using the lowest 4-bits of register 0x10 for the Exponent (scale) and all 8-bits of register 0x11 for the Mantissa.  
 For a data rate of 4798 baud, set register 0x10 to [0-F]7 and Register 0x11 to 0x83.  For a data rate of 3794 baud, set register 0x10 to [0-F]7 and Register 0x11 to 0x32.  For a data rate of 15373, set register 0x10 to [0-F]9 and Register 0x11 to 0x36.  For a data rate of 19985 baud, set register 0x10 to [0-F]9 and Register 0x11 to 0x93.  For a data rate of 115051 baud, set register 0x10 to [0-F]C and Register 0x11 to 0x22.  
+
+##### Deviation
+For FSK (FM modulated) signals, deviation is the frequency away from the carrier frequency.  Register 0x15 stores the deviation; with the exponent in the high bits and the mantissa in the low bits.  For a deviation of 2380Hz set Register 0x15 to 0x04.  For a deviation of 47607Hz set Register 0x15 to 0x47. For a deviation of 15869Hz set Register 0x15 to 0x32.
+
+|Hz|0|1|2|3|4|5|6|7|E (high nibble)|
+|-|-|-|-|-|-|-|-|-|-|
+0|  1,587 |  3,174 |    6,348 |  12,695 |  25,391 |  50,781 |  101,563 |  203,125 ||
+1|  1,785 |  3,571 |    7,141 |  14,282 |  28,564 |  57,129 |  114,258 |  228,516 ||
+2|  1,984 |  3,967 |    7,935 |  15,869 |  31,738 |  63,477 |  126,953 |  253,906 ||
+3|  2,182 |  4,364 |    8,728 |  17,456 |  34,912 |  69,824 |  139,648 |  279,297 ||
+4|  2,380 |  4,761 |    9,521 |  19,043 |  38,086 |  76,172 |  152,344 |  304,688 ||
+5|  2,579 |  5,157 |  10,315 |  20,630 |  41,260 |  82,520 |  165,039 |  330,078 ||
+6|  2,777 |  5,554 |  11,108 |  22,217 |  44,434 |  88,867 |  177,734 |  355,469 ||
+7|  2,975 |  5,951 |  11,902 |  23,804 |  47,607 |  95,215 |  190,430 |  380,859 ||
+M (low nibble)||||||||||
 
 #### PATable
 The value to use in PATable is somewhat complex. This [PATable document](https://www.ti.com/lit/an/swra151a/swra151a.pdf) explains the values.  You should avoid using 0x61 to 0x6F for the CC1101, even though the values are listed in the table.
