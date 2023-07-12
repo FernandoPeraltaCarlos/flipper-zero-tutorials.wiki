@@ -1,8 +1,10 @@
 # ** Page under development
-This page is currently under development. I still want to add details on setting the registers for bandwidth, deviation, data rate, etc.  I also want to talk about the SUB file format.  I'd like to improve and add more [tutorials on SubGHz](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/subghz) as well.  If you need the information now, you can watch my [YouTube channel on SubGHz](https://www.youtube.com/playlist?list=PLM1cyTMe-PYKeMm52J8Y_4SKqdm6Utl__) to see how to do it.  Also, feel free to ping me on Discord at @codeallnight.
+This page is currently under development. I still want to add details on setting the registers for bandwidth, deviation, data rate, etc.  
 
 # Introduction
 Flipper Zero can receive and transmit radio frequencies in the range of 300-348, 387-464, 779-928 MHz with its built-in CC1101 module.  Some firmware also allow connecting an external CC1101 module, which can end up adding extended range (but typically cannot handle higher data rates).  Sub-GHz feature can read, save, and emulate remote controls that operate in the 300-928MHz range (below 1000MHz or 1GHz). These controls are used for interaction with gates, barriers, radio locks, remote control switches, wireless doorbells, smart lights, and more. This feature will not work for remote controls that use Infrared or for remote controls that use Bluetooth, BLE, 2.4GHz, etc.  Flipper Zero can help you to learn if your security is compromised and susceptible to replay attacks.
+
+My [YouTube channel on SubGHz](https://www.youtube.com/playlist?list=PLM1cyTMe-PYKeMm52J8Y_4SKqdm6Utl__).
 
 # Sub-GHz concepts
 ## Frequency
@@ -345,6 +347,10 @@ The [CC1101 datasheet](https://www.ti.com/lit/ds/symlink/cc1101.pdf) contains de
 | 22* | "22 17" = PA0 [2FSK, WITH RAMP (7 values)]. |
 | | |
 
+##### Bandwidth and Data rate
+Register 0x10 and 0x11 set the bandwidth and data rate.  For a bandwidth of 650KHz set register 0x10 to 10-1F.  The max bandwidth is 812KHz (set register 0x10 to 00-0F).  For a bandwith of 270KHz set register 0x10 to 60-6F.
+
+
 #### PATable
 The value to use in PATable is somewhat complex. This [PATable document](https://www.ti.com/lit/an/swra151a/swra151a.pdf) explains the values.  You should avoid using 0x61 to 0x6F for the CC1101, even though the values are listed in the table.
 The two most common values use are "00" and "C0".  For most frequencies, a value of "C0" represents about 10 dBm (or 10 mW) of power.  A value of "00" represents little-to-no power.
@@ -365,6 +371,9 @@ The table in the [document](https://www.ti.com/lit/an/swra151a/swra151a.pdf) use
 | -20 dBm | 0.01 mW (10 μW) |
 | -30 dBm | 0.001 mW (1 μW) |
 
+# SUB File Format
+The [Flipper Zero Documentation](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/documentation/file_formats/SubGhzFileFormats.md#transceiver-configuration-data) does a good job describing the file formats in detail.
 
-
+One of my subscribers wrote a script to convert a SUB file into a CSV file.
 - [SUB to CSV](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/subghz/scripts/SUB2CSV#readme) script
+
