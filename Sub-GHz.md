@@ -348,8 +348,14 @@ The [CC1101 datasheet](https://www.ti.com/lit/ds/symlink/cc1101.pdf) contains de
 | | |
 
 ##### Bandwidth and Data rate
-Register 0x10 and 0x11 set the bandwidth and data rate.  For a bandwidth of 650KHz set register 0x10 to 10-1F.  The max bandwidth is 812KHz (set register 0x10 to 00-0F).  For a bandwith of 270KHz set register 0x10 to 60-6F.
+Register 0x10 and 0x11 set the bandwidth and data rate.
 
+Bandwidth is the set using the highest 4-bits of register 0x10. For a bandwidth of 650KHz set register 0x10 to 10-1F.  For a bandwidth of 270KHz set register 0x10 to 60-6F.  The max bandwidth is 812KHz (set register 0x10 to 00-0F).  The min bandwidth is 58KHz (set register 0x10 to F0-FF).
+
+Higher data rates will make the RAW value timings more accurate, as shown in this [YouTube video](https://youtu.be/VxMDdYuRITE).  External CC1101 seems unstable at rates above the 15K-20K range using some firmware.
+
+Data rate is set using the lowest 4-bits of register 0x10 for the Exponent (scale) and all 8-bits of register 0x11 for the Mantissa.  
+For a data rate of 4798 baud, set register 0x10 to [0-F]7 and Register 0x11 to 0x83.  For a data rate of 3794 baud, set register 0x10 to [0-F]7 and Register 0x11 to 0x32.  For a data rate of 15373, set register 0x10 to [0-F]9 and Register 0x11 to 0x36.  For a data rate of 19985 baud, set register 0x10 to [0-F]9 and Register 0x11 to 0x93.  For a data rate of 115051 baud, set register 0x10 to [0-F]C and Register 0x11 to 0x22.  
 
 #### PATable
 The value to use in PATable is somewhat complex. This [PATable document](https://www.ti.com/lit/an/swra151a/swra151a.pdf) explains the values.  You should avoid using 0x61 to 0x6F for the CC1101, even though the values are listed in the table.
