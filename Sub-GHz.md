@@ -407,3 +407,90 @@ The [Flipper Zero Documentation](https://github.com/flipperdevices/flipperzero-f
 One of my subscribers wrote a script to convert a SUB file into a CSV file.
 - [SUB to CSV](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/subghz/scripts/SUB2CSV#readme) script
 
+Here is a Princeton encoded file:
+```
+Filetype: Flipper SubGhz Key File
+Version: 1
+Frequency: 433920000
+Preset: FuriHalSubGhzPresetOok650Async
+Protocol: Princeton
+Bit: 24
+Key: 00 00 00 00 00 52 81 1C
+TE: 154
+```
+
+The Key 52811C can be written out as binary ``010100101000000100011100``.  This is a demodulated signal.
+
+Here is the same remote, but using Read RAW:
+```
+Filetype: Flipper SubGhz RAW File
+Version: 1
+Frequency: 433920000
+Preset: FuriHalSubGhzPresetOok650Async
+Protocol: RAW
+RAW_Data: 133 -4806 163 -468 453 -166 123 -500 437 -200 145 -470 129 -472 439 -198 145 -474 441 -176 139 -456 173 -468 133 -490 131 -466 139 -500 129 -472 475 -166 145 -474 127 -472 165 -450 469 -168 459 -174 427 -168 177 -436 161 -472 131 -4816 131 -486 471 -168 145 -476 417 -210 137 -450 173 -466 439 -178 139 -458 473 -168 139 -490 129 -476 141 -476 133 -490 129 -478 133 -494 455 -176 143 -490 135 -452 173 -446 445 -210 429 -168 453 -162 153 -470 131 -482 155 -4802 
+```
+
+The positive numbers are tones, and the negative numbers are silence.  Starting with the data after the big silence (-4806)...
+|Tone|Silence|Value (0=mostly silence, 1=mostly tone)|Signal|
+|-|-|-|-|
+|163|-468|0|0|
+|453|-166|1|01|
+|123|-500|0|010|
+|437|-200|1|0101|
+|145|-470|0|01010|
+|129|-472|0|010100|
+|439|-198|1|0101001|
+|145|-474|0|01010010|
+|441|-176|1|010100101|
+|139|-456|0|0101001010|
+|173|-468|0|01010010100|
+|133|-490|0|010100101000|
+|131|-466|0|0101001010000|
+|139|-500|0|01010010100000|
+|129|-472|0|010100101000000|
+|475|-166|1|0101001010000001|
+|145|-474|0|01010010100000010|
+|127|-472|0|010100101000000100|
+|165|-450|0|0101001010000001000| 
+|469|-168|1|01010010100000010001| 
+|459|-174|1|010100101000000100011| 
+|427|-168|1|0101001010000001000111| 
+|177|-436|0|01010010100000010001110| 
+|161|-472|0|010100101000000100011100| 
+|131|-4816|x|
+
+``010100101000000100011100`` matches the Key 52811C from the other SUB file.
+
+
+In Read there is an option for "Bin_RAW".  Here is what the SUB file would look like (assuming Princeton wasn't registered in protocol_items.c):
+```
+Filetype: Flipper SubGhz Key File
+Version: 1
+Frequency: 433920000
+Preset: FuriHalSubGhzPresetOok650Async
+Protocol: BinRAW
+Bit: 130
+TE: 145
+Bit_RAW: 130
+Data_RAW: 00 00 00 00 01 1D 1D 11 D1 D1 11 11 1D 11 1D DD 11
+```
+
+If you write DATA_RAW out in binary, we get:
+```
+                         0000 0001   0001 1101   0001 1101   
+ 0001 0001   1101 0001   1101 0001   0001 0001   0001 0001
+ 0001 1101   0001 0001   0001 1101   1101 1101   0001 0001
+```
+
+If we ignore the last bit and then regroup we get:
+```
+1000 1110 1000 1110 1000 1000 1110 1000 
+1110 1000 1000 1000 1000 1000 1000 1110 
+1000 1000 1000 1110 1110 1110 1000 1000 1
+```
+
+The 1 represents a tone and the 0 represents silence.  So short tone followed by long silence is ``1000`` (which we can encode as a 0) and long tone followed by short silence is ``1110`` (which we can encode as a 1).  That gives us ``010100101000000100011100``, which matches the previous files.
+
+
+Princeton uses "Short tone+Long silence" for 0 and "Long tone+Short silence for 1".  Other protocols may use a fixed length tone or a fixed length silence, or even something more complex.  Hopefully this helps you understand the relationship between ReadRAW (tone/silence timings), ReadBin (tone/silence represented by series of 1 or 0, with TE being the microsecond duration), and Princeton (or another encoding) where the bits are combined to represent data.
