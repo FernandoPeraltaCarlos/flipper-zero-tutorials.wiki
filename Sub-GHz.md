@@ -407,6 +407,7 @@ The [Flipper Zero Documentation](https://github.com/flipperdevices/flipperzero-f
 One of my subscribers wrote a script to convert a SUB file into a CSV file.
 - [SUB to CSV](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/subghz/scripts/SUB2CSV#readme) script
 
+## Protocol Princeton
 Here is a Princeton encoded file:
 ```
 Filetype: Flipper SubGhz Key File
@@ -421,6 +422,7 @@ TE: 154
 
 The Key 52811C can be written out as binary ``010100101000000100011100``.  This is a demodulated signal.
 
+## Protocol RAW
 Here is the same remote, but using Read RAW:
 ```
 Filetype: Flipper SubGhz RAW File
@@ -462,7 +464,7 @@ The positive numbers are tones, and the negative numbers are silence.  Starting 
 
 ``010100101000000100011100`` matches the Key 52811C from the other SUB file.
 
-
+## Protocol BinRAW
 In Read there is an option for "Bin_RAW".  Here is what the SUB file would look like (assuming Princeton wasn't registered in protocol_items.c):
 ```
 Filetype: Flipper SubGhz Key File
@@ -492,5 +494,5 @@ If we ignore the last bit and then regroup we get:
 
 The 1 represents a tone and the 0 represents silence.  So short tone followed by long silence is ``1000`` (which we can encode as a 0) and long tone followed by short silence is ``1110`` (which we can encode as a 1).  That gives us ``010100101000000100011100``, which matches the previous files.
 
-
+## Summary
 Princeton uses "Short tone+Long silence" for 0 and "Long tone+Short silence for 1".  Other protocols may use a fixed length tone or a fixed length silence, or even something more complex.  Hopefully this helps you understand the relationship between ReadRAW (tone/silence timings), ReadBin (tone/silence represented by series of 1 or 0, with TE being the microsecond duration), and Princeton (or another encoding) where the bits are combined to represent data.
