@@ -34,6 +34,12 @@ Run the following command to detect your blackmagic probe:
 fbt get_blackmagic
 ```
 
+## Enable Debugging on Flipper
+![Debug-on](https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/a0ccdc48-6ccd-4023-9f6a-d8659309e25f)
+
+On your Flipper, go to Settings, then System, then make sure "Debug" is set to ON.
+
+
 ## Debugging with gdb (from command prompt)
 If you want to debug with GDB you can use fbt to launch the blackmagic probe:
 ```
