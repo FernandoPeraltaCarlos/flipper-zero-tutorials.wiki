@@ -496,3 +496,21 @@ The 1 represents a tone and the 0 represents silence.  So short tone followed by
 
 ## Summary
 Princeton uses "Short tone+Long silence" for 0 and "Long tone+Short silence for 1".  Other protocols may use a fixed length tone or a fixed length silence, or even something more complex.  Hopefully this helps you understand the relationship between ReadRAW (tone/silence timings), ReadBin (tone/silence represented by series of 1 or 0, with TE being the microsecond duration), and Princeton (or another encoding) where the bits are combined to represent data.
+
+# Range
+A lot of factors can impact range.  I did some testing using two Flipper Zeros with AM650 modulation sending a DoorHan signal at different frequencies.  I used an external [CC1101 w/433 antenna](https://www.amazon.com/gp/product/B01DS1WUEQ) and [915MHz antenna](https://www.amazon.com/gp/product/B086ZG5WBR) and [315MHz antenna](https://www.amazon.com/gp/product/B09TW8SPPV).  I used the Sub-GHz Read function on official firmware.  For sending I modified the Saved .SUB files to contain the frequencies I wanted to test and updated official firmware to resend a signal every 10 seconds after the first signal was sent.  I was in an open parking lot for testing and made sure I could receive a repeat signal within a 30-second window from the same location.  Your distance may vary if you use AM270 (should be slightly farther) or FM.
+
+|Freq|TX|RX|Approx distance (feet)|
+|-|-|-|-|
+|315MHz|int|int|140 ft|
+|315MHz|int|ext|225 ft|
+|315MHz|ext|int|90 ft|
+|315MHz|ext|ext|160 ft|
+|433MHz|int|int|50 ft|
+|433MHz|int|ext|120 ft|
+|433MHz|ext|int|110 ft|
+|433MHz|ext|ext|Max (290 ft+)|
+|915MHz|int|int|115 ft|
+|915MHz|int|ext|10 ft|
+|915MHz|ext|int|26 ft|
+|915MHz|ext|ext|4 ft|
