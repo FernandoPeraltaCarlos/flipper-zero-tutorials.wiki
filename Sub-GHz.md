@@ -155,15 +155,27 @@ Choose how file names are incremented.
 ### Debug pin
 Enable a pin to mirror the CC1101 raw data.  Note: This pin will have the signal data even when the signal has not met the RSSI threshold value.
 
-# Static and Dynamic Codes
-Static codes are codes that are broadcast the same time each time the remote is pressed.  The Flipper Zero official firmware supports saving codes that are registered as Static.  
+# CLI (Command Line Interface)
+Coming soon - I will be adding information about the Flipper Zero's CLI (command line interface).  This allows devices such as a phone or computer to communicate with the Flipper Zero using the serial port.
 
-Dynamic codes are codes that change based on some algorithm each time the remote is pressed.  An internal counter is updated and the SUB (SubGHz file) is updated with the new information.  Replaying a dynamic (also known as rolling code) has a high probability of getting out of sync with the remote.  If you replay the old signal, the receiving device may detect this condition.  If you play a newer signal, then the original remote will have an old count (and so it will be sending old signals that will not work).  It is difficult to keep multiple remotes in sync.  The Flipper Zero official firmware does not support saving dynamic codes.  
+# Range
+A lot of factors can impact range.  I did some testing using two Flipper Zeros with AM650 modulation sending a DoorHan signal at different frequencies.  I used an external [CC1101 w/433 antenna](https://www.amazon.com/gp/product/B01DS1WUEQ) and [915MHz antenna](https://www.amazon.com/gp/product/B086ZG5WBR) and [315MHz antenna](https://www.amazon.com/gp/product/B09TW8SPPV).  I used the Sub-GHz Read function on official firmware.  For sending I modified the Saved .SUB files to contain the frequencies I wanted to test and updated official firmware to resend a signal every 10 seconds after the first signal was sent.  I was in an open parking lot for testing and made sure I could receive a repeat signal within a 30-second window from the same location.  Your distance may vary if you use AM270 (should be slightly farther) or FM.
 
-The Flipper Zero official firmware does allow you to use the [Add Manually](#add-manually---subghz) to create a new SUB file, which you can then associate with the receiver.  This is a better solution, since you do not risk getting the original remote out of sync and having to resync the device.  Every time you send a code, the SUB file is updated with new information, so the next code will be later in the sequence.
+|Freq|TX|RX|Approx distance (feet)|
+|-|-|-|-|
+|315MHz|int|int|140 ft|
+|315MHz|int|ext|225 ft|
+|315MHz|ext|int|90 ft|
+|315MHz|ext|ext|160 ft|
+|433MHz|int|int|50 ft|
+|433MHz|int|ext|120 ft|
+|433MHz|ext|int|110 ft|
+|433MHz|ext|ext|Max (290 ft+)|
+|915MHz|int|int|115 ft|
+|915MHz|int|ext|10 ft|
+|915MHz|ext|int|26 ft|
+|915MHz|ext|ext|4 ft|
 
-## Sync with another Flipper
-As mentioned above, it is better to [Add Manually](#add-manually---subghz) and just create a new device that you pair with.  If you look at the SUB file and the detailed data presented by the Flipper, and then press Ok to generate a new code, looking at the data & look at the SUB file... eventually you will realize how to modify the SUB file on a second Flipper to match a transmission by your first Flipper.  The data has to be in the SUB file, otherwise the Flipper couldn't keep sending an incrementing code.  You will likely be able to edit a SUB file originally created with [Add Manually](#add-manually---subghz) using a text editor.  If you figure all of the bytes of data you receive, when you emulate your hand-edited SUB file, it should be able to match the signal that your other Flipper will send in the future.  Depending on your firmware, the counters might not increment at the same rate, so it is still possible to get out of sync with the other device (like having to press the button twice as often on one Flipper with one firmware vs another) so it is highly recommended to use Add Manually a new code and register that with the receiver.
 
 # Modulations
 There are a variety of modulations, depending on the firmware you have.
@@ -181,6 +193,19 @@ There are a variety of modulations, depending on the firmware you have.
 | HND_2 *    | Honda_2 - FM (2FSK). 15.869 kHz deviation. 67 kHz bandwidth. 15373 data rate. 32 chan filter w/carrier-sense |
 
 NOTE: The items above marked with * are not part of the official firmware settings.
+
+
+# Static and Dynamic Codes
+Static codes are codes that are broadcast the same time each time the remote is pressed.  The Flipper Zero official firmware supports saving codes that are registered as Static.  
+
+Dynamic codes are codes that change based on some algorithm each time the remote is pressed.  An internal counter is updated and the SUB (SubGHz file) is updated with the new information.  Replaying a dynamic (also known as rolling code) has a high probability of getting out of sync with the remote.  If you replay the old signal, the receiving device may detect this condition.  If you play a newer signal, then the original remote will have an old count (and so it will be sending old signals that will not work).  It is difficult to keep multiple remotes in sync.  The Flipper Zero official firmware does not support saving dynamic codes.  
+
+The Flipper Zero official firmware does allow you to use the [Add Manually](#add-manually---subghz) to create a new SUB file, which you can then associate with the receiver.  This is a better solution, since you do not risk getting the original remote out of sync and having to resync the device.  Every time you send a code, the SUB file is updated with new information, so the next code will be later in the sequence.
+
+## Sync with another Flipper
+As mentioned above, it is better to [Add Manually](#add-manually---subghz) and just create a new device that you pair with.  If you look at the SUB file and the detailed data presented by the Flipper, and then press Ok to generate a new code, looking at the data & look at the SUB file... eventually you will realize how to modify the SUB file on a second Flipper to match a transmission by your first Flipper.  The data has to be in the SUB file, otherwise the Flipper couldn't keep sending an incrementing code.  You will likely be able to edit a SUB file originally created with [Add Manually](#add-manually---subghz) using a text editor.  If you figure all of the bytes of data you receive, when you emulate your hand-edited SUB file, it should be able to match the signal that your other Flipper will send in the future.  Depending on your firmware, the counters might not increment at the same rate, so it is still possible to get out of sync with the other device (like having to press the button twice as often on one Flipper with one firmware vs another) so it is highly recommended to use Add Manually a new code and register that with the receiver.
+
+
 
 # Custom Settings
 In the firmware, the applications\main\subghz\helpers\subghz_txrx.c file loads a "subghz/assets/setting_user" file to further configure the SubGHz application.  In some firmware, this file may be renamed, like "setting_user.txt".  Some firmware use this file for their own configuration, while other firmware set their own configuration in code.  An example of the "setting_user" file may be found in "setting_user.example", where you can rename the file to "setting_user" (or "setting_user.txt") and copy it to your SD CARD/subghz/assets folder to make it apply.  If you have debug logging enabled (Settings, System, LogLevel Debug) then messages should be logged if the file fails to load.
@@ -517,20 +542,4 @@ The 1 represents a tone and the 0 represents silence.  So short tone followed by
 ## Summary
 Princeton uses "Short tone+Long silence" for 0 and "Long tone+Short silence for 1".  Other protocols may use a fixed length tone or a fixed length silence, or even something more complex.  Hopefully this helps you understand the relationship between ReadRAW (tone/silence timings), ReadBin (tone/silence represented by series of 1 or 0, with TE being the microsecond duration), and Princeton (or another encoding) where the bits are combined to represent data.
 
-# Range
-A lot of factors can impact range.  I did some testing using two Flipper Zeros with AM650 modulation sending a DoorHan signal at different frequencies.  I used an external [CC1101 w/433 antenna](https://www.amazon.com/gp/product/B01DS1WUEQ) and [915MHz antenna](https://www.amazon.com/gp/product/B086ZG5WBR) and [315MHz antenna](https://www.amazon.com/gp/product/B09TW8SPPV).  I used the Sub-GHz Read function on official firmware.  For sending I modified the Saved .SUB files to contain the frequencies I wanted to test and updated official firmware to resend a signal every 10 seconds after the first signal was sent.  I was in an open parking lot for testing and made sure I could receive a repeat signal within a 30-second window from the same location.  Your distance may vary if you use AM270 (should be slightly farther) or FM.
 
-|Freq|TX|RX|Approx distance (feet)|
-|-|-|-|-|
-|315MHz|int|int|140 ft|
-|315MHz|int|ext|225 ft|
-|315MHz|ext|int|90 ft|
-|315MHz|ext|ext|160 ft|
-|433MHz|int|int|50 ft|
-|433MHz|int|ext|120 ft|
-|433MHz|ext|int|110 ft|
-|433MHz|ext|ext|Max (290 ft+)|
-|915MHz|int|int|115 ft|
-|915MHz|int|ext|10 ft|
-|915MHz|ext|int|26 ft|
-|915MHz|ext|ext|4 ft|
