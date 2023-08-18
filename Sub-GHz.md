@@ -24,6 +24,7 @@ Flipper Zero can receive and transmit radio frequencies in the range of 300-348,
 
 Flipper Zero official firmware will not Save/Replay a rolling code.  It does support [adding a remote](https://docs.flipperzero.one/sub-ghz/add-new-remote) which you may be able to pair to your existing system.  When you do this, the SUB file will be updated each time you send a signal using the Flipper Zero.  If you edit the SUB file to match another remote you own, you risk desyncing your remote.
 
+Most devices are registered with the FCC, so it may be helpful to go to [fccid.io](https://fccid.io) and search for the device FCC id to learn additional information about the device you are trying to test.  Often times this will list the frequency, modulation, internal pictures, etc. of the remote or receiver that you are testing.
 
 # Sub-GHz concepts
 ## Frequency
