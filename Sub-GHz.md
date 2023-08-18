@@ -39,12 +39,13 @@ The RSSI value is an estimate of the signal power level.  The rate at which the 
 ## AGC
 The CC1101 supports many settings for automatic gain control (AGC).  The primary registers used are [AGCCTRL2](https://www.ti.com/lit/ds/symlink/cc1101.pdf?#page=85), AGCCTRL1 and AGCCTRL0.  These values impact RSSI, Carrier Sense and other aspects.  
 
-# Region Information - SubGHz
+# Flipper Sub-GHz app
+## Region Information - SubGHz
 Official firmware has a "Region Information" menu option.  This will display your region (like "US") and the transmit frequency bands that are supported.  See the list of [frequencies](https://docs.flipperzero.one/sub-ghz/frequencies) based on your region.  Your flipper can still do receive in frequencies outside of this list, for example, in the US one of the receive frequencies is 868.35MHz (even though you can't transmit).
 
 If you try to transmit on an unsupported frequency, you will get the "Transmission is blocked" error message.
 
-# Frequency Analyzer - SubGHz
+## Frequency Analyzer - SubGHz
 The Frequency Analyzer is helpful to determine what frequency a device is broadcasting on.  If you press the right button on the Flipper Zero you can then use the OK button to toggle how to sort the information.  When looking at this extended view, there is a box showing the max RSSI for the value (if it exceeds a certain limit) each pixel represents 3dB (in groups of 4 pixels or 12dB groups).
 
 | Label | Description |
@@ -58,7 +59,7 @@ The Frequency Analyzer is helpful to determine what frequency a device is broadc
 | Freq D | Ordered by frequency (high to low) |
 | Freq A | Ordered by frequency (low to high) |
 
-# Read RAW - SubGHz
+## Read RAW - SubGHz
 Read RAW is used to read a signal without interpreting it, just store the RAW data (duration in microseconds of HIGH/LOW signal from CC1101 chip).  You can press the left button to go into a Config menu.  You can set the Frequency in MHz.  You can set the Modulation (which is really the preset information).  You can set Sound ON/OFF - which will click the speaker each time the data switches from HIGH to LOW.  You can set the RSSI Threshold, which is the minimum signal strength needed for capturing data.
 
 | Modulation | Description |
@@ -82,7 +83,7 @@ Press OK button to start recording the data, then press it again to stop recordi
 
 The saved data is a text file that contains the frequency, the modulation and mostly the raw data.  The positive numbers are the duration in microseconds where there was tone, and the negative numbers are the microseconds where there was silence.
 
-# Read - SubGHz
+## Read - SubGHz
 Read is used to read a signal and try to match it to an existing known protocol.  You can press the left button to go into a Config menu.  You can set the Frequency in MHz.  You can enable Hopping to hop between a small set of frequencies to be monitored (instead of choosing the frequency). You can set the Modulation (which is really the preset information).  You can set Sound ON/OFF - which will click the speaker each time the data switches from HIGH to LOW.  You can enable "Bin_RAW" (I still need to learn more about this feature).  You can choose to lock the keyboard, which will require you to press Back button three times to reenable the keyboard.  Some firmware has options to Ignore certain protocols (for example to ignore a signal from car alarms).
 
 If a signal matches a protocol, the protocol and id will be displayed.  You can use the Up and Down buttons on the Flipper Zero to choose a signal (the oldest signal is at the top of the list).  Pressing the Ok button will display details about the signal.  You can then use the Ok button again to send the signal (if the frequency is allowed in your region) or you can press the Right button to save the signal.
@@ -91,48 +92,48 @@ When you send the signal, the protocol code will use the data to create a transm
 
 The saved data is a text file, that contains the details the protocol code needs to be able to recreate the signal.
 
-## TODO - Bin_RAW details
+### TODO - Bin_RAW details
 How does it bucketize?  Does anything above some RSSI match?
 
-# Add Manually - SubGhz
+## Add Manually - SubGhz
 Add Manually feature will create a random saved signal, without needing to receive the signal.  This uses subghz_scene_set_type which will generate a random number and use that for the key and then feed that to the protocol for saving the signal to the Flipper Zero.  Choose [the protocol](https://docs.flipperzero.one/sub-ghz/add-new-remote) you would like to create and then enter a name for the saved file.
 
 The saved data is a text file, that contains the details the protocol code needs to be able to recreate the signal (exactly the same as a file that was saved using the Read feature).
 
-# Saved - SubGHz
+## Saved - SubGHz
 Saved feature will allow you to load a saved file.  (These are just text files, so you can edit these files to represent different data than what was originally saved.)
 
 - If the signal is a RAW file, you will go to the RAW menu as if you had just saved a Read RAW signal.
 - If the signal is a known protocol, you will go to a menu with Emulate, Rename, Delete options.  Choosing Emulate will display the technical details of the signal and the Ok button will send the signal (similar UI to clicking on a Read signal, but without the Save option).  If the code is a Dynamic code, the SUB file will be updated once the signal is sent.
 
-# Test - SubGHz
+## Test - SubGHz
 Test feature has three options - Carrier, Packet, Static.
 
-## Carrier
+### Carrier
 In Carrier mode, the application displays the RSSI.  Use the Left and Right buttons to change the frequency the Flipper Zero is listening on.  Up and Down buttons change the path (isolate, 315 MHz, 433Mhz, 868 Mhz).  The Flipper has [second stage components](https://docs.flipperzero.one/development/hardware/schematic#t7n8l) which are picked.
 
-## Packet
+### Packet
 In Packet mode, the application displays the RSSI and number of packets detected.  Use the Left and Right buttons to change the frequency the Flipper Zero is listening on.  Up and Down buttons change the path (isolate, 315 MHz, 433Mhz, 868 Mhz).  The Flipper has [second stage components](https://docs.flipperzero.one/development/hardware/schematic#t7n8l) which are picked.  Press the Ok button to switch between receiving Priceton packets and transmitting them.
 
-## Static
+### Static
 In Static model, the application will broadcast 1 of 4 static Princeton codes.  Use the Left and Right buttons to change the frequency the Flipper Zero will transmit on.  Up and Down buttons change the static key used.  Ok button transmits the code.
 
-# Radio Settings - (Some firmware)
+## Radio Settings - (Some firmware)
 These settings are not enabled in official firmware, however some firmware expose additional options for SubGHz.  
 
-## Module
+### Module
 You can choose between Internal and External radio.  You must connect a CC1101 to the SPI pins to enable the External Radio, otherwise you will get an error.
 
-## External Radio 5v
+### External Radio 5v
 You can enable the +5 volt GPIO pin.  Typically +5 volts is only supplied when the Flipper is connected to USB-C cable, but this option will provide 5 volts without needing the cable.
 
-## Time in names
+### Time in names
 Enable this setting will make your save files have a timestamp by default.
 
-## Counter increment
+### Counter increment
 Choose how file names are incremented.
 
-## Debug pin
+### Debug pin
 Enable a pin to mirror the CC1101 raw data.  Note: This pin will have the signal data even when the signal has not met the RSSI threshold value.
 
 # Static and Dynamic Codes
