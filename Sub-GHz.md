@@ -18,7 +18,7 @@ Advanced topics:
 * [File formats](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#sub-file-format) to understand how to read the .SUB files supported by the Flipper Zero.
 
 # Introduction
-My [YouTube playlist on SubGHz](https://www.youtube.com/playlist?list=PLM1cyTMe-PYKeMm52J8Y_4SKqdm6Utl__).
+My [YouTube playlist on SubGHz](https://www.youtube.com/playlist?list=PLM1cyTMe-PYKeMm52J8Y_4SKqdm6Utl__) has a variety of videos about Sub-GHz radio.
 
 Flipper Zero can receive and transmit radio frequencies in the range of 300-348, 387-464, 779-928 MHz with its built-in CC1101 module.  The frequencies you are allowed to transmit on varies by region.  Most firmware allow connecting an [external CC1101 module](https://github.com/quen0n/flipperzero-ext-cc1101), which can end up adding extended range (but typically cannot handle higher data rates).  Sub-GHz feature can read, save, and emulate remote controls that operate in the 300-928MHz range (below 1000MHz or 1GHz). These controls are used for interaction with gates, barriers, radio locks, remote control switches, wireless doorbells, smart lights, and more. This feature will not work for remote controls that use Infrared or for remote controls that use Bluetooth, BLE, 2.4GHz, etc.  Flipper Zero can help you to learn if your security is compromised and susceptible to replay attacks.
 
