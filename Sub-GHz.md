@@ -31,6 +31,12 @@ Different devices broadcast their signal on different frequencies.  Similar to h
 
 Most devices you find in the United States will be FCC certified and will display the FCC identifier on the device.  You can go to FCCID.io to lookup the device and typically will find the frequency information, along with other information that may help you better understand your device.
 
+## TX/RX
+TX stands for transmitting a signal.  The Flipper Zero needs to be updated with latest database so that it knows what region you are in and then it will enable transmit for frequencies that are valid in your region.
+
+RX stands for receiving a signal.  The Flipper Zero is able to receive signals on a variety of frequencies.  There are some default frequencies which it can receive on, but you can [modify](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#custom-settings) your configuration to enable more frequencies if needed.
+
+
 ## Hopping
 Hopping is the act of bouncing between a small set of frequencies looking for a signal instead of just listening to one frequency.  The larger the list, the more chance there is that you miss part of a signal while listening on a different frequency.
 
