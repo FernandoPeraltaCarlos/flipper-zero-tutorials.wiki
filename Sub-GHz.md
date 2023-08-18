@@ -9,7 +9,7 @@ Flipper Zero Applications:
 * **COMING SOON**: CLI application for Flipper Zero (Phone/PC uses Flipper Zero).
 
 Basic topics:
-* [Distances](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#range) for send/receive on the Flipper Zero.
+* [Distances](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#distance) for send/receive on the Flipper Zero.
 * [Modulation](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#modulations) learn the differences between "AM650" and "FM238".
 * [Static and Dynamic codes](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#static-and-dynamic-codes).  "Rolling code"
 
@@ -158,8 +158,8 @@ Enable a pin to mirror the CC1101 raw data.  Note: This pin will have the signal
 # CLI (Command Line Interface)
 Coming soon - I will be adding information about the Flipper Zero's CLI (command line interface).  This allows devices such as a phone or computer to communicate with the Flipper Zero using the serial port.
 
-# Range
-A lot of factors can impact range.  I did some testing using two Flipper Zeros with AM650 modulation sending a DoorHan signal at different frequencies.  I used an external [CC1101 w/433 antenna](https://www.amazon.com/gp/product/B01DS1WUEQ) and [915MHz antenna](https://www.amazon.com/gp/product/B086ZG5WBR) and [315MHz antenna](https://www.amazon.com/gp/product/B09TW8SPPV).  I used the Sub-GHz Read function on official firmware.  For sending I modified the Saved .SUB files to contain the frequencies I wanted to test and updated official firmware to resend a signal every 10 seconds after the first signal was sent.  I was in an open parking lot for testing and made sure I could receive a repeat signal within a 30-second window from the same location.  Your distance may vary if you use AM270 (should be slightly farther) or FM.
+# Distance
+A lot of factors can impact the distance the Flipper Zero and send and receive signals.  I did some testing using two Flipper Zeros with AM650 modulation sending a DoorHan signal at different frequencies.  I used an external [CC1101 w/433 antenna](https://www.amazon.com/gp/product/B01DS1WUEQ) and [915MHz antenna](https://www.amazon.com/gp/product/B086ZG5WBR) and [315MHz antenna](https://www.amazon.com/gp/product/B09TW8SPPV).  I used the Sub-GHz Read function on official firmware.  For sending I modified the Saved .SUB files to contain the frequencies I wanted to test and updated official firmware to resend a signal every 10 seconds after the first signal was sent.  I was in an open parking lot for testing and made sure I could receive a repeat signal within a 30-second window from the same location.  Your distance may vary if you use AM270 (should be slightly farther) or FM.
 
 |Freq|TX|RX|Approx distance (feet)|
 |-|-|-|-|
