@@ -1,9 +1,28 @@
+# Table of Contents
+
+Introduction:
+* [Introduction](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#introduction) to Sub-GHz radio & YouTube link.
+* [Key concepts & terms](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#sub-ghz-concepts), like frequency, modulation, deviation, etc.
+
+Flipper Zero Applications:
+* ["Sub-GHz" application](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#flipper-sub-ghz-app) for the Flipper Zero.
+* **COMING SOON**: CLI application for Flipper Zero (Phone/PC uses Flipper Zero).
+
+Basic topics:
+* [Distances](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#range) for send/receive on the Flipper Zero.
+* [Modulation](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#modulations) learn the differences between "AM650" and "FM238".
+* [Static and Dynamic codes](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#static-and-dynamic-codes).  "Rolling code"
+
+Advanced topics:
+* [Create custom settings](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#custom-settings) to tune your Flipper Zero Sub-GHz radio!
+* [File formats](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#sub-file-format) to understand how to read the .SUB files supported by the Flipper Zero.
+
 # Introduction
+My [YouTube playlist on SubGHz](https://www.youtube.com/playlist?list=PLM1cyTMe-PYKeMm52J8Y_4SKqdm6Utl__).
+
 Flipper Zero can receive and transmit radio frequencies in the range of 300-348, 387-464, 779-928 MHz with its built-in CC1101 module.  The frequencies you are allowed to transmit on varies by region.  Some firmware allow connecting an external CC1101 module, which can end up adding extended range (but typically cannot handle higher data rates).  Sub-GHz feature can read, save, and emulate remote controls that operate in the 300-928MHz range (below 1000MHz or 1GHz). These controls are used for interaction with gates, barriers, radio locks, remote control switches, wireless doorbells, smart lights, and more. This feature will not work for remote controls that use Infrared or for remote controls that use Bluetooth, BLE, 2.4GHz, etc.  Flipper Zero can help you to learn if your security is compromised and susceptible to replay attacks.
 
 Flipper Zero official firmware will not Save/Replay a rolling code.  It does support [adding a remote](https://docs.flipperzero.one/sub-ghz/add-new-remote) which you may be able to pair to your existing system.  When you do this, the SUB file will be updated each time you send a signal using the Flipper Zero.  If you edit the SUB file to match another remote you own, you risk desyncing your remote.
-
-My [YouTube playlist on SubGHz](https://www.youtube.com/playlist?list=PLM1cyTMe-PYKeMm52J8Y_4SKqdm6Utl__).
 
 # Sub-GHz concepts
 ## Frequency
