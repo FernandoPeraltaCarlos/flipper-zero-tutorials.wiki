@@ -45,3 +45,18 @@ Most of the tutorials I have are about making applications, which can be compile
 * Choose "[Debug] Flash (USB, with resources)"
 * Another method is to just go to your ``.\dist\f7-D\f7-update-local`` folder and copy those files into a folder on the Flipper Zero (I usually drag-and-drop in qFlipper).  You can then DOWN arrow on the Flipper, RIGHT arrow until you are in 'Browser', DOWN arrow to choose the folder on your Flipper, click OK on the "Update" app, choose Run in app, and then RIGHT to install.
 
+# Make your changes
+* Make whatever changes you want (be sure you are in the correct branch if you unselected "copy dev branch only" when you created the fork).
+* Follow the "Build the firmware" instructions
+* Follow the "Deploy firmware to Flipper Zero" instructions
+
+# Update your fork to have new fixes
+* Load your github.com account.
+* Click on Repositories (for example, https://github.com/jamisonderek?tab=repositories)
+* Choose the repository you made.
+* Click on the "Sync fork" button (it should be below the green "Code" button).
+* Hopefully it says "This branch is out of date"
+  * Click "Compare" if you want to understand the differences.
+  * Or click "Update branch" and hopefully it will automatically merge.
+* Follow the "Build the firmware" instructions
+* Follow the "Deploy firmware to Flipper Zero" instructions
