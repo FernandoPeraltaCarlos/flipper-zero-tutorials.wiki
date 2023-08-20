@@ -33,3 +33,15 @@ Most of the tutorials I have are about making applications, which can be compile
 * Type: ``./fbt vscode_dist``
 * Once that completes, close Visual Studio Code & reopen it.
 
+# Build the firmware
+* In VSCode, CTRL+SHIFT+B
+* Choose "[Debug] Build update bundle"
+* Once that completes...
+
+# Deploy firmware to Flipper Zero
+* Connect your Flipper
+* Be sure you close any apps that are connected to the Flipper (like serial port, https://lab.flipper.net/cli, qFlipper, etc.)
+* CTRL+SHIFT+B
+* Choose "[Debug] Flash (USB, with resources)"
+* Another method is to just go to your ``.\dist\f7-D\f7-update-local`` folder and copy those files into a folder on the Flipper Zero (I usually drag-and-drop in qFlipper).  You can then DOWN arrow on the Flipper, RIGHT arrow until you are in 'Browser', DOWN arrow to choose the folder on your Flipper, click OK on the "Update" app, choose Run in app, and then RIGHT to install.
+
