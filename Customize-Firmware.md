@@ -27,3 +27,9 @@ Most of the tutorials I have are about making applications, which can be compile
 * Or: Clone the repository in a command line.  From a command window that is in the parent directory where you want to clone...
   ``git clone --recursive`` _https-url-from-your-clipboard_
 
+# Configure project for VSCode
+* In VSCode, open the project you just created.
+* Right click on fbt.cmd and choose "Open in Integrated Terminal"
+* Type: ``./fbt vscode_dist``
+* Once that completes, close Visual Studio Code & reopen it.
+
