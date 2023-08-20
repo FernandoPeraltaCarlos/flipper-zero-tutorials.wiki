@@ -60,3 +60,6 @@ Most of the tutorials I have are about making applications, which can be compile
   * Or click "Update branch" and hopefully it will automatically merge.
 * Follow the "Build the firmware" instructions
 * Follow the "Deploy firmware to Flipper Zero" instructions
+
+# Resolving conflicts
+* If you made changes to files that were also changed, you may have to resolve the conflicts so that the computer knows what to do.  Often it is less confusing to store off your changes somewhere, accept their change, and then add back your changes.  It all depends on how many changes you had & what the conflicts are.
