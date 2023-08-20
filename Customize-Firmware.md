@@ -11,3 +11,19 @@ Most of the tutorials I have are about making applications, which can be compile
   * You should see "Repository name" with the name of the repository filled out.  You can change this name if you want.
   * If you are okay with latest dev changes, check the "copy the dev branch only" option.  If you need other branches, like release candidates, then uncheck the box.
   * Click the "Create Fork" button.
+
+# Clone the repository
+* Load your github.com account.
+* Click on Repositories (for example, https://github.com/jamisonderek?tab=repositories)
+* Choose the repository you just made.
+* Click on the green "Code" button.
+* Click on the clipboard icon, under Clone/HTTPS.
+* Either: Clone the repository in VS Code
+  * Open VSCode.
+  * Ctrl+Shift+P
+  * type: "Git: Clone (Recursive)"
+  * paste the URL from your clipboard and click Enter
+  * choose a destination 
+* Or: Clone the repository in a command line.  From a command window that is in the parent directory where you want to clone...
+  ``git clone --recursive`` _https-url-from-your-clipboard_
+
