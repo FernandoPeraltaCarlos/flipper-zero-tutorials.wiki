@@ -557,7 +557,7 @@ Princeton uses "Short tone+Long silence" for 0 and "Long tone+Short silence for 
 # APIs
 
 ## Radios
-The Flipper Zero has an internal sub-ghz radio.  The firmware now also supports attaching an external CC1101 radio to the SPI pins.  NOTE: Many of the external radios are tunes to a specific band, such as 433MHz. They will likely perform better than the Flipper Zero at that band, but worse than the Flipper Zero at the other bands.
+The Flipper Zero has an internal CC110 sub-ghz radio.  The firmware now also supports attaching an external CC1101 radio to the SPI pins.  NOTE: Many of the external radios are tunes to a specific band, such as 433MHz. They will likely perform better than the Flipper Zero at that band, but worse than the Flipper Zero at the other bands.
 
 Include these header files:
 ```c
