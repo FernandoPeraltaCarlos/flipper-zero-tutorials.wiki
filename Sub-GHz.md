@@ -19,6 +19,11 @@ Advanced topics:
 * [Create custom settings](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#custom-settings) to tune your Flipper Zero Sub-GHz radio!
 * [File formats](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#sub-file-format) to understand how to read the .SUB files supported by the Flipper Zero.
 
+Programming:
+* [Radios](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#radios)
+* [Send Asynchronous](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#send-asynchronous-transfer)
+* [Send Synchronous](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#send-synchronous-transfer)
+
 # Introduction
 My [YouTube playlist on SubGHz](https://www.youtube.com/playlist?list=PLM1cyTMe-PYKeMm52J8Y_4SKqdm6Utl__) has a variety of videos about Sub-GHz radio.
 
@@ -577,7 +582,7 @@ To select the internal radio device, use the following:
 
 **TODO:** I will add information about the external radio later.  But the basic steps are: To select the external radio device, you would use SUBGHZ_DEVICE_CC1101_EXT_NAME instead.  You would then want to enable +5 pin (if the external device is using a voltage regulator to convert 5-volts to 3.3-volts).  You would also want to add detection to ensure the device is connected.  Any when your application exits, it should disable the 5-volt pin.
 
-## Asynchronous transfer
+## Send Asynchronous transfer
 The CC1101 supports asynchronous transfer mode, which uses a GPIO pin for transmitting data asynchronously.  The Sub-GHz tool uses the method to transfer .SUB files.
 
 Include these header files:
@@ -685,7 +690,7 @@ Free resources we allocated:
     subghz_environment_free(environment);
 ```
 
-## Synchronous transfer 
+## Send Synchronous transfer 
 The CC1101 supports synchronous transfer mode, where the data is sent to the CC1101 and the protocol is processed on the chip.  The Sub-GHz CLI chat application uses the method to transfer text messages to nearby Flipper Zeros.
 
 Include this header file:
