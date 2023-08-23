@@ -631,7 +631,7 @@ Next do some initialization:
     subghz_devices_reset(device);
 ```
 
-Then load the CC1101 preset that you wish to use. Use one of the presets in subghz_device_cc1101_int_interconnect_load_preset.  If the first argument is ``FuriHalSubGhzPresetCustom``, then the second argument is a custom register table (Reg, value, Reg, value, ...,0, 0, PATable [0..7] entries).
+Then load the CC1101 preset that you wish to use. Use one of the presets in [./lib/subghz/devices/preset.h](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/lib/subghz/devices/preset.h).  If the first argument is ``FuriHalSubGhzPresetCustom``, then the second argument is a custom register table (Reg, value, Reg, value, ...,0, 0, PATable [0..7] entries).
 ```c
     subghz_devices_load_preset(device, FuriHalSubGhzPresetOok650Async, NULL);
 ```
