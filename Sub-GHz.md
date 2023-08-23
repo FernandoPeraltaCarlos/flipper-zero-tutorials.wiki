@@ -686,6 +686,68 @@ Free resources we allocated:
 ```
 
 ## Synchronous transfer 
+The CC1101 supports synchronous transfer mode, where the data is sent to the CC1101 and the protocol is processed on the chip.  The Sub-GHz CLI chat application uses the method to transfer text messages to nearby Flipper Zeros.
+
+Include this header file:
 ```c
 #include <lib/subghz/subghz_tx_rx_worker.h>
+```
+
+Allocate the worker: 
+```c
+    subghz_txrx = subghz_tx_rx_worker_alloc();
+```
+
+Start the worker thread:
+```c
+    uint32_t frequency = 433920000;
+    if(subghz_tx_rx_worker_start(subghz_txrx, device, frequency)) {
+        subghz_tx_rx_worker_set_callback_have_read(
+            demo_context->subghz_txrx, subghz_demo_worker_update_rx_event_callback, demo_context);
+    }
+```
+
+Stop charging the battery while transmitting:
+```c
+    furi_hal_power_suppress_charge_enter();
+```
+
+Convert message to byte stream:
+```c
+    FuriString* furi_message = furi_string_alloc();
+    furi_string_printf(furi_message, "Hello Sub-GHz CLI Chat!");
+    uint8_t* message = (uint8_t*)furi_string_get_cstr(furi_message);
+    size_t length = strlen((char*)message);
+    furi_assert(length < 60);
+```
+
+Send the message:
+```c
+    while(!subghz_tx_rx_worker_write(subghz_txrx, message, length)) {
+        // Wait a few milliseconds on failure before trying to send again.
+        furi_delay_ms(20);
+    }
+```
+
+Stop and free the worker thread:
+```c
+    if(subghz_tx_rx_worker_is_running(demo_context->subghz_txrx)) {
+        subghz_tx_rx_worker_stop(demo_context->subghz_txrx);
+    }
+    subghz_tx_rx_worker_free(demo_context->subghz_txrx);
+```
+
+Remove the devices from the registry:
+```c
+    subghz_devices_deinit();
+```
+
+Allow the battery to charge again:
+```c
+    furi_hal_power_suppress_charge_exit();
+```
+
+Free resources we allocated:
+```c
+   furi_string_free(furi_message);
 ```
