@@ -554,4 +554,138 @@ The 1 represents a tone and the 0 represents silence.  So short tone followed by
 ## Summary
 Princeton uses "Short tone+Long silence" for 0 and "Long tone+Short silence for 1".  Other protocols may use a fixed length tone or a fixed length silence, or even something more complex.  Hopefully this helps you understand the relationship between ReadRAW (tone/silence timings), ReadBin (tone/silence represented by series of 1 or 0, with TE being the microsecond duration), and Princeton (or another encoding) where the bits are combined to represent data.
 
+# APIs
 
+## Radios
+The Flipper Zero has an internal sub-ghz radio.  The firmware now also supports attaching an external CC1101 radio to the SPI pins.  NOTE: Many of the external radios are tunes to a specific band, such as 433MHz. They will likely perform better than the Flipper Zero at that band, but worse than the Flipper Zero at the other bands.
+
+Include these header files:
+```c
+   #include <lib/subghz/devices/devices.h>
+   #include <lib/subghz/devices/cc1101_int/cc1101_int_interconnect.h>
+   #include <applications/drivers/subghz/cc1101_ext/cc1101_ext_interconnect.h>
+```
+
+To select the internal radio device, use the following:
+```c
+    // Populate the CC101 device list.
+    subghz_devices_init();
+
+    // Get the internal radio device.
+    const SubGhzDevice* device = subghz_devices_get_by_name(SUBGHZ_DEVICE_CC1101_INT_NAME);
+```
+
+**TODO:** I will add information about the external radio later.  But the basic steps are: To select the external radio device, you would use SUBGHZ_DEVICE_CC1101_EXT_NAME instead.  You would then want to enable +5 pin (if the external device is using a voltage regulator to convert 5-volts to 3.3-volts).  You would also want to add detection to ensure the device is connected.  Any when your application exits, it should disable the 5-volt pin.
+
+## Asynchronous transfer
+The CC1101 supports asynchronous transfer mode, which uses a GPIO pin for transmitting data asynchronously.  The Sub-GHz tool uses the method to transfer .SUB files.
+
+Include these header files:
+```c
+#include <lib/subghz/transmitter.h>
+#include <lib/subghz/protocols/protocol_items.h>
+```
+
+Determine the name of the protocol you want to use for transmitting.  You can find it by opening [./lib/subghz/protocols/protocol_items.c](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/lib/subghz/protocols/protocol_items.c) in your firmware.  Go to the definition of the entry you want, for example ``subghz_protocol_princeton``.  There you will see a .name field getting set, for example ``.name = SUBGHZ_PROTOCOL_PRINCETON_NAME,``.  Go to the definition of the name, for example ``#define SUBGHZ_PROTOCOL_PRINCETON_NAME "Princeton"``.
+
+
+Get the ``SubGhzTransmitter`` for the protocol we want to transmit:
+```c
+// TODO: I think we could use subghz_protocol_princeton.name instead of "Priceton"?
+char* protocol = "Princeton";
+SubGhzEnvironment* environment = subghz_environment_alloc();
+subghz_environment_set_protocol_registry(environment, (void*)&subghz_protocol_registry);
+SubGhzTransmitter* transmitter = subghz_transmitter_alloc_init(environment, protocol);
+```
+
+Next, you need to determine all of the properties that the deserialize will access.  It is often helpful to look at a .SUB file to understand the fields to set. You can also look at the protocols ``deserialize`` method, which may contain additional fields typically not present in the .SUB file; such as ``Repeat``.  For example, [subghz_protocol_encoder_princeton_deserialize](https://github.com/flipperdevices/flipperzero-firmware/blob/4ade0fc76d541ddeffb17f732383e3b8438c0949/lib/subghz/protocols/princeton.c#L145)
+
+Load the data into the ``FlipperFormat``:
+```c
+FlipperFormat* flipper_format = flipper_format_string_alloc();
+uint32_t bits = 24;
+uint32_t te = 390;
+uint32_t repeat = 5;
+uint32_t key = 0x967AB4;
+uint8_t data[8] = {0};
+data[5] = (uint8_t)((key >> 16) & 0xFFU);
+data[6] = (uint8_t)((key >> 8) & 0xFFU);
+data[7] = (uint8_t)(key & 0xFFU);
+flipper_format_insert_or_update_string_cstr(flipper_format, "Protocol", "Princeton");
+flipper_format_insert_or_update_uint32(flipper_format, "Bit", &bits, 1);
+flipper_format_insert_or_update_hex(flipper_format, "Key", data, COUNT_OF(data));
+flipper_format_insert_or_update_uint32(flipper_format, "TE", &te, 1);
+flipper_format_insert_or_update_uint32(flipper_format, "Repeat", &repeat, 1);
+flipper_format_rewind(flipper_format);
+```
+
+Deserialize the FlipperFormat into your ``SubGhzTransmitter``.  For example, for Princeton this will fill out the SubGHzTransmitter's  ``SubGhzProtocolDecoderPrinceton`` (which includes ``SubGhzBlockGeneric`` data) based on parsing the FlipperFormat.  It will also populate ``initance->encoder.upload[]`` with duration and level information (You can think of this as the RAW data timings).
+```c
+    SubGhzProtocolStatus status = subghz_transmitter_deserialize(transmitter, flipper_format);
+    furi_assert(status == SubGhzProtocolStatusOk);
+```
+
+Next do some initialization:
+```c
+    subghz_devices_begin(device);
+    subghz_devices_reset(device);
+```
+
+Then load the CC1101 preset that you wish to use. Use one of the presets in subghz_device_cc1101_int_interconnect_load_preset.  If the first argument is ``FuriHalSubGhzPresetCustom``, then the second argument is a custom register table (Reg, value, Reg, value, ...,0, 0, PATable [0..7] entries).
+```c
+    subghz_devices_load_preset(device, FuriHalSubGhzPresetOok650Async, NULL);
+```
+
+Set the frequency you want to transmit on:
+```c
+    uint32_t frequency = 433920000;
+    // Set the frequency, RF switch path (band), calibrates the oscillator on the CC1101.
+    frequency = subghz_devices_set_frequency(device, frequency);
+```
+
+Stop charging the battery while transmitting:
+```c
+    furi_hal_power_suppress_charge_enter();
+```
+
+Transmit the data:
+```c
+    // Start transmitting (keeps the DMA buffer filled with the encoder.upload[] data)
+    if(subghz_devices_start_async_tx(device, subghz_transmitter_yield, transmitter)) {
+        // Wait for the transmission to complete.
+        while(!(subghz_devices_is_async_complete_tx(device))) {
+            furi_delay_ms(100);
+        }
+
+        // Stop transmitting, debug log (tag="FuriHalSubGhz") the duty cycle information.
+        subghz_devices_stop_async_tx(device);
+    }
+```
+
+Shutdown the device:
+```c
+    subghz_devices_sleep(device);
+    subghz_devices_end(device);
+```
+
+Remove the devices from the registry:
+```c
+    subghz_devices_deinit();
+```
+
+Allow the battery to charge again:
+```c
+    furi_hal_power_suppress_charge_exit();
+```
+
+Free resources we allocated:
+```c
+    flipper_format_free(flipper_format);
+    subghz_transmitter_free(transmitter);
+    subghz_environment_free(environment);
+```
+
+## Synchronous transfer 
+```c
+#include <lib/subghz/subghz_tx_rx_worker.h>
+```
