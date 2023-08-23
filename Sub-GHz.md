@@ -21,8 +21,8 @@ Advanced topics:
 
 Programming:
 * [Radios](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#radios)
-* [Send Asynchronous](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#send-asynchronous-transfer)
-* [Send Synchronous](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#send-synchronous-transfer)
+* [Send Asynchronous](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#send-asynchronous-transfer) like .SUB file
+* [Send Synchronous](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#send-synchronous-transfer) like Sub-GHz CLI Chat app
 
 # Introduction
 My [YouTube playlist on SubGHz](https://www.youtube.com/playlist?list=PLM1cyTMe-PYKeMm52J8Y_4SKqdm6Utl__) has a variety of videos about Sub-GHz radio.
