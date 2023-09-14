@@ -6,19 +6,19 @@ The Flipper Zero registers infrared encoder/decoder protocol entries in ``lib\in
 
 |protocol|preamble|freq|pulse length|maximum address|maximum command|
 |-|-|-|-|-|-|
-|Samsung32|4500/4500| | |  8 (FF 00 00 00)|  8 (FF 00 00 00)|
-|Kaseikyo|3360/1650 | | | 26 (FF FF FF 03)| 10 (FF 03 00 00)|
-|NEC|9000/4500      | | |  8 (FF 00 00 00)|  8 (FF 00 00 00)|
-|NECext|9000/4500   | | | 16 (FF FF 00 00)| 16 (FF FF 00 00)|
-|NEC42|9000/4500    | | | 13 (FF 1F 00 00)|  8 (FF 00 00 00)|
-|NEC42ext|9000/4500 | | | 26 (FF FF FF 03)| 16 (FF FF 00 00)|
-|RC5|none   |36kHz|888uS|  5 (1F 00 00 00)|  6 (3F 00 00 00)|
-|RC5X|none  |36kHz|888uS|  5 (1F 00 00 00)|  7 (7F 00 00 00)|
-|RC6|2666/889       | | |  8 (FF 00 00 00)|  8 (FF 00 00 00)|
-|RCA|4000/4000      | | |  4 (0F 00 00 00)|  8 (FF 00 00 00)|
-|SIRC|2400/600|  40kHz| |  5 (1F 00 00 00)|  7 (7F 00 00 00)|
-|SIRC15|2400/600|40kHz| |  8 (FF 00 00 00)|  7 (7F 00 00 00)|
-|SIRC20|2400/600|40kHz| | 13 (FF 1F 00 00)|  7 (7F 00 00 00)|
+|Samsung32|4500/4500| | | 8-bits (FF 00 00 00)| 8-bits (FF 00 00 00)|
+|Kaseikyo|3360/1650 | | |26-bits (FF FF FF 03)|10-bits (FF 03 00 00)|
+|NEC|9000/4500      | | | 8-bits (FF 00 00 00)| 8-bits (FF 00 00 00)|
+|NECext|9000/4500   | | |16-bits (FF FF 00 00)|16-bits (FF FF 00 00)|
+|NEC42|9000/4500    | | |13-bits (FF 1F 00 00)| 8-bits (FF 00 00 00)|
+|NEC42ext|9000/4500 | | |26-bits (FF FF FF 03)|16-bits (FF FF 00 00)|
+|RC5|none   |36kHz|888uS| 5-bits (1F 00 00 00)| 6-bits (3F 00 00 00)|
+|RC5X|none  |36kHz|888uS| 5-bits (1F 00 00 00)| 7-bits (7F 00 00 00)|
+|RC6|2666/889       | | | 8-bits (FF 00 00 00)| 8-bits (FF 00 00 00)|
+|RCA|4000/4000      | | | 4-bits (0F 00 00 00)| 8-bits (FF 00 00 00)|
+|SIRC|2400/600|  40kHz| | 5-bits (1F 00 00 00)| 7-bits (7F 00 00 00)|
+|SIRC15|2400/600|40kHz| | 8-bits (FF 00 00 00)| 7-bits (7F 00 00 00)|
+|SIRC20|2400/600|40kHz| |13-bits (FF 1F 00 00)| 7-bits (7F 00 00 00)|
 
 ## .IR File
 You can create a demo.ir file and place it in ``SD Card\infrared`` folder to have it show up as a Saved Remote.  The .ir file can have multiple buttons, with a mix of protocols (and even raw entries).  Below is an example with three buttons:
