@@ -90,3 +90,27 @@ Some devices are composite devices, like a TV in a hotel, and may have one set f
 ## Resources
 A good resource with a lot of Flipper Zero IR files is [Flipper-IRDB](https://github.com/UberGuidoZ/Flipper-IRDB)
 
+## Generate files
+
+You can generate an IR file using Python using the following script.  Specify the address of the device and then the min and max commands.  The values in the file are LSB instead of MSB, so a value of "FF 03 00 00" is written as 0x3FF and a value of "21 43 00 00" is written as 0x4321.  It is recommended that the total number of buttons loaded be 256 or less.
+
+```py
+with open('demo.ir', 'w') as f:
+    protocol = "NECext"
+    address = "05 00 00 00"
+    cmd_min = 0x4000
+    cmd_max = 0x40FF
+
+    f.write("Filetype: IR signals file\nVersion: 1\n")
+    for i in range(cmd_min, cmd_max+1):
+        cmd_hex_1 = hex(i % 256)[2:].zfill(2).upper()
+        cmd_hex_2 = hex((i>>8) % 256)[2:].zfill(2).upper()
+        cmd_hex_3 = hex((i>>16) % 256)[2:].zfill(2).upper()
+        cmd_hex_4 = hex((i>>24) % 256)[2:].zfill(2).upper()
+        cmd_str = f"#\nname: Cmd {cmd_hex_1} {cmd_hex_2} {cmd_hex_3} {cmd_hex_4}\n" \
+                  "type: parsed\n" \
+                  f"protocol: {protocol}\n" \
+                  f"address: {address}\n" \
+                  f"command: {cmd_hex_1} {cmd_hex_2} {cmd_hex_3} {cmd_hex_4}\n"
+        f.write(cmd_str)
+```
