@@ -92,7 +92,7 @@ A good resource with a lot of Flipper Zero IR files is [Flipper-IRDB](https://gi
 
 ## Generate files
 
-You can generate an IR file using Python using the following script.  Specify the address of the device and then the min and max commands.  The values in the file are LSB instead of MSB, so a value of "FF 03 00 00" is written as 0x3FF and a value of "21 43 00 00" is written as 0x4321.  It is recommended that the total number of buttons loaded be 256 or less.
+You can generate an IR file in Python using the following script.  Be sure to replace the protocol, address, cmd_min and cmd_max with your values.  The values in the file are LSB instead of MSB, so a value of "FF 03 00 00" is written as 0x3FF and a value of "21 43 00 00" is written as 0x4321.  It is recommended that the total number of buttons loaded be 256 or less.
 
 ```py
 with open('demo.ir', 'w') as f:
