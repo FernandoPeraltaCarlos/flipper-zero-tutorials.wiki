@@ -4,7 +4,7 @@ The Flipper Zero supports sending and receiving infrared signals.  From the main
 ## Protocols
 The Flipper Zero registers infrared encoder/decoder protocol entries in ``lib\infrared\encoder_decoder\infrared.c``. 
 
-|protocol|preamble|freq|pulse length|address|command|
+|protocol|preamble|freq|pulse length|maximum address|maximum command|
 |-|-|-|-|-|-|
 |Samsung32|4500/4500| | |  8 (FF 00 00 00)|  8 (FF 00 00 00)|
 |Kaseikyo|3360/1650 | | | 26 (FF FF FF 03)| 10 (FF 03 00 00)|
