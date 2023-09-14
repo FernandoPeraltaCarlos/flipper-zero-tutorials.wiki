@@ -79,6 +79,14 @@ For **type: raw** entry, the fields are as follows...
 - The ``duty_cycle`` is the percentage of time (0 = 0%, 1.0 = 100%) the light is on during the pulse.  This is typically 0.33, but 0.25 and 0.4 are common values. 
 - The ``data`` is a series of positive microsecond values.  The first number is ON, second is OFF, third is ON, etc.
 
-### Resources
+## Fuzzing
+Often a device will use only one address value.  You can try learning a few buttons on the remote, then create an .IR file using the same address but different command values.  Be sure to limit the command values from 0 to the maximum allowed value.  For devices like TVs, you may discover additional IR commands; such as jumping direct to a particular source, powering off the device (without powering on), etc.  Some devices may only react to certain input when you are in a particular mode (for example, CH+ on a TV might not do anything while you are in HDMI1 source instead of watching TV channels).  
+
+Some devices are composite devices, like a TV in a hotel, and may have one set for the TV: Power, Vol, etc. and another set for STB (set-top box): Ch+, Ch-, D-Pad, etc.  In that case, looking at the TV power signal, you might be able to determine the signal to switch the **Input**.
+
+**Warning:** Only perform fuzz testing on devices you have permission to test.  It's possible that some TVs don't default back to the proper input when power cycled.
+
+
+## Resources
 A good resource with a lot of Flipper Zero IR files is [Flipper-IRDB](https://github.com/UberGuidoZ/Flipper-IRDB)
 
