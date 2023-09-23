@@ -114,3 +114,41 @@ with open('demo.ir', 'w') as f:
                   f"command: {cmd_hex_1} {cmd_hex_2} {cmd_hex_3} {cmd_hex_4}\n"
         f.write(cmd_str)
 ```
+
+This python script generates signals for a [Winyea Tag Laser Tag Set](https://amzn.to/3ZwdYgE).  It generates entries with the last 4 bits trying all possible combinations, so you can discover the correct checksum value.  Try to change the gun_id, team or weapons to values not listed in the code!  For example, you can make a peaceful weapon that has "400 400 400 400" and won't take away any points but will still make the target vibrate.
+
+```py
+with open('gun.ir', 'w') as f:
+    one_zero_pattern = "800 400 800 400 800 400 800 400" # 10101010
+    zeros            = "400 400 400 400"                 # 0000  (space between properties)
+    gun_id           = "400 800 800 400 400 400 400 400" # 01100000 (My first recorded gun ID, probably anything works?)
+    team_blue        = "400 400 400 800"                 # Blue  (0001)
+    team_red         = "400 400 800 400"                 # Red   (0010)
+    team_green       = "400 400 800 800"                 # Green (0011)
+    team_white       = "400 800 400 400"                 # White (0100)
+    weapon_single    = "400 400 400 800"                 # Single shot (0001) 1 points
+    weapon_laser     = "400 400 800 400"                 # Laser       (0010) 2 points
+    weapon_plasma    = "400 400 800 800"                 # Plasma      (0011) 3 points
+    weapon_tnt       = "800 400 400 800"                 # TNT         (1001) 9 points
+
+    # Set the values for testing...
+    team = team_red
+    weapon = weapon_tnt
+
+    cmd_min = 0   # 0000 checksum starts here
+    cmd_max = 15  # 1111 checksum ends here
+    f.write("Filetype: IR signals file\nVersion: 1\n")
+    for i in range(cmd_min, cmd_max+1):
+        cmd = hex(i)[2:].zfill(2).upper()
+        checksum = ""
+        checksum = checksum + "800 " if i & 0x8 else checksum + "400 "
+        checksum = checksum + "800 " if i & 0x4 else checksum + "400 "
+        checksum = checksum + "800 " if i & 0x2 else checksum + "400 "
+        checksum = checksum + "800 " if i & 0x1 else checksum + "400 "
+        cmd_str = f"#\nname: {cmd}\n" \
+                "type: raw\n" \
+                "frequency: 38000\n" \
+                "duty_cycle: 0.330000\n" \
+                f"data: 1600 {gun_id} {one_zero_pattern} {zeros} {team} {zeros} {weapon} {zeros} {checksum}\n"
+        f.write(cmd_str)
+```
