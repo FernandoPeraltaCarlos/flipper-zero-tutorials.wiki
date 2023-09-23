@@ -115,7 +115,7 @@ with open('demo.ir', 'w') as f:
         f.write(cmd_str)
 ```
 
-This python script generates signals for a [Winyea Tag Laser Tag Set](https://amzn.to/3ZwdYgE).  It generates entries with the last 4 bits trying all possible combinations, so you can discover the correct checksum value.  Try to change the gun_id, team or weapons to values not listed in the code!  For example, you can make a peaceful weapon that has "400 400 400 400" and won't take away any points but will still make the target vibrate.
+The python script below generates signals for a [Winyea Tag Laser Tag Set](https://amzn.to/3ZwdYgE).  It generates entries with the last 4 bits trying all possible combinations, so you can discover the correct checksum value.  Try to change the gun_id, team or weapons to values not listed in the code!  For example, you can make a peaceful weapon that has "400 400 400 400" and won't take away any points but will still make the target vibrate.
 
 ```py
 with open('gun.ir', 'w') as f:
