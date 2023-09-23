@@ -92,6 +92,7 @@ A good resource with a lot of Flipper Zero IR files is [Flipper-IRDB](https://gi
 
 ## Generate files
 
+### Known protocol
 You can generate an IR file in Python using the following script.  Be sure to replace the protocol, address, cmd_min and cmd_max with your values.  The values in the file are LSB instead of MSB, so a value of "FF 03 00 00" is written as 0x3FF and a value of "21 43 00 00" is written as 0x4321.  It is recommended that the total number of buttons loaded be 256 or less.
 
 ```py
@@ -115,6 +116,7 @@ with open('demo.ir', 'w') as f:
         f.write(cmd_str)
 ```
 
+### Laser Tag files (RAW files)
 The python script below generates signals for a [Winyea Tag Laser Tag Set](https://amzn.to/3ZwdYgE).  It generates entries with the last 4 bits trying all possible combinations, so you can discover the correct checksum value.  Try to change the gun_id, team or weapons to values not listed in the code!  For example, you can make a peaceful weapon that has "400 400 400 400" and won't take away any points but will still make the target vibrate.
 
 ```py
