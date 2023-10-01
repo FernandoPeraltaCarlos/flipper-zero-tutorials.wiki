@@ -561,7 +561,7 @@ The 1 represents a tone and the 0 represents silence.  So short tone followed by
 Princeton uses "Short tone+Long silence" for 0 and "Long tone+Short silence for 1".  Other protocols may use a fixed length tone or a fixed length silence, or even something more complex.  Hopefully this helps you understand the relationship between ReadRAW (tone/silence timings), ReadBin (tone/silence represented by series of 1 or 0, with TE being the microsecond duration), and Princeton (or another encoding) where the bits are combined to represent data.
 
 # Protocols
-The Flipper Zero has built-in support for decoding and encoding many protocols.  The TE is the microsecond duration that a signal is transmitted (or not transmitted).  Bit is the minimum number of bits expected (in many protocols it much exactly the count).  Some protocols have a header signal that is transmitted before the actual data.  The notation I am using is positive values are signal and negative values are silence, with the "/" being a delimiter.  The data itself typically transmits different patterns to represent each 0/1 bit.  Some protocols have stop bits as well.  Often these signals will repeat many (like 10) times.
+The Flipper Zero has built-in support for decoding and encoding many protocols.  The TE is the microsecond duration that a signal is transmitted (or not transmitted).  Bit is the minimum number of bits expected (in many protocols it much exactly the count).  Some protocols have a header signal that is transmitted before the actual data.  The notation I am using is positive values are signal and negative values are silence, with the "/" being a delimiter.  The data itself typically transmits different patterns to represent each 0/1 bit.  Some protocols have stop bits as well.  Often these signals will repeat many (like 10) times.  Here is my YouTube video on [Protocol encoders/decoders](https://youtu.be/O4bEuYwytv0) including a walkthru.
 
 ## Supported Protocols
 The protocol encoders/decoders are stored in [lib/subghz/protocols](https://github.com/flipperdevices/flipperzero-firmware/tree/dev/lib/subghz/protocols) in the firmware.
@@ -618,6 +618,8 @@ Understanding how the decoder works can be valuable when you are trying to troub
 
 When an application registers for subghz, it calls subghz_environment_set_protocol_registry (or the worker's alloc method calls it), passing it a list of protocols.  The most common thing for it to pass is &subghz_protocol_registry, which is all of the protocols listed in "protocol_items.c" (in the same folder as the protocols).  You can also try commenting out a protocol and redeploying firmware if the wrong decoders is getting the signal (for example came vs holtek_ht12x decoding, or if you want a Bin_RAW signal for a known protocol).  Be sure to redeploy with the protocol back when you are done!  Some firmware may have an option to disable certain protocols without requiring you to change the code.
 
+<img src="https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/6d0cc921-3f8a-48b2-bf3a-94844b10950d" height="400px"/>
+
 |method|purpose|
 |-|-|
 |alloc|typically called at beginning of app, allocates resources needed by the decoder.|
@@ -633,6 +635,8 @@ When an application registers for subghz, it calls subghz_environment_set_protoc
 Understanding how the encoder works is mostly helpful when you are trying to make your own encoder.  The encoder is what takes a .SUB file and is able to create the Encoder upload data to be able to broadcast the signal.
 
 Often the official firmware (OFW) will not have an encoder if the protocol is a rolling code; which helps prevent people from accidently getting their remote out of sync.  Other firmware will implement the encoders, however there are often additional helper code that they use, so copying files is a fairly complex process.  If you understand what the code is doing, you may find it easier to just implement the one encoder you need & it will make maintaining your own fork of OFW much easier.
+
+<img src="https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/7cf27f88-9b53-4d87-83aa-0e53dff4f0f4" height="400px"/>
 
 |method|purpose|
 |-|-|
