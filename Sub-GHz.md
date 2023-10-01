@@ -565,13 +565,20 @@ The Flipper Zero has built-in support for decoding and encoding many protocols.
 
 |Protocol Name|Type|feed|
 |-|-|-|
-|ansonic|static|te=555/1111,bit=12,header=-35s/+s,1=-s/L,0=-L/s|
-|bett|static|te=340/2000,bit=18,1=L/-s,0=s/-L,last1=L/-(s+7L),last0=s/-(L+7L)|
-|came|static|te=320/640,bit=12(hte=47)/18(hte=47)/24(hte=76)/25(hte=36),header=-s*hte/s,1:-L/s,0:-s/L|
-|came_twee|static|te=500/1000,bit=54,xor magic,manchester encoding|
-|chamberlain_code|static|te=1000,bit=10,1:-2s/2s,0:-s/3s,[case7-9?]|
-|clemsa|static|te=385/2695,bit=18,1:L/-s,0:s/-L,last1=L/s(s+7L),last0=s/-(L+7L)|
-|doitrand|static|te=400/1100,bit=37,header=-62s/[2s-100],1:-L/s,0:-s/L|
+|ansonic|static|te=555/1111,bit=12; header=-35s/+s; 1=-s/L,0=-L/s|
+|bett|static|te=340/2000,bit=18; 1=L/-s,0=s/-L; last1=L/-(s+7L),last0=s/-(L+7L)|
+|came|static|te=320/640,bit=12(hte=47)/18(hte=47)/24(hte=76)/25(hte=36); header=-s*hte/s; 1:-L/s,0:-s/L|
+|came_twee|static|te=500/1000,bit=54; xor magic,manchester encoding|
+|chamberlain_code|static|te=1000,bit=10; 1:-2s/2s,0:-s/3s; [case7-9?]|
+|clemsa|static|te=385/2695,bit=18; 1:L/-s,0:s/-L; last1=L/s(s+7L),last0=s/-(L+7L)|
+|doitrand|static|te=400/1100,bit=37; header=-62s/[2s-100]; 1:-L/s,0:-s/L|
+|dooya|static|te=366/733,bit=40; header=[bit0=1:-(12L+L)/13s/2L,bit0=0:-(12L+s)/13s/2L]; 1:L/-s,0:s/-L|
+|gate_tx|static|te=350/700,bit=24; header=-49s/L; 1:-L/s,0:-s/L|
+|holtek|static|te=430/870,bit=40; header=-36s/s; 1:-L/s,0:-s/L|
+|holtek_ht12x|static|te=320/640,bit=12; header=-36s/s; 1:-L/s,0:-s/L|
+|honeywell_wdb|static|te=160/320,bit=48; header=-3s; 1:L/-s, 0:s/-L; stop=3s|
+|hormann|static|te=500/1000,bit=44; header=24s/-s; 1:L/-s,0:s/-L; stop=-24s|
+
 
 
 # APIs
