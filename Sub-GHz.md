@@ -622,7 +622,7 @@ The Flipper Zero firmware has a bunch of .SUB files in [assets/unit_tests/subghz
   - search for "introduction to binary and hexadecimal"
   - https://en.wikipedia.org/wiki/Bitwise_operation
   - https://www.tutorialspoint.com/cprogramming/c_operators.htm
-  - uint8_t is an unsigned integer 8-bits (0..255), uint16_t is 16-bits, uint32_t is 32-bits, uint64_t is 64-bits.
+  - uint8_t is an unsigned integer 8-bits (0..255), uint16_t is 16-bits, uint32_t is 32-bits, uint64_t is 64-bits, size_t is 32-bits.
 - A few examples of patterns you are likely to see:
   - "%08lX" is "0" filled, 8-digits wide, l=long type (uint32_t), X=hex in CAPS [0-9A-F].
   - (i & 0x00000000FFFFFFFF) will truncate the top 32-bits of a number.
