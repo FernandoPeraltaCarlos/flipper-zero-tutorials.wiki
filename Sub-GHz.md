@@ -595,6 +595,22 @@ The Flipper Zero has built-in support for decoding and encoding many protocols. 
 |power_smart|static|te=225/450,bit=64|Manchester encoding, stop=-1111L|
 |princeton|static|te=390/1170,bit=24|1:L/-s,0:s/-L; stop=s/-30s|
 |smc5326|static|te=300/900,bit=25|1:L/-s,0:s/-L; stop=s/25s|
+|alutech_at_4n|dynamic|te=400/800,bit=72||
+|came_atomo|dynamic|te=600/1200,bit=62||
+|faac_slh|dynamic|te=255/595,bit=64||
+|ido|dynamic|te=450/1450,bit=48||
+|keeloq|dynamic|te=400/800,bit=64||
+|kia|dynamic|te=250/500,bit=61||
+|kinggates_stylo_4k|dynamic|te=400/1100,bit=89||
+|nice_flor_s|dynamic|te=500/1000,bit=52||
+|scher_khan|dynamic|te=750/1100,bit=35||
+|secplus_v1|dynamic|te=500/1500,bit=21||
+|secplus_v2|dynamic|te=250/500,bit=62||
+|somfy_keytis|dynamic|te=640/1280,bit=80||
+|somfy_telis|dynamic|te=640/1280,bit=56||
+|star_line|dynamic|te=250/500,bit=64||
+
+
 
 
 # APIs
