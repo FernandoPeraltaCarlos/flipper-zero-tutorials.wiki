@@ -18,6 +18,7 @@ Basic topics:
 Advanced topics:
 * [Create custom settings](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#custom-settings) to tune your Flipper Zero Sub-GHz radio!
 * [File formats](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#sub-file-format) to understand how to read the .SUB files supported by the Flipper Zero.
+* [Protocols](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#protocols) to understand how signals are decoded/encoded.
 
 Programming:
 * [Radios](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Sub-GHz#radios)
@@ -558,6 +559,20 @@ The 1 represents a tone and the 0 represents silence.  So short tone followed by
 
 ## Summary
 Princeton uses "Short tone+Long silence" for 0 and "Long tone+Short silence for 1".  Other protocols may use a fixed length tone or a fixed length silence, or even something more complex.  Hopefully this helps you understand the relationship between ReadRAW (tone/silence timings), ReadBin (tone/silence represented by series of 1 or 0, with TE being the microsecond duration), and Princeton (or another encoding) where the bits are combined to represent data.
+
+# Protocols
+The Flipper Zero has built-in support for decoding and encoding many protocols.
+
+|Protocol Name|Type|feed|
+|-|-|-|
+|ansonic|static|te=555/1111,bit=12,header=-35s/+s,1=-s/L,0=-L/s|
+|bett|static|te=340/2000,bit=18,1=L/-s,0=s/-L,last1=L/-(s+7L),last0=s/-(L+7L)|
+|came|static|te=320/640,bit=12(hte=47)/18(hte=47)/24(hte=76)/25(hte=36),header=-s*hte/s,1:-L/s,0:-s/L|
+|came_twee|static|te=500/1000,bit=54,xor magic,manchester encoding|
+|chamberlain_code|static|te=1000,bit=10,1:-2s/2s,0:-s/3s,[case7-9?]|
+|clemsa|static|te=385/2695,bit=18,1:L/-s,0:s/-L,last1=L/s(s+7L),last0=s/-(L+7L)|
+|doitrand|static|te=400/1100,bit=37,header=-62s/[2s-100],1:-L/s,0:-s/L|
+
 
 # APIs
 
