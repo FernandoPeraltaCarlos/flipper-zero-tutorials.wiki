@@ -613,6 +613,23 @@ The protocol encoders/decoders are stored in [lib/subghz/protocols](https://gith
 |somfy_telis|dynamic|te=640/1280,bit=56||
 |star_line|dynamic|te=250/500,bit=64||
 
+## Unit Tests
+The Flipper Zero firmware has a bunch of .SUB files in [assets/unit_tests/subghz](https://github.com/flipperdevices/flipperzero-firmware/tree/dev/assets/unit_tests/subghz) that are helpful in testing that a protocol decoder works.  When you are just starting out and only have one Flipper Zero, I recommend copying one of these _raw signals to your ``SD Card/subghz`` folder and then following the CLI debugging process in the [decoder](#decoder) section. The non-_raw signals are useful too, to see how the data gets serialized.  For rolling codes, if you keep copying back a previous unit test .SUB file, the counter will start back at the original value.  I used this technique to walk through the same Security+2.0 signal multiple times (the algorithm changes depending on the count).
+
+## Firmware code
+- There are things called "Rainbow" tables that you will sometimes see in the encoders/decoders.  They typically are "magic data" that is encoded and then those entries are referenced in a lookup table.  For example, the algorithm might be if the 4th bit of data is set, then take the existing data and XOR it with the contents from rainbow_data[1].  These values are typically not intended to be shared; if you look at the code that is messing with the iv I think it says it best... ``Sharing them will bring some discomfort to legal owners and potential legal action against you. While you reading this code think about your own personal responsibility.``
+- A good understanding of binary, hexadecimal, and C language bit operations, logical operations, unary operators, printf format specifiers, conditionals, ternary operator, loops, arrays, negatives for unsigned integers, is helpful.  These concepts are not Flipper Zero specific, so many resources already exist on the internet.
+  - search for "introduction to binary and hexadecimal"
+  - https://en.wikipedia.org/wiki/Bitwise_operation
+  - https://www.tutorialspoint.com/cprogramming/c_operators.htm
+  - uint8_t is an unsigned integer 8-bits (0..255), uint16_t is 16-bits, uint32_t is 32-bits, uint64_t is 64-bits.
+- A few examples of patterns you are likely to see:
+  - "%08lX" is "0" filled, 8-digits wide, l=long type (uint32_t), X=hex in CAPS [0-9A-F].
+  - (i & 0x00000000FFFFFFFF) will truncate the top 32-bits of a number.
+  - (i & FFFFFF0) will truncate the bottom 4-bits of a number.
+  - (i >> 4) shifts the value 4-bits to the left (e.g. divides by 16, drops 1 hex digit)
+  - "for (uint8_t i=0; i<bit_count; i++) {...}" initializes i to 0, compares with bit_count, runs code in {...}, increments i, compares with bit_count, runs code in {...}.   This may also be written as "uint8_t i=0; while (i<bit_count) {... i++;}"
+
 ## Decoder
 Understanding how the decoder works can be valuable when you are trying to troubleshoot why a signal isn't getting decoded by the Flipper Zero.  You can also use the CLI (Command-Line Interface) (https://lab.flipper.net/cli)[https://lab.flipper.net/cli] to decode a RAW .sub file, allowing you to set breakpoints in the feed(...) method to understand why it is not processing. ``subghz decode_raw /ext/subghz/myfile.sub``
 
