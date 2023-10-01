@@ -561,24 +561,40 @@ The 1 represents a tone and the 0 represents silence.  So short tone followed by
 Princeton uses "Short tone+Long silence" for 0 and "Long tone+Short silence for 1".  Other protocols may use a fixed length tone or a fixed length silence, or even something more complex.  Hopefully this helps you understand the relationship between ReadRAW (tone/silence timings), ReadBin (tone/silence represented by series of 1 or 0, with TE being the microsecond duration), and Princeton (or another encoding) where the bits are combined to represent data.
 
 # Protocols
-The Flipper Zero has built-in support for decoding and encoding many protocols.
+The Flipper Zero has built-in support for decoding and encoding many protocols.  The TE is the microsecond duration that a signal is transmitted (or not transmitted).  Bit is the minimum number of bits expected (in many protocols it much exactly the count).  Some protocols have a header signal that is transmitted before the actual data.  The notation I am using is positive values are signal and negative values are silence, with the "/" being a delimiter.  The data itself typically transmits different patterns to represent each 0/1 bit.  Some protocols have stop bits as well.  Often these signals will repeat many (like 10) times.
 
-|Protocol Name|Type|feed|
+|Protocol Name|Type|te|upload data|
 |-|-|-|
-|ansonic|static|te=555/1111,bit=12; header=-35s/+s; 1=-s/L,0=-L/s|
-|bett|static|te=340/2000,bit=18; 1=L/-s,0=s/-L; last1=L/-(s+7L),last0=s/-(L+7L)|
-|came|static|te=320/640,bit=12(hte=47)/18(hte=47)/24(hte=76)/25(hte=36); header=-s*hte/s; 1:-L/s,0:-s/L|
-|came_twee|static|te=500/1000,bit=54; xor magic,manchester encoding|
-|chamberlain_code|static|te=1000,bit=10; 1:-2s/2s,0:-s/3s; [case7-9?]|
-|clemsa|static|te=385/2695,bit=18; 1:L/-s,0:s/-L; last1=L/s(s+7L),last0=s/-(L+7L)|
-|doitrand|static|te=400/1100,bit=37; header=-62s/[2s-100]; 1:-L/s,0:-s/L|
-|dooya|static|te=366/733,bit=40; header=[bit0=1:-(12L+L)/13s/2L,bit0=0:-(12L+s)/13s/2L]; 1:L/-s,0:s/-L|
-|gate_tx|static|te=350/700,bit=24; header=-49s/L; 1:-L/s,0:-s/L|
-|holtek|static|te=430/870,bit=40; header=-36s/s; 1:-L/s,0:-s/L|
-|holtek_ht12x|static|te=320/640,bit=12; header=-36s/s; 1:-L/s,0:-s/L|
-|honeywell_wdb|static|te=160/320,bit=48; header=-3s; 1:L/-s, 0:s/-L; stop=3s|
-|hormann|static|te=500/1000,bit=44; header=24s/-s; 1:L/-s,0:s/-L; stop=-24s|
-
+|ansonic|static|te=555/1111,bit=12|header=-35s/+s; 1=-s/L,0=-L/s|
+|bett|static|te=340/2000,bit=18|1=L/-s,0=s/-L; last1=L/-(s+7L),last0=s/-(L+7L)|
+|came(12)|static|te=320/640,bit=12(hte=47)|header=-s*hte/s; 1:-L/s,0:-s/L|
+|came(18)|static|te=320/640,bit=18(hte=47)|header=-s*hte/s; 1:-L/s,0:-s/L|
+|came(24)|static|te=320/640,bit=24(hte=76)|header=-s*hte/s; 1:-L/s,0:-s/L|
+|came(25)|static|te=320/640,bit=25(hte=36)|header=-s*hte/s; 1:-L/s,0:-s/L|
+|came_twee|static|te=500/1000,bit=54|xor magic,manchester encoding|
+|chamberlain_code|static|te=1000,bit=10|1:-2s/2s,0:-s/3s; [case7-9?]|
+|clemsa|static|te=385/2695,bit=18|1:L/-s,0:s/-L; last1=L/s(s+7L),last0=s/-(L+7L)|
+|doitrand|static|te=400/1100,bit=37|header=-62s/[2s-100]; 1:-L/s,0:-s/L|
+|dooya|static|te=366/733,bit=40|header=[bit0=1:-(12L+L)/13s/2L,bit0=0:-(12L+s)/13s/2L]; 1:L/-s,0:s/-L|
+|gate_tx|static|te=350/700,bit=24|header=-49s/L; 1:-L/s,0:-s/L|
+|holtek|static|te=430/870,bit=40|header=-36s/s; 1:-L/s,0:-s/L|
+|holtek_ht12x|static|te=320/640,bit=12|header=-36s/s; 1:-L/s,0:-s/L|
+|honeywell_wdb|static|te=160/320,bit=48|header=-3s; 1:L/-s, 0:s/-L; stop=3s|
+|hormann|static|te=500/1000,bit=44|header=24s/-s; 1:L/-s,0:s/-L; stop=-24s|
+|intertechno_v3|static|te=275/1375,bit=32/36|header=s/-38s/s/-10s; 1:s/-L/s/-s,0:s/-s/s/-L, 36bit_i=9:s/-s/s/s|
+|linear|static|static|te=500/1500,bit=10|1:=L/-s,0:s/-L; last1=L/-42s,last0=s/-44s|
+|linear_delta3|static|te=500/2000,bit=8|1:s/-7s,0=L/-L; last1=s/-73s,last0=L/-70s|
+|magellan|static|te=200/400,bit=32|header=4s/-s/{s/-s}x12/s/-L/3L/-L; 1:s/-L,0:L/-s; stop=-s/100L|
+|marantec|static|te=1000/2000,bit=49|Manchester encoded (MSB to LSB)|
+|megacode|static|te=1000,bit=24|header=[bit0=1:-11s,bit0=0:-14s]; backwards? 1:000001, 0:001000|
+|nero_radio(56)|static|te=200/400,bit=56|header={s/-s}x49/830/-s; 1:L/-s,0:s/L; last1=L/-23s, last0=s/-23s|
+|nero_radio(57)|static|te=200/400,bit=57|header={s/-s}x49/830/-s; 1:L/-s,0:s/L; last1=L/-1300, last0=s/-1300|
+|nero_sketch|static|te=330/660,bit=40|header={s/-s}x47/4s/-s; 1:L/-s, 0:s/L; stop=3s/-s|
+|nice_flo|static|te=700/1400,bit=12|header=-36s/s; 1:-L/s,0:-s/L|
+|phoenix_v2|static|te=427/853,bit=52|header=-60s/6s; 1:-L/s,0:-s/L|
+|power_smart|static|te=225/450,bit=64|Manchester encoding, stop=-1111L|
+|princeton|static|te=390/1170,bit=24|1:L/-s,0:s/-L; stop=s/-30s|
+|smc5326|static|te=300/900,bit=25|1:L/-s,0:s/-L; stop=s/25s|
 
 
 # APIs
