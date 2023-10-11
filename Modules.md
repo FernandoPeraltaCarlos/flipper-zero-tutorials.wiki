@@ -12,6 +12,76 @@ Lots of information we can add about Widget. I wonder if Instantiator has anythi
 
 # TODO - Write about each module
 
+# TextBox
+<img alt='text-box' src='https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/7d908217-06d5-44c7-9c6f-61fedc2c1801'><br />
+TextBox is a Module that handles display of large amounts of text, and supports scrolling.
+
+## header file
+Import the header file for the TextBox object.
+
+```c
+#include <gui/modules/text_box.h>
+```
+## text_box_alloc
+
+Returns a TextBox object & allocates resources (such as model).
+
+```c
+TextBox* text_box = text_box_alloc();
+```
+
+## text_box_reset
+
+Resets the allocated TextBox object to default state (text set to NULL, font reset to default, focus is at the beginning of the text).
+
+```c
+text_box_reset(text_box);
+```
+
+
+## text_box_get_view
+
+Returns the View associated with a TextBox.
+
+```c
+TextBox* text_box_view = text_box_get_view(text_box);
+// Typically, apps register the returned View with a view dispatcher, then switch to it to show the view.
+```
+
+## text_box_set_text
+
+Sets the text which will be displayed in the text box. The length of the text is only limited by Flipper availble resources, so take appropriate recautions if you plan to display a text with unknown length (such as some log for example).
+
+```c
+text_box_set_text(text_box, "Enter your name");
+```
+
+## text_box_set_font
+
+<img alt='text-box-font-text' src='https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/89870a7e-14bd-46f1-b445-e356a0c8e23f'>
+<img alt='text-box-font-hex' src='https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/9d664af4-ce87-4763-99b6-d031bc5490a5'>
+
+Sets the display font for TextBox (`TextBoxFontText` or `TextBoxFontHex`).
+Font is set to `TextBoxFontText` when `text_box_alloc()` or `text_box_reset()` called.
+
+```c
+text_box_set_font(text_box, TextBoxFontHex);
+```
+
+## text_box_set_focus
+
+Sets the cursor position in a TextBox. `TextBoxFocusStart` puts cursor at the beginning of the text, `TextBoxFocusEnd` puts the cursor at the end of ext. `text_box_alloc()` or `text_box_reset()` both put cursor at the beginning of the text.
+
+```c
+text_box_set_focus(text_box, TextBoxFocusEnd);
+```
+
+## text_box_free
+
+Frees all resources allocated by text_box_alloc.
+
+
+
 # TextInput
 <img alt='text-input' src='https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/a37a36c7-53cf-430f-aff3-95f4d74140a4' width=30%><br/>
 TextInput is a Module that has a header row (prompt text) and a keyboard for the user to enter data.  When the user clicks on 'ENTER' it will run a validator.  If the validation fails, it will show the validation messsage.  If the validation passes (or there is no validator) then it will invoke the result callback with the text from the user.  Long press on the keyboard inverts the case (lower/upper) from what is displayed.  This keyboard only seems to support uppercase A-Z, lowercase a-z, digits 0-9, space, underscore.
