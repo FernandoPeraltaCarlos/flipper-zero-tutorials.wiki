@@ -1,6 +1,6 @@
 Welcome to the flipper-zero-tutorials wiki!
 
-If you are looking for coding samples, be sure to check out the [flipper-zero-tutorial <> Code tab!](https://github.com/jamisonderek/flipper-zero-tutorials)
+If you are looking for coding samples, be sure to check out the [<> Code tab!](https://github.com/jamisonderek/flipper-zero-tutorials)
 
 I haven't been giving the wiki the love it needs, but hopefully mid-December I can get back to writing.  The [Vision](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Vision) page has the current status of the wiki pages.  
 
