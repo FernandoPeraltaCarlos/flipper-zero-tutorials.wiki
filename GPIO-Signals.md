@@ -253,6 +253,101 @@ void pwm_dma_duty() {
 }
 ```
 
+### PWM using DMA to update duty cycle and ISR to update DMA buffer
+In this example we use Direct Memory Access (DMA) to update the timer's `CCR1` register (which is the CompareValue).  We configure DMA to read the word (32-bit) values from a buffer, incrementing the index, running in a circular mode (when it gets to the end it loops back to the start of the buffer).  We write to the `CCR1` register` and don't increment (so each write is to the CompareValue counter).  We do the DMA action each time TIM1 completes (each cycle we update the duty cycle).
+
+The DMA buffer we are reading from is configured in our interrupt routine.  At the Half-Transfer (HT) point we fill the inactive buffer with data.  At the Transfer-Complete (TC) point we swap buffers that DMA1 CH1 is using.
+
+```c
+#include <furi.h>
+#include <furi_hal.h>
+#include <stm32wbxx_ll_dma.h>
+
+uint32_t buff1[8] = {99, 99, 99, 99, 99, 99, 99, 99};
+uint32_t buff2[8] = {0};
+volatile bool buff1_is_active = true;
+volatile uint32_t delay = 100;
+
+static void dma_isr(void* context) {
+    UNUSED(context);
+
+    if(LL_DMA_IsActiveFlag_HT1(DMA1)) {
+        LL_DMA_ClearFlag_HT1(DMA1);
+        delay += 100;
+        if(delay > 400) {
+            delay = 100;
+        }
+        uint32_t* buff = (!buff1_is_active) ? buff1 : buff2;
+        for(size_t i = 0; i < COUNT_OF(buff1); i++) {
+            buff[i] = delay - 1;
+        }
+    }
+
+    if(LL_DMA_IsActiveFlag_TC1(DMA1)) {
+        LL_DMA_ClearFlag_TC1(DMA1);
+        buff1_is_active = !buff1_is_active;
+        if(buff1_is_active) {
+            LL_DMA_SetMemoryAddress(DMA1, LL_DMA_CHANNEL_1, (uint32_t)buff1);
+        } else {
+            LL_DMA_SetMemoryAddress(DMA1, LL_DMA_CHANNEL_1, (uint32_t)buff2);
+        }
+    }
+}
+
+void toggle_with_dma_duration_isr_buffer() {
+    LL_DMA_InitTypeDef dma_led_transition_timer = {
+        .Direction = LL_DMA_DIRECTION_MEMORY_TO_PERIPH,
+        .PeriphOrM2MSrcAddress = (uint32_t)&TIM1->ARR,
+        .PeriphOrM2MSrcIncMode = LL_DMA_PERIPH_NOINCREMENT,
+        .PeriphOrM2MSrcDataSize = LL_DMA_PDATAALIGN_WORD,
+        .MemoryOrM2MDstAddress = (uint32_t)buff1,
+        .MemoryOrM2MDstIncMode = LL_DMA_MEMORY_INCREMENT,
+        .MemoryOrM2MDstDataSize = LL_DMA_MDATAALIGN_WORD,
+        .Mode = LL_DMA_MODE_CIRCULAR,
+        .NbData = COUNT_OF(buff1),
+        .PeriphRequest = LL_DMAMUX_REQ_TIM1_UP,
+        .Priority = LL_DMA_PRIORITY_HIGH,
+    };
+    LL_DMA_Init(DMA1, LL_DMA_CHANNEL_1, &dma_led_transition_timer);
+    LL_DMA_EnableChannel(DMA1, LL_DMA_CHANNEL_1);
+
+    LL_DMA_ClearFlag_HT1(DMA1);
+    LL_DMA_ClearFlag_TC1(DMA1);
+    LL_DMA_EnableIT_HT(DMA1, LL_DMA_CHANNEL_1);
+    LL_DMA_EnableIT_TC(DMA1, LL_DMA_CHANNEL_1);
+    furi_hal_interrupt_set_isr_ex(FuriHalInterruptIdDma1Ch1, 4, dma_isr, NULL);
+
+    furi_hal_gpio_init_ex(
+        &gpio_ext_pa7, GpioModeAltFunctionPushPull, GpioPullNo, GpioSpeedVeryHigh, GpioAltFn1TIM1);
+
+    furi_hal_bus_enable(FuriHalBusTIM1);
+
+    LL_TIM_InitTypeDef tim_init = {
+        .CounterMode = LL_TIM_COUNTERMODE_UP,
+        .ClockDivision = LL_TIM_CLOCKDIVISION_DIV1,
+        .Prescaler = 64000 - 1,
+        .RepetitionCounter = 0,
+        .Autoreload = 100 - 1,
+    };
+    LL_TIM_Init(TIM1, &tim_init);
+    LL_TIM_SetClockSource(TIM1, LL_TIM_CLOCKSOURCE_INTERNAL);
+    LL_TIM_EnableARRPreload(TIM1);
+
+    LL_TIM_OC_InitTypeDef tim_oc_init = {
+        .OCMode = LL_TIM_OCMODE_TOGGLE,
+        .OCNPolarity = LL_TIM_OCPOLARITY_HIGH,
+        .OCNState = LL_TIM_OCSTATE_ENABLE,
+        .OCNIdleState = LL_TIM_OCIDLESTATE_LOW,
+    };
+    LL_TIM_OC_Init(TIM1, LL_TIM_CHANNEL_CH1, &tim_oc_init);
+    LL_TIM_EnableAllOutputs(TIM1);
+    LL_TIM_EnableCounter(TIM1);
+    LL_TIM_EnableUpdateEvent(TIM1);
+    LL_TIM_EnableDMAReq_UPDATE(TIM1);
+    LL_TIM_GenerateEvent_UPDATE(TIM1);
+}
+```
+
 ### PWM using DMA to update repetition counts and enabled output
 In this example we use Direct Memory Access (DMA) CH1 to update the timer's `RCR` register (which is the RepetitionCounter).  We configure DMA to read the word (32-bit) values from a buffer, incrementing the index, running in a circular mode (when it gets to the end it loops back to the start of the buffer).  We write to the `RCR` register` and don't increment (so each write is to the Repetition counter).  The RepetitionCounter will decrement every time the Autoreload count is met, but the DMA actions will only fire when the RepetitionCounter is 0 & the Autoreload count is met.  This means the counter represents how many cycles to output.
 
