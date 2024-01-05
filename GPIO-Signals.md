@@ -312,7 +312,6 @@ In this example we use Direct Memory Access (DMA) to update the timer's `CCR1` r
 The DMA buffer we are reading from is configured in our interrupt routine.  At the Half-Transfer (HT) point we fill the inactive buffer with data.  At the Transfer-Complete (TC) point we swap buffers that DMA1 CH1 is using.
 
 ```c
-#include <furi.h>
 #include <furi_hal.h>
 #include <stm32wbxx_ll_dma.h>
 
@@ -398,6 +397,20 @@ void toggle_with_dma_duration_isr_buffer() {
     LL_TIM_EnableUpdateEvent(TIM1);
     LL_TIM_EnableDMAReq_UPDATE(TIM1);
     LL_TIM_GenerateEvent_UPDATE(TIM1);
+}
+
+void toggle_dma_isr_done() {
+    // Uninit GPIO
+    furi_hal_gpio_init(&gpio_ext_pa7, GpioModeAnalog, GpioPullNo, GpioSpeedVeryHigh);
+
+    furi_hal_interrupt_set_isr_ex(FuriHalInterruptIdDma1Ch1, 4, NULL, NULL);
+
+    LL_TIM_DisableDMAReq_UPDATE(TIM1);
+    LL_DMA_DisableChannel(DMA1, LL_DMA_CHANNEL_1);
+
+    LL_TIM_DisableAllOutputs(TIM1);
+    LL_TIM_DisableCounter(TIM1);
+    furi_hal_bus_disable(FuriHalBusTIM1);
 }
 ```
 
