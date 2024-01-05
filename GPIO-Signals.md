@@ -430,14 +430,14 @@ In this example we use Direct Memory Access (DMA) CH1 to update the timer's `RCR
 
 We use DMA CH2 to update the timer's `CCMR1` register (which is the state of the OCMode).  We configure DMA to read the word value from a buffer, incrementing the index, running in a circular mode.  The data read switches between FORCED_INACTIVE (so GPIO PIN is LOW) vs PWM1 mode (so GPIO PIN is PWM signal).
 
-In the below sample we blink 2, 4 and 8 times with a duty cycle of 25% (100 of 400) and a frequency of 1000/400 = 2.5 Hz.  We also have off for 2 cycles (800ms) between the blink counts.
-
+In the below sample we blink 3, 5 and 8 times with a duty cycle of 75%. (Using PWM2, we are off for the first 100ms of the 400ms cycle) and a frequency of 1000/400 = 2.5 Hz.  We also have off for 2 cycles (800ms) between the blink counts (which is a total of 900ms because 800ms+100ms of the beginning off).
 
 ```c
 #include <furi_hal.h>
 #include <stm32wbxx_ll_dma.h>
 
-uint32_t counts[] = {2, 2, 4, 2, 8, 2};
+// 3 pulses, 5 pulses, 8 pulses.
+uint32_t counts[] = {3 - 1, 1, 5 - 1, 1, 8 - 1, 1};
 
 #define CCMR_OFF LL_TIM_OCMODE_FORCED_INACTIVE
 #define CCMR_ON LL_TIM_OCMODE_PWM1
