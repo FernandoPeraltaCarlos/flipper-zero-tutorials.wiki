@@ -48,6 +48,7 @@ void bit_bang_with_register_write() {
 There is a nice library if you want to output a pulse-width modulation (PWM) signal at a given frequency (in Hertz) and duty cycle.  This API is easy to use, and it automatically initializes the GPIO pin A7 for output.  Internally this uses `TIM1` to generate the signal on `CH1N` using `GpioAltFn1TIM1`.  This API allows you to start a PWM signal on pin A7 and then your code can do other things without having to worry about the pin.  The disadvantage of this API is the frequency is an uint32_t, so you can only set integer amounts (like 3Hz or 4Hz) instead of some fractional speed like 3.333 Hz.
 
 ```c
+#include <furi.h>
 #include <furi_hal_pwm.h>
 
 void furi_hal_pwm() {
