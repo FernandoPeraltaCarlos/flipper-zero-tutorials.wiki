@@ -515,6 +515,7 @@ void pwm_dma_done() {
 
     LL_TIM_DisableDMAReq_UPDATE(TIM1);
     LL_DMA_DisableChannel(DMA1, LL_DMA_CHANNEL_1);
+    LL_DMA_DisableChannel(DMA1, LL_DMA_CHANNEL_2);
 
     LL_TIM_DisableAllOutputs(TIM1);
     LL_TIM_DisableCounter(TIM1);
