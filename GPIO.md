@@ -134,3 +134,57 @@ void pwm() {
     LL_TIM_EnableAllOutputs(TIM1);
 }
 ```
+
+### Toggle using DMA to update duration
+In this example we use Direct Memory Access (DMA) to update the timer's `ARR` register (which is the Autoreload counter).  We configure DMA to read the word (32-bit) values from a buffer, incrementing the index, running in a circular mode (when it gets to the end it loops back to the start of the buffer).  We write to the `AAR` register` and don't increment (so each write is to the Autoreload counter).  We do the DMA action each time TIM1 completes.
+
+```c
+uint32_t durations[] = {100-1, 100-1, 200-1, 200-1, 500-1, 500-1, 1000-1, 1000-1};
+
+void toggle_with_dma_duration() {
+    LL_DMA_InitTypeDef dma_led_transition_timer = {
+        .Direction = LL_DMA_DIRECTION_MEMORY_TO_PERIPH,
+        .PeriphOrM2MSrcAddress = (uint32_t)&TIM1->ARR,
+        .PeriphOrM2MSrcIncMode = LL_DMA_PERIPH_NOINCREMENT,
+        .PeriphOrM2MSrcDataSize = LL_DMA_PDATAALIGN_WORD,
+        .MemoryOrM2MDstAddress = (uint32_t)durations,
+        .MemoryOrM2MDstIncMode = LL_DMA_MEMORY_INCREMENT,
+        .MemoryOrM2MDstDataSize = LL_DMA_MDATAALIGN_WORD,
+        .Mode = LL_DMA_MODE_CIRCULAR,
+        .NbData = COUNT_OF(durations),
+        .PeriphRequest = LL_DMAMUX_REQ_TIM1_UP,
+        .Priority = LL_DMA_PRIORITY_HIGH,
+    };
+    LL_DMA_Init(DMA1, LL_DMA_CHANNEL_1, &dma_led_transition_timer);
+    LL_DMA_EnableChannel(DMA1, LL_DMA_CHANNEL_1);
+
+    furi_hal_gpio_init_ex(
+        &gpio_ext_pa7, GpioModeAltFunctionPushPull, GpioPullNo, GpioSpeedVeryHigh, GpioAltFn1TIM1);
+
+    furi_hal_bus_enable(FuriHalBusTIM1);
+
+    LL_TIM_InitTypeDef tim_init = {
+        .CounterMode = LL_TIM_COUNTERMODE_UP,
+        .ClockDivision = LL_TIM_CLOCKDIVISION_DIV1,
+        .Prescaler = 64000 - 1,
+        .RepetitionCounter = 0,
+        .Autoreload = 100 - 1,
+    };
+    LL_TIM_Init(TIM1, &tim_init);
+    LL_TIM_SetClockSource(TIM1, LL_TIM_CLOCKSOURCE_INTERNAL);
+    LL_TIM_EnableARRPreload(TIM1);
+
+    LL_TIM_OC_InitTypeDef tim_oc_init = {
+        .OCMode = LL_TIM_OCMODE_TOGGLE,
+        .OCNPolarity = LL_TIM_OCPOLARITY_HIGH,
+        .OCNState = LL_TIM_OCSTATE_ENABLE,
+        .OCNIdleState = LL_TIM_OCIDLESTATE_LOW,
+    };
+    LL_TIM_OC_Init(TIM1, LL_TIM_CHANNEL_CH1, &tim_oc_init);
+    LL_TIM_EnableAllOutputs(TIM1);
+    LL_TIM_EnableCounter(TIM1);
+    LL_TIM_EnableUpdateEvent(TIM1);
+    LL_TIM_EnableDMAReq_UPDATE(TIM1);
+    LL_TIM_GenerateEvent_UPDATE(TIM1);
+}
+```
