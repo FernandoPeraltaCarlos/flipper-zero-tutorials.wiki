@@ -101,6 +101,15 @@ void toggle() {
     LL_TIM_EnableCounter(TIM1);
     LL_TIM_EnableAllOutputs(TIM1);
 }
+
+void toggle_done() {
+    // Uninit GPIO
+    furi_hal_gpio_init(&gpio_ext_pa7, GpioModeAnalog, GpioPullNo, GpioSpeedVeryHigh);
+
+    LL_TIM_DisableAllOutputs(TIM1);
+    LL_TIM_DisableCounter(TIM1);
+    furi_hal_bus_disable(FuriHalBusTIM1);
+}
 ```
 
 ### Timer PWM
