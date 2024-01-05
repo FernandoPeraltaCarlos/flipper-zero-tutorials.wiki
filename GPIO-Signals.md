@@ -60,6 +60,8 @@ Pin A7 : GpioAltFn1TIM1 : TIM1, CH1N
 Below is an example of using a timer (TIM1) with CH1N to control pin A7 in Toggle mode.  The Flipper Zero runs with an internal clock at 64000000 Hz.  We divide that frequency using `DIV1`, giving us the same 64000000 Hz.  We then trigger with a prescaler of 64000-1, so every 64000 input we get one pulse.  This means we have 1000 pulses per second (1 kHz).  We set an Autoreload to 150-1 (so every 150 pulses, which is 150ms) we have an event.  We set the event to OCMODE_TOGGLE so we toggle between HIGH and LOW output on CH1N.  The result is a toggle every 150ms, so 150ms+150ms = 300ms, which is a frequency of 3.333 Hz with a duty cycle of 50%.
 
 ```c
+#include <stm32wbxx_ll_dma.h>
+
 void toggle() {
     furi_hal_gpio_init_ex(
         &gpio_ext_pa7, GpioModeAltFunctionPushPull, GpioPullNo, GpioSpeedVeryHigh, GpioAltFn1TIM1);
@@ -98,6 +100,8 @@ void toggle() {
 Below is an example of using a timer (TIM1) with CH1N to control pin A7 in PWM mode.  The Flipper Zero runs with an internal clock at 64000000 Hz.  We divide that frequency using `DIV1`, giving us the same 64000000 Hz.  We then trigger with a prescaler of 64000-1, so every 64000 input we get one pulse.  This means we have 1000 pulses per second (1 kHz).  We set an Autoreload to 300-1 (so every 300 pulses, which is 300ms) we have an event (the end of our PWM signal).  We set the event to OCMODE_PWM1 so we have a PWM output on CH1N.  We set the CompareValue to 1/2 of our Autoreload value, so when the count matches the CompareValue (on the 150th pulse) we will go from HIGH to LOW for the remainder of the cycle.  The result is a PWM of 300ms, which is a frequency of 3.333 Hz with a duty cycle of 50% (due to our CompareValue being 50% of the Autoreload.)
 
 ```c
+#include <stm32wbxx_ll_dma.h>
+
 void pwm() {
     furi_hal_gpio_init_ex(
         &gpio_ext_pa7, GpioModeAltFunctionPushPull, GpioPullNo, GpioSpeedVeryHigh, GpioAltFn1TIM1);
@@ -139,6 +143,8 @@ void pwm() {
 In this example we use Direct Memory Access (DMA) to update the timer's `ARR` register (which is the Autoreload counter).  We configure DMA to read the word (32-bit) values from a buffer, incrementing the index, running in a circular mode (when it gets to the end it loops back to the start of the buffer).  We write to the `AAR` register` and don't increment (so each write is to the Autoreload counter).  We do the DMA action each time TIM1 completes.
 
 ```c
+#include <stm32wbxx_ll_dma.h>
+
 uint32_t durations[] = {100-1, 100-1, 200-1, 200-1, 500-1, 500-1, 1000-1, 1000-1};
 
 void toggle_with_dma_duration() {
@@ -193,6 +199,8 @@ void toggle_with_dma_duration() {
 In this example we use Direct Memory Access (DMA) to update the timer's `CCR1` register (which is the CompareValue).  We configure DMA to read the word (32-bit) values from a buffer, incrementing the index, running in a circular mode (when it gets to the end it loops back to the start of the buffer).  We write to the `CCR1` register` and don't increment (so each write is to the CompareValue counter).  We do the DMA action each time TIM1 completes (each cycle we update the duty cycle).
 
 ```c
+#include <stm32wbxx_ll_dma.h>
+
 uint32_t duty_cycles[] = {10-1, 20-1, 30-1, 40-1, 50-1, 60-1, 70-1, 80-1, 90-1, 100-1};
 
 void pwm_dma_duty() {
