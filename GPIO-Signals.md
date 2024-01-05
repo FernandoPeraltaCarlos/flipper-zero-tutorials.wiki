@@ -18,6 +18,9 @@ void bit_bang_with_gpio_write() {
     furi_hal_gpio_write(&gpio_ext_pa7, false);
     furi_delay_ms(150);
   }
+
+  // Uninit GPIO
+  furi_hal_gpio_init(&gpio_ext_pa7, GpioModeAnalog, GpioPullNo, GpioSpeedVeryHigh);
 }
 ```
 
@@ -35,6 +38,9 @@ void bit_bang_with_register_write() {
     gpio_ext_pa7.port->BSRR = gpio_ext_pa7.pin << GPIO_BSRR_BR0_Pos;
     furi_delay_ms(150);
   }
+
+  // Uninit GPIO
+  furi_hal_gpio_init(&gpio_ext_pa7, GpioModeAnalog, GpioPullNo, GpioSpeedVeryHigh);
 }
 ```
 
