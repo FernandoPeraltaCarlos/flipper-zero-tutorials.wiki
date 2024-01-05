@@ -4,7 +4,7 @@ This page is focused on how you can send different signals on the GPIO pins of t
 
 Pin A7 is tied to TIM1 CH1N signal, and the TIM1 timer has lots of advanced features.  The disadvantage is TIM1 may be in use if you are doing things like IR or SUB-GHZ communication.  In those cases, it may make sense to use a different timer.  Also, if your circuit isn't connected to pin A7 but instead is connected to a different GPIO pin, then you may want to use the timer associate with that pin.  You could use Direct Memory Access (DMA) to write directly to the `BSRR` register of a different pin at the end of the timer event (this works for Toggle but not for PWM).
 
-In the examples here, we typically take the 64 MHz clock from the Flipper Zero and divide it by 64000; so timings are in ms.  If you are dealing with quicker signals, you can use a different value instead of 64000-1.  For Prescaler, Autoreload and CompareValue don't forget that the counting starts at 0 so you typically want to subtract 1 from the value.  For example, if you want something that happens every 16 times, use a value of 16-1 (so it will count 0..15).
+In the examples here, we typically take the 64 MHz clock from the Flipper Zero and divide it by 64000; so timings are in ms.  If you are dealing with quicker signals, you can use a different value instead of 64000-1.  For Prescaler & Autoreload don't forget that the counting starts at 0 so you typically want to subtract 1 from the value.  For example, if you want something that happens every 16 times, use a value of 16-1 (so it will count 0..15).
 
 If you are new to timers, I recommend watching my [YouTube timer concepts](https://youtu.be/BvslnSeU1F4) video.
 
