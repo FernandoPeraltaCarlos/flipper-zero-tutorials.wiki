@@ -238,9 +238,11 @@ void toggle_dma_done() {
 In this example we use Direct Memory Access (DMA) to update the timer's `CCR1` register (which is the CompareValue).  We configure DMA to read the word (32-bit) values from a buffer, incrementing the index, running in a circular mode (when it gets to the end it loops back to the start of the buffer).  We write to the `CCR1` register` and don't increment (so each write is to the CompareValue counter).  We do the DMA action each time TIM1 completes (each cycle we update the duty cycle).
 
 ```c
+#include <furi_hal.h>
 #include <stm32wbxx_ll_dma.h>
 
-uint32_t duty_cycles[] = {10-1, 20-1, 30-1, 40-1, 50-1, 60-1, 70-1, 80-1, 90-1, 100-1};
+uint32_t duty_cycles[] =
+    {10 - 1, 20 - 1, 30 - 1, 40 - 1, 50 - 1, 60 - 1, 70 - 1, 80 - 1, 90 - 1, 100 - 1};
 
 void pwm_dma_duty() {
     LL_DMA_InitTypeDef dma_led_transition_timer = {
@@ -269,7 +271,7 @@ void pwm_dma_duty() {
         .ClockDivision = LL_TIM_CLOCKDIVISION_DIV1,
         .Prescaler = 64000 - 1,
         .RepetitionCounter = 0,
-        .Autoreload = 100-1,
+        .Autoreload = 100 - 1,
     };
     LL_TIM_Init(TIM1, &tim_init);
     LL_TIM_SetClockSource(TIM1, LL_TIM_CLOCKSOURCE_INTERNAL);
@@ -289,6 +291,18 @@ void pwm_dma_duty() {
     LL_TIM_EnableUpdateEvent(TIM1);
     LL_TIM_EnableDMAReq_UPDATE(TIM1);
     LL_TIM_GenerateEvent_UPDATE(TIM1);
+}
+
+void pwm_dma_done() {
+    // Uninit GPIO
+    furi_hal_gpio_init(&gpio_ext_pa7, GpioModeAnalog, GpioPullNo, GpioSpeedVeryHigh);
+
+    LL_TIM_DisableDMAReq_UPDATE(TIM1);
+    LL_DMA_DisableChannel(DMA1, LL_DMA_CHANNEL_1);
+
+    LL_TIM_DisableAllOutputs(TIM1);
+    LL_TIM_DisableCounter(TIM1);
+    furi_hal_bus_disable(FuriHalBusTIM1);
 }
 ```
 
