@@ -423,6 +423,9 @@ In the below sample we blink 2, 4 and 8 times with a duty cycle of 25% (100 of 4
 
 
 ```c
+#include <furi_hal.h>
+#include <stm32wbxx_ll_dma.h>
+
 uint32_t counts[] = {2, 2, 4, 2, 8, 2};
 
 #define CCMR_OFF LL_TIM_OCMODE_FORCED_INACTIVE
@@ -473,7 +476,7 @@ void pwm_dma_repeat_enabled() {
         .ClockDivision = LL_TIM_CLOCKDIVISION_DIV1,
         .Prescaler = 64000 - 1,
         .RepetitionCounter = 0,
-        .Autoreload = 400-1,
+        .Autoreload = 400 - 1,
     };
     LL_TIM_Init(TIM1, &tim_init);
     LL_TIM_SetClockSource(TIM1, LL_TIM_CLOCKSOURCE_INTERNAL);
@@ -481,7 +484,7 @@ void pwm_dma_repeat_enabled() {
 
     LL_TIM_OC_InitTypeDef tim_oc_init = {
         .OCMode = LL_TIM_OCMODE_FORCED_INACTIVE, // LL_TIM_OCMODE_PWM1,
-        .CompareValue = 100-1,
+        .CompareValue = 100 - 1,
         .OCNPolarity = LL_TIM_OCPOLARITY_HIGH,
         .OCNState = LL_TIM_OCSTATE_ENABLE,
         .OCNIdleState = LL_TIM_OCIDLESTATE_LOW,
@@ -493,5 +496,17 @@ void pwm_dma_repeat_enabled() {
     LL_TIM_EnableUpdateEvent(TIM1);
     LL_TIM_EnableDMAReq_UPDATE(TIM1);
     LL_TIM_GenerateEvent_UPDATE(TIM1);
+}
+
+void pwm_dma_done() {
+    // Uninit GPIO
+    furi_hal_gpio_init(&gpio_ext_pa7, GpioModeAnalog, GpioPullNo, GpioSpeedVeryHigh);
+
+    LL_TIM_DisableDMAReq_UPDATE(TIM1);
+    LL_DMA_DisableChannel(DMA1, LL_DMA_CHANNEL_1);
+
+    LL_TIM_DisableAllOutputs(TIM1);
+    LL_TIM_DisableCounter(TIM1);
+    furi_hal_bus_disable(FuriHalBusTIM1);
 }
 ```
