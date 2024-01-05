@@ -169,9 +169,10 @@ void pwm_done() {
 In this example we use Direct Memory Access (DMA) to update the timer's `ARR` register (which is the Autoreload counter).  We configure DMA to read the word (32-bit) values from a buffer, incrementing the index, running in a circular mode (when it gets to the end it loops back to the start of the buffer).  We write to the `AAR` register` and don't increment (so each write is to the Autoreload counter).  We do the DMA action each time TIM1 completes.
 
 ```c
+#include <furi_hal.h>
 #include <stm32wbxx_ll_dma.h>
 
-uint32_t durations[] = {100-1, 100-1, 200-1, 200-1, 500-1, 500-1, 1000-1, 1000-1};
+uint32_t durations[] = {100 - 1, 100 - 1, 200 - 1, 200 - 1, 500 - 1, 500 - 1, 1000 - 1, 1000 - 1};
 
 void toggle_with_dma_duration() {
     LL_DMA_InitTypeDef dma_led_transition_timer = {
@@ -218,6 +219,18 @@ void toggle_with_dma_duration() {
     LL_TIM_EnableUpdateEvent(TIM1);
     LL_TIM_EnableDMAReq_UPDATE(TIM1);
     LL_TIM_GenerateEvent_UPDATE(TIM1);
+}
+
+void toggle_dma_done() {
+    // Uninit GPIO
+    furi_hal_gpio_init(&gpio_ext_pa7, GpioModeAnalog, GpioPullNo, GpioSpeedVeryHigh);
+
+    LL_TIM_DisableDMAReq_UPDATE(TIM1);
+    LL_DMA_DisableChannel(DMA1, LL_DMA_CHANNEL_1);
+
+    LL_TIM_DisableAllOutputs(TIM1);
+    LL_TIM_DisableCounter(TIM1);
+    furi_hal_bus_disable(FuriHalBusTIM1);
 }
 ```
 
