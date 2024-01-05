@@ -19,6 +19,7 @@ In this example, we use configure pin A7 as OutputPushPull. calling gpio_write w
 #include <furi_hal.h>
 
 void bit_bang_with_gpio_write() {
+  furi_hal_gpio_write(&gpio_ext_pa7, true);
   furi_hal_gpio_init(&gpio_ext_pa7, GpioModeOutputPushPull, GpioPullNo, GpioSpeedVeryHigh);
   for(int i = 0; i < 20; i++) {
     furi_hal_gpio_write(&gpio_ext_pa7, true);
