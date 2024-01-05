@@ -244,3 +244,85 @@ void pwm_dma_duty() {
     LL_TIM_GenerateEvent_UPDATE(TIM1);
 }
 ```
+
+### PWM using DMA to update repetition counts and enabled output
+In this example we use Direct Memory Access (DMA) CH1 to update the timer's `RCR` register (which is the RepetitionCounter).  We configure DMA to read the word (32-bit) values from a buffer, incrementing the index, running in a circular mode (when it gets to the end it loops back to the start of the buffer).  We write to the `RCR` register` and don't increment (so each write is to the Repetition counter).  The RepetitionCounter will decrement every time the Autoreload count is met, but the DMA actions will only fire when the RepetitionCounter is 0 & the Autoreload count is met.  This means the counter represents how many cycles to output.
+
+We use DMA CH2 to update the timer's `CCMR1` register (which is the state of the OCMode).  We configure DMA to read the word value from a buffer, incrementing the index, running in a circular mode.  The data read switches between FORCED_INACTIVE (so GPIO PIN is LOW) vs PWM1 mode (so GPIO PIN is PWM signal).
+
+In the below sample we blink 2, 4 and 8 times with a duty cycle of 25% (100 of 400) and a frequency of 1000/400 = 2.5 Hz.  We also have off for 2 cycles (800ms) between the blink counts.
+
+
+```c
+uint32_t counts[] = {2, 2, 4, 2, 8, 2};
+
+#define CCMR_OFF LL_TIM_OCMODE_FORCED_INACTIVE
+#define CCMR_ON LL_TIM_OCMODE_PWM1
+
+uint32_t enabled[] = {CCMR_OFF, CCMR_ON};
+
+void pwm_dma_repeat_enabled() {
+    LL_DMA_InitTypeDef dma_led_transition_timer = {
+        .Direction = LL_DMA_DIRECTION_MEMORY_TO_PERIPH,
+        .PeriphOrM2MSrcAddress = (uint32_t)&TIM1->RCR,
+        .PeriphOrM2MSrcIncMode = LL_DMA_PERIPH_NOINCREMENT,
+        .PeriphOrM2MSrcDataSize = LL_DMA_PDATAALIGN_WORD,
+        .MemoryOrM2MDstAddress = (uint32_t)counts,
+        .MemoryOrM2MDstIncMode = LL_DMA_MEMORY_INCREMENT,
+        .MemoryOrM2MDstDataSize = LL_DMA_MDATAALIGN_WORD,
+        .Mode = LL_DMA_MODE_CIRCULAR,
+        .NbData = COUNT_OF(counts),
+        .PeriphRequest = LL_DMAMUX_REQ_TIM1_UP,
+        .Priority = LL_DMA_PRIORITY_HIGH,
+    };
+    LL_DMA_Init(DMA1, LL_DMA_CHANNEL_1, &dma_led_transition_timer);
+    LL_DMA_EnableChannel(DMA1, LL_DMA_CHANNEL_1);
+
+    LL_DMA_InitTypeDef dma_led_transition_enabled = {
+        .Direction = LL_DMA_DIRECTION_MEMORY_TO_PERIPH,
+        .PeriphOrM2MSrcAddress = (uint32_t)&TIM1->CCMR1,
+        .PeriphOrM2MSrcIncMode = LL_DMA_PERIPH_NOINCREMENT,
+        .PeriphOrM2MSrcDataSize = LL_DMA_PDATAALIGN_WORD,
+        .MemoryOrM2MDstAddress = (uint32_t)enabled,
+        .MemoryOrM2MDstIncMode = LL_DMA_MEMORY_INCREMENT,
+        .MemoryOrM2MDstDataSize = LL_DMA_MDATAALIGN_WORD,
+        .Mode = LL_DMA_MODE_CIRCULAR,
+        .NbData = COUNT_OF(enabled),
+        .PeriphRequest = LL_DMAMUX_REQ_TIM1_UP,
+        .Priority = LL_DMA_PRIORITY_HIGH,
+    };
+    LL_DMA_Init(DMA1, LL_DMA_CHANNEL_2, &dma_led_transition_enabled);
+    LL_DMA_EnableChannel(DMA1, LL_DMA_CHANNEL_2);
+
+    furi_hal_gpio_init_ex(
+        &gpio_ext_pa7, GpioModeAltFunctionPushPull, GpioPullNo, GpioSpeedVeryHigh, GpioAltFn1TIM1);
+
+    furi_hal_bus_enable(FuriHalBusTIM1);
+
+    LL_TIM_InitTypeDef tim_init = {
+        .CounterMode = LL_TIM_COUNTERMODE_UP,
+        .ClockDivision = LL_TIM_CLOCKDIVISION_DIV1,
+        .Prescaler = 64000 - 1,
+        .RepetitionCounter = 0,
+        .Autoreload = 400-1,
+    };
+    LL_TIM_Init(TIM1, &tim_init);
+    LL_TIM_SetClockSource(TIM1, LL_TIM_CLOCKSOURCE_INTERNAL);
+    LL_TIM_EnableARRPreload(TIM1);
+
+    LL_TIM_OC_InitTypeDef tim_oc_init = {
+        .OCMode = LL_TIM_OCMODE_FORCED_INACTIVE, // LL_TIM_OCMODE_PWM1,
+        .CompareValue = 100-1,
+        .OCNPolarity = LL_TIM_OCPOLARITY_HIGH,
+        .OCNState = LL_TIM_OCSTATE_ENABLE,
+        .OCNIdleState = LL_TIM_OCIDLESTATE_LOW,
+    };
+    LL_TIM_OC_Init(TIM1, LL_TIM_CHANNEL_CH1, &tim_oc_init);
+    LL_TIM_OC_EnablePreload(TIM1, LL_TIM_CHANNEL_CH1); // TIM1_CCR1
+    LL_TIM_EnableAllOutputs(TIM1);
+    LL_TIM_EnableCounter(TIM1);
+    LL_TIM_EnableUpdateEvent(TIM1);
+    LL_TIM_EnableDMAReq_UPDATE(TIM1);
+    LL_TIM_GenerateEvent_UPDATE(TIM1);
+}
+```
