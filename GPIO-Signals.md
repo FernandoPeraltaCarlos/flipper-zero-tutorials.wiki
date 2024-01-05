@@ -40,6 +40,7 @@ Another approach is to use write the port's `BSRR` register to set the logic lev
 #include <furi_hal.h>
 
 void bit_bang_with_register_write() {
+  furi_hal_gpio_write(&gpio_ext_pa7, true);
   furi_hal_gpio_init(&gpio_ext_pa7, GpioModeOutputPushPull, GpioPullNo, GpioSpeedVeryHigh);
   for(int i = 0; i < 20; i++) {
     gpio_ext_pa7.port->BSRR = gpio_ext_pa7.pin << GPIO_BSRR_BS0_Pos;
