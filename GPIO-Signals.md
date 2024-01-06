@@ -33,6 +33,13 @@ void bit_bang_with_gpio_write() {
 }
 ```
 
+- `furi_hal_gpio_init(&gpio_ext_pa7, GpioModeOutputPushPull, GpioPullNo, GpioSpeedVeryHigh);` configures pin A7 (`&gpio_ext_pa7`).  `GpioModeOutputPushPull` means that a true will be 3.3 volts and a false will be 0 volts.  `GpioPullNo` means no internal resistor will be connected to 3V3 or GND.
+- The initial `furi_hal_gpio_write(&gpio_ext_pa7, true);` before the init call helps prevent the signal from going to low when we initialize it.
+- `furi_hal_gpio_write(&gpio_ext_pa7, true);` sets pin A7 (`&gpio_ext_pa7`) to true; or 3.3 volts.
+- `furi_hal_gpio_write(&gpio_ext_pa7, false);` sets pin A7 (`&gpio_ext_pa7`) to false; or 0 volts.
+- `furi_delay_ms(150);` delays 150ms, but in practice this call will takes around 151ms.  You can use `furi_delay_us` instead and specify a delay using microseconds which will be closer.  You can also measure with a logic analyzer and then subtract off the error to get an even more accurate timing.
+- `furi_hal_gpio_init(&gpio_ext_pa7, GpioModeAnalog, GpioPullNo, GpioSpeedVeryHigh);` causes pin A7 (`&gpio_ext_pa7`) to be an Analog input (`GpioModeAnalog`) which has the effect of making the pin float (mostly open circuit) instead of trying to force a voltage of 0 or 3.3 volts.
+
 ### Bit-Banging and Register write
 Another approach is to use write the port's `BSRR` register to set the logic level of a pin.  This is similar to the previous example; except we use a register to set (`GPIO_BSRR_BS0_Pos`) or reset (`GPIO_BSRR_BR0_Pos`) the logic level.  In general, it's recommended what you use `furi_hal_gpio_write` instead of directly manipulating registers.  Later when we learn about DMA, knowing that there is a memory address `&gpio_ext_pa7.port->BSRR` that you can write values to (`gpio_ext_pa7.pin << GPIO_BSRR_BS0_Pos`, `gpio_ext_pa7.pin << GPIO_BSRR_BR0_Pos`) can be helpful.
 
