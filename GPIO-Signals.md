@@ -37,7 +37,7 @@ void bit_bang_with_gpio_write() {
 - The initial `furi_hal_gpio_write(&gpio_ext_pa7, true);` before the init call helps prevent the signal from going to low when we initialize it.
 - `furi_hal_gpio_write(&gpio_ext_pa7, true);` sets pin A7 (`&gpio_ext_pa7`) to true; or 3.3 volts.
 - `furi_hal_gpio_write(&gpio_ext_pa7, false);` sets pin A7 (`&gpio_ext_pa7`) to false; or 0 volts.
-- `furi_delay_ms(150);` delays 150ms, but in practice this call will takes around 151ms.  You can use `furi_delay_us` instead and specify a delay using microseconds which will be closer.  You can also measure with a logic analyzer and then subtract off the error to get an even more accurate timing.
+- `furi_delay_ms(150);` delays 150 milliseconds (or 0.15 seconds), but in practice this call will takes around 151ms.  You can use `furi_delay_us` instead and specify a delay using microseconds which will be closer.  You can also measure with a logic analyzer and then subtract off the error to get an even more accurate timing.
 - `furi_hal_gpio_init(&gpio_ext_pa7, GpioModeAnalog, GpioPullNo, GpioSpeedVeryHigh);` causes pin A7 (`&gpio_ext_pa7`) to be an Analog input (`GpioModeAnalog`) which has the effect of making the pin float (mostly open circuit) instead of trying to force a voltage of 0 or 3.3 volts.
 
 ### Bit-Banging and Register write
