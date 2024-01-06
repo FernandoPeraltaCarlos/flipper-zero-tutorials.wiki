@@ -342,7 +342,7 @@ void pwm_dma_done() {
 ### PWM using DMA to update duty cycle and ISR to update DMA buffer
 In this example we use Direct Memory Access (DMA) to update the timer's `CCR1` register (which is the CompareValue).  We configure DMA to read the word (32-bit) values from a buffer, incrementing the index, running in a circular mode (when it gets to the end it loops back to the start of the buffer).  We write to the `CCR1` register` and don't increment (so each write is to the CompareValue counter).  We do the DMA action each time TIM1 completes (each cycle we update the duty cycle).
 
-The DMA buffer we are reading from is configured in our interrupt routine.  At the Half-Transfer (HT) point we fill the inactive buffer with data.  At the Transfer-Complete (TC) point we swap buffers that DMA1 CH1 is using.
+The DMA buffer we are reading from is configured in our interrupt routine.  At the Half-Transfer (HT) point we fill the inactive buffer with data.  At the Transfer-Complete (TC) point we swap buffers that DMA1 CH1 is using.  This allows us to have two small buffers that we keep changing the data in, without having to precompute the entire signal.  NOTE: The interrupt routine at the HT needs to be quick enough to finish computing the other buffer data before the TC point is reached.  This technique may be useful if you have a compact way of representing data, but the GPIO wire protocol has many values (e.g. a byte of data may translate to 16+ DMA values, like start-bit, stop-bit, data bits, parity, etc.)
 
 ```c
 #include <furi_hal.h>
