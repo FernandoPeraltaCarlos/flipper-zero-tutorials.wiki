@@ -94,7 +94,7 @@ You can use a Timer API to control GPIO.  The Timer has Alternate functions that
 |Pin C1 | GpioAltFn1LPTIM1 | LPTIM1, OUT
 
 ### Timer Toggle
-Below is an example of using a timer (TIM1) with CH1N to control pin A7 in Toggle mode.  The Flipper Zero runs with an internal clock at 64000000 Hz.  We divide that frequency using `DIV1`, giving us the same 64000000 Hz.  We then trigger with a prescaler of 64000-1, so every 64000 input we get one pulse.  This means we have 1000 pulses per second (1 kHz).  We set an Autoreload to 150-1 (so every 150 pulses, which is 150ms) we have an event.  We set the event to OCMODE_TOGGLE so we toggle between HIGH and LOW output on CH1N.  The result is a toggle every 150ms, so 150ms+150ms = 300ms, which is a frequency of 3.333 Hz with a duty cycle of 50%.
+Below is an example of using a timer (TIM1) with CH1N to control pin A7 in Toggle mode.  The Flipper Zero runs with an internal clock at 64000000 Hz.  We divide that frequency using `DIV1`, giving us the same 64000000 Hz.  We then trigger with a prescaler of 64000-1, so every 64000 input we get one pulse.  This means we have 1000 pulses per second (1 kHz) or a pulse every 1ms.  We set an Autoreload to 150-1 (so every 150 pulses, which is 150ms) we have an event.  We set the event to OCMODE_TOGGLE so we toggle between HIGH and LOW output on CH1N.  The result is a toggle every 150ms, so 150ms+150ms = 300ms, which is a frequency of 3.333 Hz with a duty cycle of 50%.
 
 ```c
 #include <furi_hal.h>
