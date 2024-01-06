@@ -75,10 +75,21 @@ void furi_hal_pwm() {
 }
 ```
 
+- `furi_hal_pwm_start(FuriHalPwmOutputIdTim1PA7, 4, 50);` will configure PWM for pin A7 (`FuriHalPwmOutputIdTim1PA7`).  The `4` is the frequency, so this means you will have 4 cycles per second.  The `50` is the percentage of time the signal will be high.  A frequency of 4 means `1.0 second/4` = 250ms per cycle.  At 50% duty cycle means pin A7 will be 3.3 Volts for 125ms, then it will fall to 0 volts for the remainder of the time (125ms); then the signal will repeat.
+
 ### Timer GPIO
-You can use a Timer API to control GPIO.  The Timer has Alternate functions that can be tied to particular GPIO pins.  It is also possible to use interrupts (and the end of the timer) or Direct Memory Access (DMA) to toggle a GPIO pin, which may be required if the GPIO pin doesn't have a timer associated with it.
+You can use a Timer API to control GPIO.  The Timer has Alternate functions that can be tied to particular GPIO pins.  It is also possible to use interrupt code or Direct Memory Access (DMA) to toggle a GPIO pin, which may be required if the GPIO pin doesn't have a timer associated with it.
 
 Pin A7 : GpioAltFn1TIM1 : TIM1, CH1N
+Pin A6 : GpioAltFn14TIM16 : TIM16, CH1
+Pin A4 : GpioAltFn14LPTIM2 : LPTIM2, OUT
+Pin A14 (SWC) : GpioAltFn1LPTIM1 : LPTIM1, OUT
+Pin B14 (1W) : GpioAltFn1TIM1 : TIM1, CH2N
+Pin B7 (RX) : GpioAltFn14TIM17 : TIM17, CH1N
+Pin B6 (TX) : GpioAltFn14TIM16 : TIM16, CH1N
+Pin B3 : GpioAltFn1TIM2 : TIM2, CH2
+Pin B2 : GpioAltFn1LPTIM1 : LPTIM1, OUT
+Pin C1 : GpioAltFn1LPTIM1 : LPTIM1, OUT
 
 ### Timer Toggle
 Below is an example of using a timer (TIM1) with CH1N to control pin A7 in Toggle mode.  The Flipper Zero runs with an internal clock at 64000000 Hz.  We divide that frequency using `DIV1`, giving us the same 64000000 Hz.  We then trigger with a prescaler of 64000-1, so every 64000 input we get one pulse.  This means we have 1000 pulses per second (1 kHz).  We set an Autoreload to 150-1 (so every 150 pulses, which is 150ms) we have an event.  We set the event to OCMODE_TOGGLE so we toggle between HIGH and LOW output on CH1N.  The result is a toggle every 150ms, so 150ms+150ms = 300ms, which is a frequency of 3.333 Hz with a duty cycle of 50%.
