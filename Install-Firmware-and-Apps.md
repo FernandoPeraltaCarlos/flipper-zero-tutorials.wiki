@@ -195,3 +195,66 @@ An error with `undeclared here` likely indicates that the firmware does not have
 
 This error indicates that the `entry_point=` specified in the application.fam file does not match the name of a method in any of your `*.c` files.  Make sure your .c files are also in the same folder as your application.fam file and that the code matches what is specified in the application.fam file.
 
+# Advanced Topics
+
+## Refresh firmware
+
+If it has been a while since you last did a [Clone and Deploy firmware](#clone--deploy-firmware), you can grab the latest version of the firmware.  
+
+## Step 1: Open a command terminal.  
+
+  - In Kali, this is called `Terminal Emulator` 
+  - In Windows, this is called `Command Prompt`.
+
+## Step 2: Change into whatever directory you want to put the files (this is the folder you created before).
+
+  - In Kali:
+    - `cd repo`
+  - In Windows:
+    - `cd c:\repo`
+
+## Step 3: Change into your firmware directory
+
+    - Official: `cd flipperzero-firmware`
+    - RogueMaster: `cd roguemaster-firmware`
+    - Unleashed: `cd unleashed-firmware`
+    - Xtreme: `cd xtreme-firmware`
+
+## Step 4: Pull the latest
+
+  - `git pull`
+
+## Step 5: Choose the branch
+
+  - Official:
+    - Release branch: (Stable release)
+      - `git checkout release`
+    - Release candidate branch: (Release being tested)
+      - `git checkout release-candidate`
+    - Dev branch: (Latest version, may be unstable)
+      - `git checkout dev`
+  - RogueMaster: 420 (Latest version)
+    - `git checkout 420`
+  - Unleashed:
+    - Release branch: (Stable release)
+      - `git checkout release`
+    - Dev branch: (Latest, may be unstable)
+      - `git checkout dev`
+  - Xtreme
+    - Main branch: (Stable release)
+      - `git checkout main`
+    - Dev branch: (Latest, may be unstable)
+      - `git checkout dev`
+
+## Step 6: Backup your files
+
+  It's always possible that you could lose data, so be sure to backup any files from the SD card that you care about (like captured subghz files, nfc files, etc.)  Some people do `Settings/Storage/Unmount SD Card` before ejecting the SD card, then they put it computer to copy the files.  Once they are done, they put the SD card back into the Flipper Zero.  NOTE: You can also use the mobile app to backup files or the qFlipper app to backup files, you can install from this Flipper Zero [download page](https://flipperzero.one/downloads).
+
+## Step 7: Build and deploy firmware
+
+Make sure your Flipper Zero is not running any applications (press Back putting until you are at the desktop).  Make sure your Flipper Zero is connected to your computer.  Make sure qFlipper and the CLI is not connected.
+
+- Kali: `./fbt COMPACT=1 DEBUG=0 FORCE=1 flash_usb_full`
+- Windows: `fbt COMPACT=1 DEBUG=0 FORCE=1 flash_usb_full`
+
+Congratulations -- your Flipper is now running new firmware that you built!
