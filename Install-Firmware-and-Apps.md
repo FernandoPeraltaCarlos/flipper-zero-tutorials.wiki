@@ -61,10 +61,17 @@ We need the SDK API version to match what we are running on our Flipper Zero. Th
 ## Step 5 (Optional): Install VS Code support
 
   The following command will update the `.vscode` folder so that it has all of the required files for VS Code.  If you have VS Code installed on your computer, I recommend doing this step, so that later if you choose to use VS Code you will already have the Flipper support files.
-  - `fbt vscode_dist`
+  - Kali: `./fbt vscode_dist`
+  - Windows: `fbt vscode_dist`
 
 ## Step 6: Backup your files
 
   It's always possible that you could lose data, so be sure to backup any files from the SD card that you care about (like captured subghz files, nfc files, etc.)  Some people do `Settings/Storage/Unmount SD Card` before ejecting the SD card, then they put it computer to copy the files.  Once they are done, they put the SD card back into the Flipper Zero.  NOTE: You can also use the mobile app to backup files or the qFlipper app to backup files, you can install from this Flipper Zero [download page](https://flipperzero.one/downloads).
 
+## Step 7: Build and deploy firmware
+
+Make sure your Flipper Zero is not running any applications (press Back putting until you are at the desktop).  Make sure your Flipper Zero is connected to your computer.
+
+- Kali: `./fbt COMPACT=1 DEBUG=0 FORCE=1 flash_usb_full`
+- Windows: `fbt COMPACT=1 DEBUG=0 FORCE=1 flash_usb_full`
 
