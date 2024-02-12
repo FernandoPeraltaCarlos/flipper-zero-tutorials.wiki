@@ -15,15 +15,17 @@ There are many techniques to accomplish the various tasks.  At the beginning of 
 # Clone firmware
 We need the SDK API version to match what we are running on our Flipper Zero. The easiest way to accomplish this is to recursively clone the firmware we are running on the Flipper.  Many people choose to run a custom firmware instead of the official firmware.  We will update our Flipper firmware, so you can follow this step to switch to a different firmware.
 
-- Step 1: Open a command terminal.  (In Kali, this is called `Terminal Emulator` and in Windows this is called `Command Prompt`.)
-- Step 2: Change into whatever directory you want to put the files.
+## Step 1: Open a command terminal.  
+  - In Kali, this is called `Terminal Emulator` 
+  - In Windows, this is called `Command Prompt`.
+## Step 2: Change into whatever directory you want to put the files.
   - In Kali:
     - First time: `mkdir repo` to make a **repo** folder. 
     - Every time: `cd repo`
   - In Windows:
     - First time: `mkdir c:\repo` to make a **repo** folder.
     - Every time: `cd c:\repo`
-- Step 3: Recursively clone the firmware you want to use.
+## Step 3: Recursively clone the firmware you want to use.
   - Official firmware:
     - `git clone --recursive https://github.com/flipperdevices/flipperzero-firmware.git`
     - `cd flipperzero-firmware`
@@ -36,7 +38,7 @@ We need the SDK API version to match what we are running on our Flipper Zero. Th
   - Xtreme firmware:
     - `git clone --recursive https://github.com/Flipper-XFW/Xtreme-Firmware.git xtreme-firmware`
     - `cd xtreme-firmware`
-- Step 4: Choose the branch
+## Step 4: Choose the branch
   - Official:
     - Release branch: (Stable release)
       - `git checkout release`
@@ -56,6 +58,13 @@ We need the SDK API version to match what we are running on our Flipper Zero. Th
       - `git checkout main`
     - Dev branch: (Latest, may be unstable)
       - `git checkout dev`
-- Step 5 (Optional): Install VS Code support
-The following command will update the `.vscode` folder so that it has all of the required files for VS Code.  If you have VS Code installed on your computer, I recommend doing this step, so that later if you choose to use VS Code you will already have the Flipper support files.
+## Step 5 (Optional): Install VS Code support
+
+  The following command will update the `.vscode` folder so that it has all of the required files for VS Code.  If you have VS Code installed on your computer, I recommend doing this step, so that later if you choose to use VS Code you will already have the Flipper support files.
   - `fbt vscode_dist`
+
+## Step 6: Backup your files
+
+  It's always possible that you could lose data, so be sure to backup any files from the SD card that you care about (like captured subghz files, nfc files, etc.)  Some people do `Settings/Storage/Unmount SD Card` before ejecting the SD card, then they put it computer to copy the files.  Once they are done, they put the SD card back into the Flipper Zero.  NOTE: You can also use the mobile app to backup files or the qFlipper app to backup files, you can install from this Flipper Zero [download page](https://flipperzero.one/downloads).
+
+
