@@ -129,6 +129,21 @@ Congratulations -- your Flipper should now be running the application!  If you l
 
 If Step 3 failed, there are a few different reasons that are possible.
 
+### Failed to find 
+
+```c
+[ERROR] Failed to find connected Flipper
+[ERROR] Failed to guess which port to use
+```
+
+This error typically happens because the Flipper Zero is not connected, or qFlipper or a serial monitor is running.  Close qFlipper, close any browsers that are communicating with Flipper, close any CLI that are communicating with Flipper.  Try the command again.
+
+### Loader is locked
+
+`[ERROR] Unexpected response: Loader is locked, please close the "Sub-GHz" first`
+
+This error typically happens because the Flipper Zero is running another application.  Be sure to press back button to get at the Desktop.  You can also try holding Left+Back to reboot the Flipper to ensure nothing is running.  Try the command again.
+
 ### Invalid appid
 
 `fbt: warning: Failed parsing manifest 'application.fam' : Invalid appid 'Caesar_Cipher'. Must match regex 're.compile('^[a-z0-9_]+$')'`
@@ -155,6 +170,24 @@ And then the other path:
 - `/home/kali/repo/flipperzero-firmware/applications_user/caesarcipher/caesarcipher/caesar_cipher.c:101`
 
 You can see these two paths are different, in this case we accidentally have a `/applications_user/caesarcipher/caesarcipher` that is a duplicate folder.  Probably deleting the folder under `applications_user` and copying it from the original source is probably be best option to fix the issue.  It's also possible that the duplicate was because the application was already present in a folder under `/applications/external`.
+
+### No such file or directory
+
+`applications_user/clibridge/cli_control.c:6:10: fatal error: furi/core/thread_i.h: No such file or directory`
+
+An error with `No such file or directory` likely indicates that the firmware does not have the necessary files.  Make sure you copied all subdirectories of the project.  If you have, then it's possible that it's a file only available in newer/older firmware or in some custom firmware.  You can try to find a different copy of the files, and perhaps they will work with your firmware.
+
+### Implicit declaration of function
+
+`applications_user/ble_spam/scenes/config.c:44:5: error: implicit declaration of function 'variable_item_list_set_header'; did you mean 'variable_item_list_get_view'? [-Werror=implicit-function-declaration]`
+
+An error with `implicit declaration of function` likely indicates that the firmware does not have the necessary code.  Make sure you copied all subdirectories of the project.  If you have, then it's possible that it's a file only available in newer/older firmware or in some custom firmware. You can try to find a different copy of the files, and perhaps they will work with your firmware.
+
+### Undeclared here (not in a function)
+
+`applications_user/bad_kb/helpers/ducky_script.h:106:25: error: 'FURI_HAL_BT_ADV_NAME_LENGTH' undeclared here (not in a function); did you mean 'FURI_HAL_VERSION_NAME_LENGTH'?`
+
+An error with `undeclared here` likely indicates that the firmware does not have the necessary code.  Make sure you copied all subdirectories of the project.  If you have, then it's possible that it's a file only available in newer/older firmware or in some custom firmware. You can try to find a different copy of the files, and perhaps they will work with your firmware.
 
 ### Wrong Entry_point
 
