@@ -27,7 +27,7 @@ We need the SDK API version to match what we are running on our Flipper Zero. Th
     - Every time: `cd c:\repo`
 ## Step 3: Recursively clone the firmware you want to use.
 
-  Be sure that you installed `git tools` listed in the [prerequisites](#prerequisites-required-apps).
+  Be sure that you installed `git tools` listed in the [prerequisites](#prerequisites-required-apps).  Adding a `--jobs 8` switch may make it run faster.
   - Official firmware:
     - `git clone --recursive https://github.com/flipperdevices/flipperzero-firmware.git`
     - `cd flipperzero-firmware`
@@ -77,3 +77,16 @@ Make sure your Flipper Zero is not running any applications (press Back putting 
 - Kali: `./fbt COMPACT=1 DEBUG=0 FORCE=1 flash_usb_full`
 - Windows: `fbt COMPACT=1 DEBUG=0 FORCE=1 flash_usb_full`
 
+Congratulations -- your Flipper is now running new firmware that you built!
+
+# Installing Applications
+
+Some people have pre-built FAP files that you can install on your Flipper.  The problem is often the SDK API version of the FAP does not match what you are running so the application will not work correctly.  I recommend instead that you download the source code and build your own FAP files, which you know will match the firmware on your Flipper Zero.
+
+## Find the app
+
+Many people use flipc.org but in Jan/Feb of 2024 it seems to be `Under maintenance`.  We need to use a different way to discover apps.  Perhaps Google search for Flipper applications, or maybe someone posted a link to a project on a social network.  I find that RogueMaster firmware has a large majority of the applications, so I use them as a resource (even when I'm running a different firmware).  RogueMaster [Readme](https://github.com/RogueMaster/flipperzero-firmware-wPlugins/blob/420/ReadMe.md#games) file has links for many of the Games and Plugins.  Those links will take you to the projects, but you may need to hunt around until you find the actual project.  Xtreme firmware also has many applications, but they typically have fewer applications than RogueMaster.  
+
+The project folder you are looking for will have a text file named `application.fam`. If you look in that file, you will see a `name=` entry with the name of the application and a `fap_category=` with the name of the category where the application will be installed.
+
+Most applications will run on any firmware, but it's possible that some applications will call custom APIs that are only available on one or more custom firmware.  Some applications are not getting updated by their owner, but often RogueMaster will keep updating the application so that it still works.  For example, the `appid` entry in the `application.fam` file must be lowercase letters, numbers and underscores (and RogueMaster will fix the old application.fam file so that it works).  For this reason, I recommend looking at [RogueMaster/applications/external](https://github.com/RogueMaster/flipperzero-firmware-wPlugins/tree/420/applications/external) since these files have the modifications.  Some changes may be optimized for RogueMaster and not run on other firmwrae.  If the application doesn't work, I see if it is [available in Xtreme](https://github.com/Flipper-XFW/Xtreme-Apps) and try that version with my firmware.
