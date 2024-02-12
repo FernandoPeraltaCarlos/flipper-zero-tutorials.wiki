@@ -7,8 +7,55 @@ This page is about how you can build applications for your firmware.  These appl
 # Techniques
 There are many techniques to accomplish the various tasks.  At the beginning of this document we will focus on using a command-line interface, but you can also accomplish these tasks using Visual Studio Code (which allows you to pick commands to run from a nice user interface, instead of memorizing command-line parameters).  There are also multiple tools, such as [uFBT](https://github.com/flipperdevices/flipperzero-ufbt) and [FBT](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/documentation/fbt.md).  At the beginning of this document, we will use the **FBT** instead of **uFBT** tool.
 
-# Required apps
-- We use the Git command (and the Git tools with VS Code).  This is pre-installed in Kali.  If it is not already installed for your OS, you can download from [Git tools download](https://git-scm.com/downloads)
+# Prerequisites (Required apps)
+- **Required**: We use the Git command (and the Git tools with VS Code).  This is pre-installed in Kali.  If it is not already installed for your OS, you can download from [Git tools download](https://git-scm.com/downloads)
 - _Required for uFBT only_: Python 3.8 or newer is needed for installing uFBT. You can install from [Python download](https://www.python.org/downloads/)
 - _Optional_: Visual Studio Code is nice editor.  You can install from [VS Code download](https://code.visualstudio.com/Download)
 
+# Clone firmware
+We need the SDK API version to match what we are running on our Flipper Zero. The easiest way to accomplish this is to recursively clone the firmware we are running on the Flipper.  Many people choose to run a custom firmware instead of the official firmware.  We will update our Flipper firmware, so you can follow this step to switch to a different firmware.
+
+- Step 1: Open a command terminal.  (In Kali, this is called `Terminal Emulator` and in Windows this is called `Command Prompt`.)
+- Step 2: Change into whatever directory you want to put the files.
+  - In Kali:
+    - First time: `mkdir repo` to make a **repo** folder. 
+    - Every time: `cd repo`
+  - In Windows:
+    - First time: `mkdir c:\repo` to make a **repo** folder.
+    - Every time: `cd c:\repo`
+- Step 3: Recursively clone the firmware you want to use.
+  - Official firmware:
+    - `git clone --recursive https://github.com/flipperdevices/flipperzero-firmware.git`
+    - `cd flipperzero-firmware`
+  - RogueMaster firmware:
+    - `git clone --recursive https://github.com/RogueMaster/flipperzero-firmware-wPlugins.git roguemaster-firmware`
+    - `cd roguemaster-firmware`
+  - Unleashed firmware:
+    - `git clone --recursive https://github.com/DarkFlippers/unleashed-firmware`
+    - `cd unleashed-firmware`
+  - Xtreme firmware:
+    - `git clone --recursive https://github.com/Flipper-XFW/Xtreme-Firmware.git xtreme-firmware`
+    - `cd xtreme-firmware`
+- Step 4: Choose the branch
+  - Official:
+    - Release branch: (Stable release)
+      - `git checkout release`
+    - Release candidate branch: (Release being tested)
+      - `git checkout release-candidate`
+    - Dev branch: (Latest version, may be unstable)
+      - `git checkout dev`
+  - RogueMaster: 420 (Latest version)
+    - `git checkout 420`
+  - Unleashed:
+    - Release branch: (Stable release)
+      - `git checkout release`
+    - Dev branch: (Latest, may be unstable)
+      - `git checkout dev`
+  - Xtreme
+    - Main branch: (Stable release)
+      - `git checkout main`
+    - Dev branch: (Latest, may be unstable)
+      - `git checkout dev`
+- Step 5 (Optional): Install VS Code support
+The following command will update the `.vscode` folder so that it has all of the required files for VS Code.  If you have VS Code installed on your computer, I recommend doing this step, so that later if you choose to use VS Code you will already have the Flipper support files.
+  - `fbt vscode_dist`
