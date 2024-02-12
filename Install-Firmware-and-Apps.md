@@ -98,3 +98,21 @@ In this tutorial, we will use the **Flipper Zero Ceasar Cipher application**, bu
 - RogueMaster README lists it as [Ceasar Cipher v1.1 (By panki27)](https://github.com/panki27/caesar-cipher)
 - RogueMaster has a copy at [https://github.com/RogueMaster/flipperzero-firmware-wPlugins/tree/420/applications/external/caesarcipher](https://github.com/RogueMaster/flipperzero-firmware-wPlugins/tree/420/applications/external/caesarcipher)
 - Xtreme has a copy at [https://github.com/Flipper-XFW/Xtreme-Apps/tree/dev/caesarcipher](https://github.com/Flipper-XFW/Xtreme-Apps/tree/dev/caesarcipher)
+
+## Step 2: Copy the app
+
+**NOTE**: If your firmware already has a copy in `applications\external` it is recommended you use that version instead of creating a duplicate project.
+
+Copy the project's main folder (the folder you found in the previous step that contains the `application.fam` file) into a folder directly under the `applications_user` folder in your firmware.
+
+In this case you should now have the following files in your firmware:
+- /flipperzero-firmware/applications_user/caesarcipher/application.fam
+- /flipperzero-firmware/applications_user/caesarcipher/caesar_cipher.c
+- /flipperzero-firmware/applications_user/caesarcipher/caesar_cipher_icon.png
+- /flipperzero-firmware/applications_user/caesarcipher/img/1.png
+- /flipperzero-firmware/applications_user/caesarcipher/img/2.png
+- /flipperzero-firmware/applications_user/caesarcipher/LICENSE
+- /flipperzero-firmware/applications_user/caesarcipher/README.md
+
+
+
