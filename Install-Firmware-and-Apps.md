@@ -83,10 +83,18 @@ Congratulations -- your Flipper is now running new firmware that you built!
 
 Some people have pre-built FAP files that you can install on your Flipper.  The problem is often the SDK API version of the FAP does not match what you are running so the application will not work correctly.  I recommend instead that you download the source code and build your own FAP files, which you know will match the firmware on your Flipper Zero.
 
-## Find the app
+## Step 1: Find the app
 
 Many people use flipc.org but in Jan/Feb of 2024 it seems to be `Under maintenance`.  We need to use a different way to discover apps.  Perhaps Google search for Flipper applications, or maybe someone posted a link to a project on a social network.  I find that RogueMaster firmware has a large majority of the applications, so I use them as a resource (even when I'm running a different firmware).  RogueMaster [Readme](https://github.com/RogueMaster/flipperzero-firmware-wPlugins/blob/420/ReadMe.md#games) file has links for many of the Games and Plugins.  Those links will take you to the projects, but you may need to hunt around until you find the actual project.  Xtreme firmware also has many applications, but they typically have fewer applications than RogueMaster.  
 
 The project folder you are looking for will have a text file named `application.fam`. If you look in that file, you will see a `name=` entry with the name of the application and a `fap_category=` with the name of the category where the application will be installed.
 
 About 80% of the applications will run on any firmware, but it's possible that some applications will call custom APIs (or newer serial APIs) that are only available on one or more custom firmware.  Some applications are not getting updated by their owner, but often RogueMaster will keep updating the application so that it still works.  For example, the `appid` entry in the `application.fam` file must be lowercase letters, numbers and underscores (and RogueMaster will fix the old application.fam file so that it works).  For this reason, I recommend looking at [RogueMaster/applications/external](https://github.com/RogueMaster/flipperzero-firmware-wPlugins/tree/420/applications/external) since these files have the modifications.  Some changes may be optimized for RogueMaster and not run on other firmwrae.  If the application doesn't work, I see if it is [available in Xtreme](https://github.com/Flipper-XFW/Xtreme-Apps) and try that version with my firmware.
+
+In this tutorial, we will use the **Flipper Zero Ceasar Cipher application**, but you can use __any application__ you choose:
+
+- Google search for `Caesar cipher flipper zero` returned [https://github.com/panki27/caesar-cipher](https://github.com/panki27/caesar-cipher) as top hit.
+- We can find the app at [https://lab.flipper.net/apps](https://lab.flipper.net/apps) and it lists the Repository as [https://github.com/xMasterX/all-the-plugins/tree/dev/apps_source_code/caesarcipher](https://github.com/xMasterX/all-the-plugins/tree/dev/apps_source_code/caesarcipher)
+- RogueMaster README lists it as [Ceasar Cipher v1.1 (By panki27)](https://github.com/panki27/caesar-cipher)
+- RogueMaster has a copy at [https://github.com/RogueMaster/flipperzero-firmware-wPlugins/tree/420/applications/external/caesarcipher](https://github.com/RogueMaster/flipperzero-firmware-wPlugins/tree/420/applications/external/caesarcipher)
+- Xtreme has a copy at [https://github.com/Flipper-XFW/Xtreme-Apps/tree/dev/caesarcipher](https://github.com/Flipper-XFW/Xtreme-Apps/tree/dev/caesarcipher)
