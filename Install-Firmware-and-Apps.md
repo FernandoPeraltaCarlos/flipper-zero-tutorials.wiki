@@ -13,7 +13,7 @@ There are many techniques to accomplish the various tasks.  At the beginning of 
 - _Optional_: Visual Studio Code is nice editor.  You can install from [VS Code download](https://code.visualstudio.com/Download)
 
 # Clone & Deploy firmware
-We need the SDK API version to match what we are running on our Flipper Zero. The easiest way to accomplish this is to recursively clone the firmware we are running on the Flipper.  Many people choose to run a custom firmware instead of the official firmware.  We will update our Flipper firmware, so you can follow this step to switch to a different firmware.
+We need the SDK API version to match what we are running on our Flipper Zero. The easiest way to accomplish this is to recursively clone the firmware we are running on the Flipper.  Many people choose to run a custom firmware instead of the official firmware.  This will also update our Flipper firmware, so you can follow this step to switch to a different firmware.
 
 ## Step 1: Open a command terminal.  
   - In Kali, this is called `Terminal Emulator` 
