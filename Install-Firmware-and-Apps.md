@@ -101,9 +101,9 @@ In this tutorial, we will use the **Flipper Zero Ceasar Cipher application**, bu
 
 ## Step 2: Copy the app
 
-**NOTE**: If your firmware already has a copy in `applications\external` it is recommended you use that version instead of creating a duplicate project.
+**NOTE**: If your firmware already has a copy of the application you want in applications\external, it is highly recommended you use that version instead of creating a duplicate project.
 
-Copy the project's main folder (the folder you found in the previous step that contains the `application.fam` file) into a folder directly under the `applications_user` folder in your firmware.
+- Copy the project's main folder (the folder you found in the previous step that contains the `application.fam` file) into a folder directly under the `applications_user` folder in your firmware.  You can name this folder whatever you want, in our case we will use `caesarcipher` as the name.  You will be using the folder name in the next step.
 
 In this case you should now have the following files in your firmware:
 - /flipperzero-firmware/applications_user/caesarcipher/application.fam
@@ -118,9 +118,28 @@ In this case you should now have the following files in your firmware:
 
 Make sure your Flipper Zero is not running any applications (press Back putting until you are at the desktop).  Make sure your Flipper Zero is connected to your computer.  Make sure qFlipper and the CLI is not connected.
 
-You should be in the main firmware folder (the folder where the `fbt` file is).
+Your command terminal should be in the main firmware folder (the folder where the `fbt` file is).  In this next step we deploy and launch the application at the specified path.  In this example, `applications_user/caesarcipher` is where our application.fam file is located.  If you put your project in a different folder under applications_user, edit the command as needed.
 
 - Kali: `./fbt COMPACT=1 DEBUG=0 launch APPSRC=applications_user/caesarcipher`
 - Windows: `fbt COMPACT=1 DEBUG=0 launch APPSRC=applications_user/caesarcipher`
 
-Your Flipper should now be running the application.  If you look at the `application.fam` file, you will see the `fap_category="Tools"` so it was installed on your Flipper under `Apps`, `Tools`.  The `name="Caesar Cipher"` so the displayed name is `Caesar Cipher`.
+Congratulations -- your Flipper should now be running the application!  If you look at the `application.fam` file, you will see the `fap_category="Tools"` so it was installed on your Flipper under `Apps`, `Tools`.  The `name="Caesar Cipher"` so the displayed name is `Caesar Cipher`.
+
+## Step 4: Debugging deployment issues
+
+If Step 3 failed, there are a few different reasons that are possible.
+
+### Invalid appid
+`fbt: warning: Failed parsing manifest 'application.fam' : Invalid appid 'Caesar_Cipher'. Must match regex 're.compile('^[a-z0-9_]+$')'`
+This error indicates the `appid=` in the `application.fam` file contains invalid characters (older versions of Flipper apps were allowed other characters like uppercase).  Edit the appid in the application.fam file to be all lowercase letters, numbers and underscores (you can choose any unique name) and then try the fbt command again.
+
+### Failed to resolve application
+
+`scons: *** Failed to resolve application for given APPSRC=applications_user/democipher`
+First, make sure you don't have any warnings above, like Invalid appid.  This error may indicate that the path you specified does not have an application.fam file (or it is invalid).  Be sure that you spelled the path correctly and that you copied the folder containing the application.fam file.
+
+### Wrong Entry_point
+
+`arm-none-eabi/bin/ld: --gc-sections requires a defined symbol root specified by -e or -u`
+This error indicates that the `entry_point=` specified in the application.fam file does not match the name of a method in any of your `*.c` files.  Make sure your .c files are also in the same folder as your application.fam file and that the code matches what is specified in the application.fam file.
+
