@@ -26,6 +26,8 @@ We need the SDK API version to match what we are running on our Flipper Zero. Th
     - First time: `mkdir c:\repo` to make a **repo** folder.
     - Every time: `cd c:\repo`
 ## Step 3: Recursively clone the firmware you want to use.
+
+  Be sure that you installed `git tools` listed in the [prerequisites](#prerequisites-required-apps).
   - Official firmware:
     - `git clone --recursive https://github.com/flipperdevices/flipperzero-firmware.git`
     - `cd flipperzero-firmware`
