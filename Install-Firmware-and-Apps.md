@@ -35,7 +35,7 @@ We need the SDK API version to match what we are running on our Flipper Zero. Th
     - `git clone --recursive https://github.com/RogueMaster/flipperzero-firmware-wPlugins.git roguemaster-firmware`
     - `cd roguemaster-firmware`
   - Unleashed firmware:
-    - `git clone --recursive https://github.com/DarkFlippers/unleashed-firmware`
+    - `git clone --recursive https://github.com/DarkFlippers/unleashed-firmware.git`
     - `cd unleashed-firmware`
   - Xtreme firmware:
     - `git clone --recursive https://github.com/Flipper-XFW/Xtreme-Firmware.git xtreme-firmware`
@@ -258,3 +258,79 @@ Make sure your Flipper Zero is not running any applications (press Back putting 
 - Windows: `fbt COMPACT=1 DEBUG=0 FORCE=1 flash_usb_full`
 
 Congratulations -- your Flipper is now running new firmware that you built!
+
+## VS Code
+
+You can use Visual Studio Code for Flipper Zero development.
+
+### Cloning firmware
+
+You can use Visual Studio Code to clone the github repo, instead of the command-line.
+
+- Step 1: Make sure you installed Git Tools, as described in [Prerequisites](#prerequisites-required-apps).
+- Step 2: In VSCode press Ctrl+Shift+P to bring up the command palette.
+- Step 3: Type the following `Git: Clone (Recursive)` then press enter.  Be sure it is *recursive*.
+- Step 4: Paste in the URL of the firmware that you want to clone, for example Xtreme is `https://github.com/Flipper-XFW/Xtreme-Firmware.git`.
+- Step 5: Choose a location to clone the files to.
+
+### Install VSCode tools
+
+- Step 1: In VSCode open your firmware project.
+- Step 2: If asked if you trust the authors, choose Yes.
+- Step 3: Right click on `fbt` and choose `Open in Integrated Terminal`.  A new command terminal should appear at the bottom right of the screen.
+- Step 4: Type `./fbt vscode_dist` in the Integrated Terminal and press enter.
+- Step 5: Close Visual Studio Code.
+
+### Setup Firmware
+
+Be sure you already ran the `./fbt vscode_dist` command after you cloned the firmware.  Reopen the firmware folder using Visual Studio Code.
+- Step 1: If prompted if you would like to install the recommended extensions, choose `Install`.
+- Step 2: Be sure the extensions `CMAKE` and `CMAKE TOOLS` are disabled for the workspace, otherwise Ctrl+Shift+B may not show the build options (and instead show things about `cmake`)!
+- Step 3: Click on the `Extensions` icon on the left side of the screen.
+- Step 4: Type `cmake` in the search box.
+- Step 5: Click on the `CMAKE` extension.
+- Step 6: If it has an `Install` button you are done.
+- Step 7: If it has a `Disable` button, click on the `Disable` button.
+
+### Choose branch
+
+- Step 1: Ctrl+Shift+P
+- Step 2: Type: `Git: Checkout to...`
+- Step 3: Choose the `firmware`
+- Step 4: Choose the `branch`, such as `/origin/dev`
+
+A faster way to change branches, is to click the branch name in the bottom left of the VS Code window.
+
+### Synchronize changes
+
+If it has been a while, this will get you the latest version of the code.
+
+- Step 1: Ctrl+Shift+P
+- Step 2: Type: `Git: Sync`
+- Step 3: Choose the `firmware`
+
+### Build and deploy firmware
+
+Make sure your Flipper Zero is not running any applications (press Back putting until you are at the desktop).  Make sure your Flipper Zero is connected to your computer.  Make sure qFlipper and the CLI is not connected.
+
+- Step 1: Connect your Flipper to the computer.
+- Step 2: Press `Ctrl+Shift+B` to bring up the build options.
+- Step 3: Choose `[Release] Flash (USB, with resources)`.
+- Step 4: The firmware and FAPs should get built.
+- Step 5: The firmware should get installed on the Flipper Zero.
+
+### Copy any applications into applications_user folder
+
+You can copy any programs you want to build into the applications_user folder but be sure they are not already part of your firmware (for example, many applications may already be in `applications/external`.)
+
+- Step 1: If the source is another Github repo, Ctrl+Shift+P, type `Git: Clone`, enter the URL of the repo, choose a folder to clone the project to.
+- Step 2: Copy the project (the folder containing the application.fam folder and it's subfolders) into your applications_user folder.
+
+### Build and deploy an application
+
+- Step 1: Connect your Flipper to the computer.
+- Step 2: In VSCode, make sure the Explorer window is open (`View`/`Explorer`).
+- Step 3: Open the file `./applications_user/caesarcipher/caesar_cipher.c` (or whichever application you want to build)
+- Step 4: Press `Ctrl+Shift+B` to bring up the build options.
+- Step 5: Choose `[Release] Launch App on Flipper`.
+- Step 6: The application should get built, the FAP installed on the Flipper Zero, and then the application should get launched.
