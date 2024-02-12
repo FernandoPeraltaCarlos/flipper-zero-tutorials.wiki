@@ -101,7 +101,7 @@ In this tutorial, we will use the **Flipper Zero Ceasar Cipher application**, bu
 
 ## Step 2: Copy the app
 
-**NOTE**: If your firmware already has a copy of the application you want in applications\external, it is highly recommended you use that version instead of creating a duplicate project.
+**NOTE**: If your firmware already has a copy of the application you want in applications\external, it is highly recommended you use that version instead of creating a duplicate project.  In that case, it is already installed on your Flipper & you are done.  The application.fam file will detail where to find it (see the next step for directions on how to read the application.fam file).
 
 - Copy the project's main folder (the folder you found in the previous step that contains the `application.fam` file) into a folder directly under the `applications_user` folder in your firmware.  You can name this folder whatever you want, in our case we will use `caesarcipher` as the name.  You will be using the folder name in the next step.
 
@@ -130,16 +130,35 @@ Congratulations -- your Flipper should now be running the application!  If you l
 If Step 3 failed, there are a few different reasons that are possible.
 
 ### Invalid appid
+
 `fbt: warning: Failed parsing manifest 'application.fam' : Invalid appid 'Caesar_Cipher'. Must match regex 're.compile('^[a-z0-9_]+$')'`
+
 This error indicates the `appid=` in the `application.fam` file contains invalid characters (older versions of Flipper apps were allowed other characters like uppercase).  Edit the appid in the application.fam file to be all lowercase letters, numbers and underscores (you can choose any unique name) and then try the fbt command again.
 
 ### Failed to resolve application
 
 `scons: *** Failed to resolve application for given APPSRC=applications_user/democipher`
+
 First, make sure you don't have any warnings above, like Invalid appid.  This error may indicate that the path you specified does not have an application.fam file (or it is invalid).  Be sure that you spelled the path correctly and that you copied the folder containing the application.fam file.
+
+### Multiple definition / first defined here
+
+`bin/ld: build/f7-firmware-C/.extapps/caesar_cipher/caesar_cipher.o: in function 'caesar_cipher_app':
+/home/kali/repo/flipperzero-firmware/applications_user/caesarcipher/caesar_cipher.c:101: multiple definition of 'caesar_cipher_app'; build/f7-firmware-C/.extapps/caesar_cipher/caesarcipher/caesar_cipher.o:/home/kali/repo/flipperzero-firmware/applications_user/caesarcipher/caesarcipher/caesar_cipher.c:101: first defined here`
+
+If you get an error similar to the above, it likely means you have two copied of the application.  
+
+Find the path in front of the line number, like:
+- `/home/kali/repo/flipperzero-firmware/applications_user/caesarcipher/caesar_cipher.c:101`
+
+And then the other path:
+- `/home/kali/repo/flipperzero-firmware/applications_user/caesarcipher/caesarcipher/caesar_cipher.c:101`
+
+You can see these two paths are different, in this case we accidentally have a `/applications_user/caesarcipher/caesarcipher` that is a duplicate folder.  Probably deleting the folder under `applications_user` and copying it from the original source is probably be best option to fix the issue.  It's also possible that the duplicate was because the application was already present in a folder under `/applications/external`.
 
 ### Wrong Entry_point
 
 `arm-none-eabi/bin/ld: --gc-sections requires a defined symbol root specified by -e or -u`
+
 This error indicates that the `entry_point=` specified in the application.fam file does not match the name of a method in any of your `*.c` files.  Make sure your .c files are also in the same folder as your application.fam file and that the code matches what is specified in the application.fam file.
 
