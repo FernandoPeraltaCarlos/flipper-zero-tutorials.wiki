@@ -72,7 +72,7 @@ We need the SDK API version to match what we are running on our Flipper Zero. Th
 
 ## Step 7: Build and deploy firmware
 
-Make sure your Flipper Zero is not running any applications (press Back putting until you are at the desktop).  Make sure your Flipper Zero is connected to your computer.
+Make sure your Flipper Zero is not running any applications (press Back putting until you are at the desktop).  Make sure your Flipper Zero is connected to your computer.  Make sure qFlipper and the CLI is not connected.
 
 - Kali: `./fbt COMPACT=1 DEBUG=0 FORCE=1 flash_usb_full`
 - Windows: `fbt COMPACT=1 DEBUG=0 FORCE=1 flash_usb_full`
@@ -114,5 +114,13 @@ In this case you should now have the following files in your firmware:
 - /flipperzero-firmware/applications_user/caesarcipher/LICENSE
 - /flipperzero-firmware/applications_user/caesarcipher/README.md
 
+## Step 3: Deploy the app
 
+Make sure your Flipper Zero is not running any applications (press Back putting until you are at the desktop).  Make sure your Flipper Zero is connected to your computer.  Make sure qFlipper and the CLI is not connected.
 
+You should be in the main firmware folder (the folder where the `fbt` file is).
+
+- Kali: `./fbt COMPACT=1 DEBUG=0 launch APPSRC=applications_user/caesarcipher`
+- Windows: `fbt COMPACT=1 DEBUG=0 launch APPSRC=applications_user/caesarcipher`
+
+Your Flipper should now be running the application.  If you look at the `application.fam` file, you will see the `fap_category="Tools"` so it was installed on your Flipper under `Apps`, `Tools`.  The `name="Caesar Cipher"` so the displayed name is `Caesar Cipher`.
