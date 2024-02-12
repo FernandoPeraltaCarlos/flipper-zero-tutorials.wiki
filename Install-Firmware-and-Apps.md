@@ -201,30 +201,30 @@ This error indicates that the `entry_point=` specified in the application.fam fi
 
 If it has been a while since you last did a [Clone and Deploy firmware](#clone--deploy-firmware), you can grab the latest version of the firmware.  
 
-## Step 1: Open a command terminal.  
+### Step 1: Open a command terminal.  
 
   - In Kali, this is called `Terminal Emulator` 
   - In Windows, this is called `Command Prompt`.
 
-## Step 2: Change into whatever directory you want to put the files (this is the folder you created before).
+### Step 2: Change into whatever directory you want to put the files (this is the folder you created before).
 
   - In Kali:
     - `cd repo`
   - In Windows:
     - `cd c:\repo`
 
-## Step 3: Change into your firmware directory
+### Step 3: Change into your firmware directory
 
     - Official: `cd flipperzero-firmware`
     - RogueMaster: `cd roguemaster-firmware`
     - Unleashed: `cd unleashed-firmware`
     - Xtreme: `cd xtreme-firmware`
 
-## Step 4: Pull the latest
+### Step 4: Pull the latest
 
   - `git pull`
 
-## Step 5: Choose the branch
+### Step 5: Choose the branch
 
   - Official:
     - Release branch: (Stable release)
@@ -246,11 +246,11 @@ If it has been a while since you last did a [Clone and Deploy firmware](#clone--
     - Dev branch: (Latest, may be unstable)
       - `git checkout dev`
 
-## Step 6: Backup your files
+### Step 6: Backup your files
 
   It's always possible that you could lose data, so be sure to backup any files from the SD card that you care about (like captured subghz files, nfc files, etc.)  Some people do `Settings/Storage/Unmount SD Card` before ejecting the SD card, then they put it computer to copy the files.  Once they are done, they put the SD card back into the Flipper Zero.  NOTE: You can also use the mobile app to backup files or the qFlipper app to backup files, you can install from this Flipper Zero [download page](https://flipperzero.one/downloads).
 
-## Step 7: Build and deploy firmware
+### Step 7: Build and deploy firmware
 
 Make sure your Flipper Zero is not running any applications (press Back putting until you are at the desktop).  Make sure your Flipper Zero is connected to your computer.  Make sure qFlipper and the CLI is not connected.
 
