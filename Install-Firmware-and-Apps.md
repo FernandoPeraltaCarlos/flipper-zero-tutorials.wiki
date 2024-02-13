@@ -326,6 +326,10 @@ You can copy any programs you want to build into the applications_user folder bu
 - Step 1: If the source is another Github repo, Ctrl+Shift+P, type `Git: Clone`, enter the URL of the repo, choose a folder to clone the project to.
 - Step 2: Copy the project (the folder containing the application.fam folder and it's subfolders) into your applications_user folder.
 
+NOTE: Instead of copy-and-paste files, you may want to make a junction; so that edits you make are also reflected in the project you pulled from.  This is only needed if you plan on contributing your changes back to the original application, or want to keep your changes under source control.  You can do an internet search (or ask chatgpt) how to make a junction for your operating system.
+
+  - In Windows from Admin command prompt in the applications_user folder I run a command similar to `mklink /D gpio_blink_pwm c:\repo\flipper-zero-tutorial\gpio\gpio_blink_pwm`
+
 ### Build and deploy an application
 
 - Step 1: Connect your Flipper to the computer.
