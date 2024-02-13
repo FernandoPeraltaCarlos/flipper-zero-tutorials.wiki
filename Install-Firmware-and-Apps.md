@@ -88,7 +88,7 @@ The project folder you are looking for will have a text file named `application.
 
 About 80% of the applications will run on any firmware, but it's possible that some applications will call custom APIs (or newer serial APIs) that are only available on one or more custom firmware.  Some applications are not getting updated by their owner, but often RogueMaster will keep updating the application so that it still works.  For example, the `appid` entry in the `application.fam` file must be lowercase letters, numbers and underscores (and RogueMaster will fix the old application.fam file so that it works).  For this reason, I recommend looking at [RogueMaster/applications/external](https://github.com/RogueMaster/flipperzero-firmware-wPlugins/tree/420/applications/external) since these files have the modifications.  Some changes may be optimized for RogueMaster and not run on other firmwrae.  If the application doesn't work, I see if it is [available in Xtreme](https://github.com/Flipper-XFW/Xtreme-Apps) and try that version with my firmware.
 
-In this tutorial, we will use the **Flipper Zero Ceasar Cipher application**, but you can use __any application__ you choose:
+In this tutorial, we will use the **Flipper Zero Caesar Cipher application**, but you can use __any application__ you choose:
 
 - Google search for `Caesar cipher flipper zero` returned [https://github.com/panki27/caesar-cipher](https://github.com/panki27/caesar-cipher) as top hit.
 - We can find the app at [https://lab.flipper.net/apps](https://lab.flipper.net/apps) and it lists the Repository as [https://github.com/xMasterX/all-the-plugins/tree/dev/apps_source_code/caesarcipher](https://github.com/xMasterX/all-the-plugins/tree/dev/apps_source_code/caesarcipher)
