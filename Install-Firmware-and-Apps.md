@@ -1,5 +1,14 @@
 # Overview
-This page is about how you can build applications for your firmware.  These applications are called `FAP` files, which stands for `Flipper Application Package`. The FAP file has a required API version, which is why you need it to match the API of the firmware you are running on your Flipper.  You can read more about FAP files in the [official documentation](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/documentation/AppsOnSDCard.md).
+This page is about how you can build applications for your firmware.  In this document, we will use the following steps:
+- Install prerequisites 
+- Clone firmware and deploy to Flipper
+- Find the app
+- Copy the app into our firmware's **applications_user** folder
+- Build and deploy the app
+
+About 80% of the applications work across all of the different firmware.  Some minor (or major) changes may be needed for the application to work on a different firmware than the one it was designed for.  If you encounter errors building the application for your firmware, you can [ask for help](https://discord.com/invite/NsjCvqwPAd) in my Discord server.
+
+These applications are called `FAP` files, which stands for `Flipper Application Package`. The FAP file has a required API version, which is why it should match the API of the firmware you are running on your Flipper.  You can read more about FAP files in the [official documentation](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/documentation/AppsOnSDCard.md).
 
 # Techniques
 There are many techniques to accomplish the various tasks.  At the beginning of this document we will focus on using a command-line interface, but you can also accomplish these tasks using Visual Studio Code (which allows you to pick commands to run from a nice user interface, instead of memorizing command-line parameters).  There are also multiple tools, such as [uFBT](https://github.com/flipperdevices/flipperzero-ufbt) and [FBT](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/documentation/fbt.md).  At the beginning of this document, we will use the **FBT** instead of **uFBT** tool.
