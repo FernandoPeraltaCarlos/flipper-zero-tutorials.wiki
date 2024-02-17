@@ -1,5 +1,5 @@
 # Overview
-This page is about how you can build applications for your firmware.  In this document, we will use the following steps:
+This page is mostly about how you can build & deploy applications to your Flipper Zero.  In this document, we will use the following steps:
 - Install prerequisites 
 - Clone firmware and deploy to Flipper
 - Find the app
@@ -8,7 +8,16 @@ This page is about how you can build applications for your firmware.  In this do
 
 About 80% of the applications work across all of the different firmware.  Some minor (or major) changes may be needed for the application to work on a different firmware than the one it was designed for.  If you encounter errors building the application for your firmware, you can [ask for help](https://discord.com/invite/NsjCvqwPAd) in my Discord server.
 
-These applications are called `FAP` files, which stands for `Flipper Application Package`. The FAP file has a required API version, which is why it should match the API of the firmware you are running on your Flipper.  You can read more about FAP files in the [official documentation](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/documentation/AppsOnSDCard.md).
+Flipper applications are `FAP` files, which stands for `Flipper Application Package`. When a FAP file is created, it has a required API version.  This version should match the firmware version you are running on your Flipper (older or newer version may not work).  You can read more about FAP files in the [official documentation](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/documentation/AppsOnSDCard.md).
+
+If you just want to install custom firmware (and not custom applications), a web Chrome based installer is the easiest method:
+  - [Official](https://lab.flipper.net/) choose "Install"
+  - [RogueMaster](https://github.com/RogueMaster/flipperzero-firmware-wPlugins/releases) choose "WEB INSTALLER"
+  - [Unleashed](https://github.com/DarkFlippers/unleashed-firmware/releases) choose "Version with Extra apps - Install via Web Updater"
+  - [Xtreme](https://flipper-xtre.me/update/) choose "Flash"
+
+You can install applications from the Official apps hub. Open a Chrome based browser, connect your Flipper to your computer and load [https://lab.flipper.net/apps](https://lab.flipper.net/apps).  Click the `Install` button to install an app.  If you are on custom firmware, the application may not work (but following the directions below and building it yourself may work).
+
 
 # Techniques
 There are many techniques to accomplish the various tasks.  At the beginning of this document we will focus on using a command-line interface, but you can also accomplish these tasks using Visual Studio Code (which allows you to pick commands to run from a nice user interface, instead of memorizing command-line parameters).  There are also multiple tools, such as [uFBT](https://github.com/flipperdevices/flipperzero-ufbt) and [FBT](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/documentation/fbt.md).  At the beginning of this document, we will use the **FBT** instead of **uFBT** tool.
