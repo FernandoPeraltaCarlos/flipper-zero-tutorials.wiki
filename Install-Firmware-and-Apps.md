@@ -10,6 +10,7 @@ About 80% of the applications work across all of the different firmware.  Some m
 
 Flipper applications are `FAP` files, which stands for `Flipper Application Package`. When a FAP file is created, it has a required API version.  This version should match the firmware version you are running on your Flipper (older or newer version may not work).  You can read more about FAP files in the [official documentation](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/documentation/AppsOnSDCard.md).
 
+#### CFW
 If you just want to install custom firmware (and not custom applications), a web Chrome based installer is the easiest method:
   - [Official](https://lab.flipper.net/) choose "Install"
   - [RogueMaster](https://github.com/RogueMaster/flipperzero-firmware-wPlugins/releases) choose "WEB INSTALLER"
