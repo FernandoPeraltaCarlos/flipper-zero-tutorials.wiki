@@ -34,6 +34,15 @@ Flipper Zero official firmware will not Save/Replay a rolling code.  It does sup
 
 Most devices are registered with the FCC, so it may be helpful to go to [fccid.io](https://fccid.io) and search for the device FCC id to learn additional information about the device you are trying to test.  Often times this will list the frequency, modulation, internal pictures, etc. of the remote or receiver that you are testing.
 
+# Read and capture signal
+To capture a signal, you can run `Sub-GHz` then `Frequency analyzer`.  Then press a button on the remote.  Hopefully the frequency will be displayed.
+I think people guess the modulation, at least that is what I do.  Lots of things use on-off keying (OOK), so AM650 and AM270 works for them.  The different numbers just reduce the interference and change the sensitivity.  When sending the signal back, you are just using AM (or really OOK).  Some things use 2 frequency shift keying (2FSK), so we use FM238 and FM476 to try to pick those up.  The number is basically how far apart the two tones are from each other, 2.38kHz or 47.607kHz.  Signals could have different deviations (like Honda is 15.869kHz and many restaurant pagers are 5.157kHz) so it's possible you would have to make custom setting to decode what you want.  Also, the center frequency you need might be slightly different than what is shown, so you may need to add a custom frequency to read it.  Reading signals is typically more forgiving than sending.
+
+If using the frequency analyzer the -T and +T indicates you are running some custom firmware.  🙂  It changes the RSSI threshold needed for the signal to be considered valid.  Pressing left/right you will see a little cursor move at the bottom of the screen to indicate the sensitivity.
+
+Since you are running custom firmware, you can use arrow down to select one of the detected frequencies and long press on OK to automatically run the Sub-GHz read feature!  You still may need to adjust the modulation, but the frequency should get automatically selected for you.  If you don't have custom firmware, use `Sub-GHz` then `Read` then left arrow to configure the frequency and modulation.
+
+
 # Sub-GHz concepts
 ## Frequency
 Different devices broadcast their signal on different frequencies.  Similar to how you may listen to 101.5MHz FM on the radio for one station and 102.3MHz FM for a different station.  The frequency that you set in the Flipper Zero is the carrier frequency.  The lowest supported frequency is 300MHz and the highest is 928MHz.  The Sub-GHz application uses the CC1101 radio module where it is tuned to a specific frequency and modulation.  This is different than an SDR (software defined radio) where you are able to pick up a range of frequency spectrum at the same time (the Flipper can quickly hop between a small set of frequencies or range of spectrum, but it's typically milliseconds per frequency before the change).  Many devices in the US operate at a frequency of 433.92 MHz.
