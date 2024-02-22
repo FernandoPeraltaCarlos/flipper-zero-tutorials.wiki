@@ -2,7 +2,7 @@ Welcome to the flipper-zero-tutorials wiki!
 
 If you are looking for coding samples, be sure to check out the [<> Code tab!](https://github.com/jamisonderek/flipper-zero-tutorials)
 
-I haven't been giving the wiki the love it needs, but hopefully mid-December I can get back to writing.  The [Vision](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Vision) page has the current status of the wiki pages.  
+I haven't been giving the wiki the love it needs, but hopefully mid-March I can get back to writing.  The [Vision](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Vision) page has the current status of the wiki pages.  
 
 Most of these pages are under construction.  There are so many topics to write about, that it will take some time before this wiki is anywhere near complete.  If you have any questions, please send find me on Discord at codeallnight#1337 or on [my discord server](https://discord.com/invite/NsjCvqwPAd).  This project can be found is under [Flipper Zero Tutorials](https://discord.com/channels/740930220399525928/1070543191880781885).
 
