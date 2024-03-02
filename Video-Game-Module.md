@@ -48,8 +48,9 @@ I've only tried building the firmware on Kali Linux.  On my Windows computer, I 
 - `cmake ..`
 - `make`
 
-The source code is in the `./repo/vgm/app` folder.  After running the `make` command the custom firmware will be available at `./repo/vgm/build/app/vgm-fw-0.1.0.u2f`.
+The source code is in the `./repo/vgm/app` folder.  After running the `make` command the custom firmware will be available at `./repo/vgm/build/app/vgm-fw-0.1.0.u2f`.  Use the qFlipper application to copy the file to your Flipper Zero SD Card.  I copy it to a folder I created named `vgm`, but you can use any folder you prefer.
 
 ### Deploying firmware
 - Make sure the Video Game Module is attached to your Flipper Zero.
-- Run the `Apps`/`Tools`/`Video Game Module Tool`.  (In some firmware, this may be under the `Apps`/`GPIO`/`VGM` folder)
+- Run the `Video Game Module Tool` program located under `Apps`/`Tools` (NOTE: some firmware use `Apps`/`GPIO`/`VGM` folder instead.)
+- If you want the official firmware, select `Install Official Firmware`.  Otherwise select `Install Firmware from File` and then choose the u2f file that you copied to your Flipper Zero.
