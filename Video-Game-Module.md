@@ -50,4 +50,6 @@ I've only tried building the firmware on Kali Linux.  On my Windows computer, I 
 
 The source code is in the `./repo/vgm/app` folder.  After running the `make` command the custom firmware will be available at `./repo/vgm/build/app/vgm-fw-0.1.0.u2f`.
 
-
+### Deploying firmware
+- Make sure the Video Game Module is attached to your Flipper Zero.
+- Run the `Apps`/`Tools`/`Video Game Module Tool`.  (In some firmware, this may be under the `Apps`/`GPIO`/`VGM` folder)
