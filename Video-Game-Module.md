@@ -5,7 +5,7 @@ This wiki page is about the Video Game Module (VGM) for the Flipper Zero.
 
 The [official blog entry](https://blog.flipper.net/introducing-video-game-module-powered-by-raspberry-pi/) for the Video Game Module contains links to many helpful resources, such as technical specs, getting started guide and list of apps at launch.  You can buy the Video Game Module for Flipper Zero at the [official store](https://shop.flipperzero.one/products/video-game-module-for-flipper-zero).
 
-Feel free to drop into my [Discord server](https://discord.com/invite/NsjCvqwPAd) for discussions.  I have a v0.1 FAP of Air Labyrinth game available for download & I have [submitted it](https://github.com/flipperdevices/flipper-application-catalog/pull/285) to the App Store as well. It is pre-installed on RogueMaster firmware in the `GPIO/VGM` folder.
+Feel free to drop into my [Discord server](https://discord.com/invite/NsjCvqwPAd) for discussions.  I have a v0.1 FAP of **Air Labyrinth** game available for download & I have [submitted it](https://github.com/flipperdevices/flipper-application-catalog/pull/285) to the App Store as well. It is pre-installed on RogueMaster firmware in the `GPIO/VGM` folder.
 
 <img width="592" alt="image" src="https://github.com/jamisonderek/flipper-zero-tutorials/assets/7028096/589bb7f2-9a81-4754-afce-2343d67ab651">
 
