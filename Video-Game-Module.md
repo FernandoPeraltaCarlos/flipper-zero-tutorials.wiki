@@ -54,3 +54,23 @@ The source code is in the `./repo/vgm/app` folder.  After running the `make` com
 - Make sure the Video Game Module is attached to your Flipper Zero.
 - Run the `Video Game Module Tool` program located under `Apps`/`Tools` (NOTE: some firmware use `Apps`/`GPIO`/`VGM` folder instead.)
 - If you want the official firmware, select `Install Official Firmware`.  Otherwise select `Install Firmware from File` and then choose the u2f file that you copied to your Flipper Zero.
+
+### Custom colors
+- The easiest way is to edit [COLOR_BG](https://github.com/flipperdevices/video-game-module/blob/fb4fb20e2fa6dbfcbc5ac19a9b5076429af2b0fe/app/frame.c#L16) in app/frame.c   This will change to use the background color you specify.  The color is RGB565 format (5-bits Red, 6-bits Green, 5-bits Blue).  [https://rgbcolorpicker.com/565](https://rgbcolorpicker.com/565) is a color picker that can help figure out the hex value.
+- You can also edit the [COLOR_FG](https://github.com/flipperdevices/video-game-module/blob/fb4fb20e2fa6dbfcbc5ac19a9b5076429af2b0fe/app/frame.c#L17) which is the color of writing.
+- If you want to customize the LEFT BAND, edit [framebuf[i] = color_bg;](https://github.com/flipperdevices/video-game-module/blob/fb4fb20e2fa6dbfcbc5ac19a9b5076429af2b0fe/app/frame.c#L119) replacing color_bg with your HEX value, like `framebuf[i] = 0x8086;`.
+- If you want to customize the RIGHT BAND, edit [framebuf[FRAME_WIDTH - i] = color_bg;](https://github.com/flipperdevices/video-game-module/blob/fb4fb20e2fa6dbfcbc5ac19a9b5076429af2b0fe/app/frame.c#L120) replacing color_bg with your HEX value, like `framebuf[FRAME_WIDTH - i] = 0x8086;`.
+- If you want to customize the TOP/BOTTOM BAND, add [else statement](https://github.com/flipperdevices/video-game-module/blob/fb4fb20e2fa6dbfcbc5ac19a9b5076429af2b0fe/app/frame.c#L77)
+```c
+        if(frame_y >= 0 && frame_y < 64) {
+            if(is_pixel_set(&current.frame, frame_x, frame_y)) {
+                color = color_fg;
+            }
+        } else if (frame_y<0) {
+            // TOP BAND
+            color = 0x8086;
+        } else {
+            // BOTTOM BAND
+            color = 0xFF00;
+        }
+``` 
