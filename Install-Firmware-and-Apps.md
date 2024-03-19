@@ -16,6 +16,7 @@ If you just want to install custom firmware (and not custom applications), a web
   - [RogueMaster](https://github.com/RogueMaster/flipperzero-firmware-wPlugins/releases) choose "WEB INSTALLER"
   - [Unleashed](https://github.com/DarkFlippers/unleashed-firmware/releases) choose "Version with Extra apps - Install via Web Updater"
   - [Xtreme](https://flipper-xtre.me/update/) choose "Flash"
+  - [momentum](https://momentum-fw.dev/update) choose "Install"
 
 You can also install applications from the Official apps hub. Open a Chrome based browser, connect your Flipper to your computer and load [https://lab.flipper.net/apps](https://lab.flipper.net/apps).  Click the `Install` button to install an app.  If you are on custom firmware, the application may not work (but following the directions below and building it yourself may work).
 
