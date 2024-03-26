@@ -8,17 +8,32 @@ Just like JavaScript in the browser, Flipper JS has different levels of support 
 As of 3/26/2024 the differences are as follows:
 |Feature|Description|OFW|Momentum|Unleashed|RogueMaster|Xtreme|
 |-|-|-|-|-|-|-|
-|badusb|Send keystrokes|missing: quit, altPrint, altPrintLn, num0-num9|||||
-|blebeacon|Send BLE events|not implemented|||||
-|dialog|Show dialog|missing feature: add_illegal_symbols|missing feature: add_illegal_symbols||||
-|flipper|Device info||||||
-|gpio|Input/Output|not implemented|||||
-|keyboard|Text and Byte input|not implmented|missing feature: add_illegal_symbols||||
-|math|Math functions|not implemented|||||
-|notification|LED sequences||||||
-|serial|Serial port|missing: end, readAny|||||
-|storage|SD Card|not implemented|missing: append|not implemented|missing: append||
-|submenu|Submenu|not implemented|||||
-|textbox|Textbox|not implemented|||||
-|subghz|Sub-GHz Radio|not implemented|||||
-|usbdisk|USB Image|not implemented|||||
+|[badusb](#badusb)|Send keystrokes|missing: quit, altPrint, altPrintLn, num0-num9|||||
+|[blebeacon](#blebeacon)|Send BLE events|not implemented|||||
+|[dialog](#dialog)|Show dialog|missing feature: add_illegal_symbols|missing feature: add_illegal_symbols||||
+|[flipper](#flipper)|Device info||||||
+|[gpio](#gpio)|Input/Output|not implemented|||||
+|[keyboard](#keyboard)|Text and Byte input|not implemented|missing feature: add_illegal_symbols||||
+|[math](#math)|Math functions|not implemented|||||
+|[notification](#notification)|LED sequences||||||
+|[serial](#serial)|Serial port|missing: end, readAny|||||
+|[storage](#storage)|SD Card|not implemented|missing: append|not implemented|missing: append||
+|[submenu](#submenu)|Submenu|not implemented|||||
+|[textbox](#textbox)|Textbox|not implemented|||||
+|[subghz](#subghz)|Sub-GHz Radio|not implemented|||||
+|[usbdisk](#usbdisk)|USB Image|not implemented|||||
+
+## badusb
+## blebeacon
+## dialog
+## flipper
+## gpio
+## keyboard
+## math
+## notification
+## serial
+## storage
+## submenu
+## textbox
+## subghz
+## usbdisk
