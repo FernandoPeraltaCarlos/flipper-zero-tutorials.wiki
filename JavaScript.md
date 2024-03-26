@@ -52,10 +52,60 @@ let connected = badusb.isConnected();
 ```
 
 ### badusb-press
-The press function will press and release a key combination.
+The press function will press and release a key combination.  See [badusb keys](#badusb-keys) for the list of additional supported key names.
 
 ```js
 badusb.press("CTRL", "c");
+```
+
+### badusb-hold
+The hold function will hold down a key combination.  Use [release](#badusb-release) to release the keys.  See [badusb keys](#badusb-keys) for the list of additional supported key names.
+
+```js
+badusb.hold("ENTER");
+delay(2000);
+badusb.release("ENTER");
+```
+
+### badusb-release
+The release function will release a key combination that was pressed with [hold](#badusb-hold).  See [badusb keys](#badusb-keys) for the list of additional supported key names.
+
+```js
+badusb.hold("ENTER");
+delay(2000);
+badusb.release("ENTER");
+```
+
+### badusb-print
+The print function will type the string specified.  It takes an optional 2nd parameter with a delay in milliseconds (up to 60 seconds) to wait before returning to the caller.
+
+```js
+badusb.print("Hello", 1000); // Wait 1 second before typing next part...
+badusb.print(" world!");
+```
+
+### badusb-println
+The println function will type the string specified and then press Enter.  It takes an optional 2nd parameter with a delay in milliseconds (up to 60 seconds) to wait before returning to the caller.
+
+```js
+badusb.println("Hello", 1000); // Wait 1 second before typing next part...
+badusb.println("world!");
+```
+
+### badusb-alt-print
+The altPrint function will type the string specified using the numeric keypad.  It takes an optional 2nd parameter with a delay in milliseconds (up to 60 seconds) to wait before returning to the caller.
+
+```js
+badusb.altPrint("Hello", 1000); // Wait 1 second before typing next part...
+badusb.alpPrint(" world!");
+```
+
+### badusb-alt-println
+The altPrintln function will type the string specified using the numeric keypad and then press Enter.  It takes an optional 2nd parameter with a delay in milliseconds (up to 60 seconds) to wait before returning to the caller.
+
+```js
+badusb.altPrintln("Hello", 1000); // Wait 1 second before typing next part...
+badusb.altPrintln("world!");
 ```
 
 #### badusb keys
