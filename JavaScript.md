@@ -8,7 +8,7 @@ Just like JavaScript in the browser, Flipper JS has different levels of support 
 As of 3/26/2024 the differences are as follows:
 |Feature|Description|OFW|Momentum|Unleashed|RogueMaster|Xtreme|
 |-|-|-|-|-|-|-|
-|[badusb](#badusb)|Send keystrokes|missing: [quit](#badusb-quit), altPrint, altPrintLn, num0-num9|||||
+|[badusb](#badusb)|Send keystrokes|missing: [quit](#badusb-quit), [altPrint](#badusb-alt-print), [altPrintln](#badusb-alt-println), [num0-num9](#badusb-keys)|||||
 |[blebeacon](#blebeacon)|Send BLE events|not implemented|||||
 |[dialog](#dialog)|Show dialog|missing feature: add_illegal_symbols|missing feature: add_illegal_symbols||||
 |[flipper](#flipper)|Device info||||||
