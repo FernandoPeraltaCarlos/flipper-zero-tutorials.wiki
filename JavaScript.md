@@ -176,6 +176,56 @@ badusb.altPrintln("world!");
 ```
 
 ## blebeacon
+```js
+let blebeacon = require("blebeacon");
+```
+
+blebeacon is used to send BLE (Bluetooth Low Energy) beacon messages.
+
+### blebeacon-is-active
+The isActive function returns `true` if a BLE beacon is currently running, otherwise it returns `false`.  You can call [stop](#blebeacon-stop) to stop the running beacon.
+
+```js
+let bool_active = blebeacon.isActive();
+```
+
+### blebeacon-keep-alive
+Pass a `true` to the keepAlive function if you want the BLE beacon to continue running when your script exits.  The default configuration is `false`, which will stop sending the BLE beacon when the script exits.
+
+```js
+blebeacon.keepAlive(false);
+```
+
+### blebeacon-set-config
+The setConfig function sets the mac address for the BLE beacon.  You can optionally specify the power level, min time (milliseconds) and max time (milliseconds) parameters.
+
+```js
+let mac = Uint8Array([0x42,0x42,0x42,0x42,0x42,0x42]);
+blebeacon.setConfig(mac, 0x1F, 50, 150); // power level: 0x1F, minTime: 50ms, maxTime: 150ms
+```
+
+### blebeacon-set-data
+The setData function sets the data for the BLE beacon.
+
+```js
+let packet = [14, 0xFF, 0x75, 0x00, 0x01, 0x00, 0x02, 0x00, 0x01, 0x01, 0xFF, 0x00, 0x00, 0x43, 0x05];
+blebeacon.setData(Uint8Array(packet));
+```
+
+### blebeacon-start
+The start function will start sending BLE beacons.  You should call [setConfig](#blebeacon-set-config] and [setData](#blebeacon-set-data) before calling start.
+
+```js
+blebeacon.start();
+```
+
+### blebeacon-stop
+The stop function will stop sending a BLE beacon if it is currently running.  If it is already stopped, the function call will be ignored.
+
+```js
+blebeacon.stop();
+```
+
 ## dialog
 ## flipper
 ## gpio
