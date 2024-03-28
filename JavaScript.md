@@ -4,9 +4,9 @@ The latest version of firmware now supports running JavaScript applications, usi
 
 Just like JavaScript in the browser, Flipper JS has different levels of support depending on which firmware you are running on.  😭  The implemented modules vary by firmware, so check your firmware's applications/system/js_app/modules folder to see what features are supported.
 
-## Differences
-As of 3/26/2024 the differences are as follows:
-|Feature|Description|OFW|Momentum|Unleashed|RogueMaster|Xtreme|
+## Supported Modules
+As of 3/26/2024 the supported modules are as follows:
+|Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
 |-|-|-|-|-|-|-|
 |[badusb](#badusb)|Send keystrokes|missing: [quit](#badusb-quit), [altPrint](#badusb-alt-print), [altPrintln](#badusb-alt-println), [num0-num9](#badusb-keys)|||||
 |[blebeacon](#blebeacon)|Send BLE events|not implemented|||||
