@@ -213,7 +213,7 @@ blebeacon.setData(Uint8Array(packet));
 ```
 
 ### blebeacon-start
-The `start` function will start sending BLE beacons.  You should call [setConfig](#blebeacon-set-config] and [setData](#blebeacon-set-data) before calling start.
+The `start` function will start sending BLE beacons.  You should call [setConfig](#blebeacon-set-config) and [setData](#blebeacon-set-data) before calling start.
 
 ```js
 blebeacon.start();
@@ -231,7 +231,7 @@ blebeacon.stop();
 let dialog = require("dialog");
 ```
 
-dialog is used to show a message or allow user to select a file.
+dialog is used to show a message (with Left/Center/Right options) or allow user to select a file.
 
 ### dialog-custom
 The `custom` function will display a dialog with header, text, and LCR button choices.  If back is pressed it will return empty string.  You can set a button to `undefined` if you do not want it to be selectable.
