@@ -10,7 +10,7 @@ As of 3/26/2024 the differences are as follows:
 |-|-|-|-|-|-|-|
 |[badusb](#badusb)|Send keystrokes|missing: [quit](#badusb-quit), [altPrint](#badusb-alt-print), [altPrintln](#badusb-alt-println), [num0-num9](#badusb-keys)|||||
 |[blebeacon](#blebeacon)|Send BLE events|not implemented|||||
-|[dialog](#dialog)|Show dialog, select File|missing feature: add_illegal_symbols|missing feature: add_illegal_symbols||||
+|[dialog](#dialog)|Show dialog, select File|missing: [pickFile](#dialog-pick-file)|||||
 |[flipper](#flipper)|Device info||||||
 |[gpio](#gpio)|Input/Output|not implemented|||||
 |[keyboard](#keyboard)|Text and Byte input|not implemented|missing feature: add_illegal_symbols||||
