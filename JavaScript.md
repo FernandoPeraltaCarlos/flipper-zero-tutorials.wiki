@@ -38,28 +38,28 @@ badusb.setup({ vid: 0xAAAA, pid: 0xBBBB, mfr_name: "Flipper", prod_name: "Zero" 
 ```
 
 ### badusb-quit
-The quit function will change the USB port back to the typical Flipper port.  This will also happen when the script exits.
+The `quit` function will change the USB port back to the typical Flipper port.  This will also happen when the script exits.
 
 ```js
 badusb.quit();
 ```
 
 ### badusb-is-connected
-The isConnected function will return true if the Flipper Zero is connected to a computer.
+The `isConnected` function will return true if the Flipper Zero is connected to a computer.
 
 ```js
 let connected = badusb.isConnected();
 ```
 
 ### badusb-press
-The press function will press and release a key combination.  See [badusb keys](#badusb-keys) for the list of additional supported key names.
+The `press` function will press and release a key combination.  See [badusb keys](#badusb-keys) for the list of additional supported key names.
 
 ```js
 badusb.press("CTRL", "c");
 ```
 
 ### badusb-hold
-The hold function will hold down a key combination.  Use [release](#badusb-release) to release the keys.  See [badusb keys](#badusb-keys) for the list of additional supported key names.
+The `hold` function will hold down a key combination.  Use [release](#badusb-release) to release the keys.  See [badusb keys](#badusb-keys) for the list of additional supported key names.
 
 ```js
 badusb.hold("ENTER");
@@ -68,7 +68,7 @@ badusb.release("ENTER");
 ```
 
 ### badusb-release
-The release function will release a key combination that was pressed with [hold](#badusb-hold).  See [badusb keys](#badusb-keys) for the list of additional supported key names.
+The `release` function will release a key combination that was pressed with [hold](#badusb-hold).  See [badusb keys](#badusb-keys) for the list of additional supported key names.
 
 ```js
 badusb.hold("ENTER");
@@ -77,7 +77,7 @@ badusb.release("ENTER");
 ```
 
 ### badusb-print
-The print function will type the string specified.  It takes an optional 2nd parameter with a delay in milliseconds (up to 60 seconds) to wait before returning to the caller.
+The `print` function will type the string specified.  It takes an optional 2nd parameter with a delay in milliseconds (up to 60 seconds) to wait before returning to the caller.
 
 ```js
 badusb.print("Hello", 1000); // Wait 1 second before typing next part...
@@ -85,7 +85,7 @@ badusb.print(" world!");
 ```
 
 ### badusb-println
-The println function will type the string specified and then press Enter.  It takes an optional 2nd parameter with a delay in milliseconds (up to 60 seconds) to wait before returning to the caller.
+The `println` function will type the string specified and then press Enter.  It takes an optional 2nd parameter with a delay in milliseconds (up to 60 seconds) to wait before returning to the caller.
 
 ```js
 badusb.println("Hello", 1000); // Wait 1 second before typing next part...
@@ -93,7 +93,7 @@ badusb.println("world!");
 ```
 
 ### badusb-alt-print
-The altPrint function will type the string specified using the numeric keypad.  It takes an optional 2nd parameter with a delay in milliseconds (up to 60 seconds) to wait before returning to the caller.
+The `altPrint` function will type the string specified using the numeric keypad.  It takes an optional 2nd parameter with a delay in milliseconds (up to 60 seconds) to wait before returning to the caller.
 
 ```js
 badusb.altPrint("Hello", 1000); // Wait 1 second before typing next part...
@@ -101,7 +101,7 @@ badusb.alpPrint(" world!");
 ```
 
 ### badusb-alt-println
-The altPrintln function will type the string specified using the numeric keypad and then press Enter.  It takes an optional 2nd parameter with a delay in milliseconds (up to 60 seconds) to wait before returning to the caller.
+The `altPrintln` function will type the string specified using the numeric keypad and then press Enter.  It takes an optional 2nd parameter with a delay in milliseconds (up to 60 seconds) to wait before returning to the caller.
 
 ```js
 badusb.altPrintln("Hello", 1000); // Wait 1 second before typing next part...
@@ -183,21 +183,21 @@ let blebeacon = require("blebeacon");
 blebeacon is used to send BLE (Bluetooth Low Energy) beacon messages.
 
 ### blebeacon-is-active
-The isActive function returns `true` if a BLE beacon is currently running, otherwise it returns `false`.  You can call [stop](#blebeacon-stop) to stop the running beacon.
+The `isActive` function returns `true` if a BLE beacon is currently running, otherwise it returns `false`.  You can call [stop](#blebeacon-stop) to stop the running beacon.
 
 ```js
 let bool_active = blebeacon.isActive();
 ```
 
 ### blebeacon-keep-alive
-Pass a `true` to the keepAlive function if you want the BLE beacon to continue running when your script exits.  The default configuration is `false`, which will stop sending the BLE beacon when the script exits.
+Pass a `true` to the `keepAlive` function if you want the BLE beacon to continue running when your script exits.  The default configuration is `false`, which will stop sending the BLE beacon when the script exits.
 
 ```js
 blebeacon.keepAlive(false);
 ```
 
 ### blebeacon-set-config
-The setConfig function sets the mac address for the BLE beacon.  You can optionally specify the power level, min time (milliseconds) and max time (milliseconds) parameters.
+The `setConfig` function sets the mac address for the BLE beacon.  You can optionally specify the power level, min time (milliseconds) and max time (milliseconds) parameters.
 
 ```js
 let mac = Uint8Array([0x42,0x42,0x42,0x42,0x42,0x42]);
@@ -205,7 +205,7 @@ blebeacon.setConfig(mac, 0x1F, 50, 150); // power level: 0x1F, minTime: 50ms, ma
 ```
 
 ### blebeacon-set-data
-The setData function sets the data for the BLE beacon.
+The `setData` function sets the data for the BLE beacon.
 
 ```js
 let packet = [14, 0xFF, 0x75, 0x00, 0x01, 0x00, 0x02, 0x00, 0x01, 0x01, 0xFF, 0x00, 0x00, 0x43, 0x05];
@@ -213,20 +213,62 @@ blebeacon.setData(Uint8Array(packet));
 ```
 
 ### blebeacon-start
-The start function will start sending BLE beacons.  You should call [setConfig](#blebeacon-set-config] and [setData](#blebeacon-set-data) before calling start.
+The `start` function will start sending BLE beacons.  You should call [setConfig](#blebeacon-set-config] and [setData](#blebeacon-set-data) before calling start.
 
 ```js
 blebeacon.start();
 ```
 
 ### blebeacon-stop
-The stop function will stop sending a BLE beacon if it is currently running.  If it is already stopped, the function call will be ignored.
+The `stop` function will stop sending a BLE beacon if it is currently running.  If it is already stopped, the function call will be ignored.
 
 ```js
 blebeacon.stop();
 ```
 
 ## dialog
+```js
+let dialog = require("dialog");
+```
+
+dialog is used to show a message or allow user to select a file.
+
+### dialog-custom
+The `custom` function will display a dialog with header, text, and LCR button choices.  If back is pressed it will return empty string.  You can set a button to `undefined` if you do not want it to be selectable.
+
+```js
+let dialog_params = ({
+    header: "Test header",
+    text: "Test text",
+    button_left: "Left",
+    button_right: "Right",
+    button_center: "OK"
+});
+let result = dialog.custom(dialog_params);
+
+// Check result
+if (result === "") { print("Back pressed."); }
+else if (result === dialog_params.button_left) { print("Left pressed."); }
+else if (result === dialog_params.button_right) { print("Right pressed."); }
+else if (result === dialog_params.button_center) { print("OK pressed."); }
+```
+
+### dialog-message
+The `message` function will display a dialog with header, text, and OK button.  If back is pressed it will return false, otherwise true.
+
+```js
+let result = dialog.message("Dialog header", "Press OK button");
+if (result) { print("OK pressed.); } else { print("Back pressed."); }
+```
+
+### dialog-pick-file
+The `pickFile` function will prompt the user to select a file.  The first parameter is the directory to start in.  The second parameter is the file extension.
+
+```js
+let result = dialog.pickFile("/ext/subghz", ".sub"); // Use "*" for second parameter to allow all files.
+print("File path:"+result);
+```
+
 ## flipper
 ## gpio
 ## keyboard
