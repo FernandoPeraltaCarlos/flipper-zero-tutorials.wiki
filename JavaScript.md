@@ -270,6 +270,36 @@ print("File path:"+result);
 ```
 
 ## flipper
+```js
+let flipper = require("flipper");
+```
+
+flipper is used to access information about the Flipper Zero device.
+
+### flipper-get-model
+The `getModel` function will return the model of the device (like "flipper Zero")
+
+```js
+let result = flipper.getModel();
+print("Model:"+result); // prints "Model: flipper Zero"
+```
+
+### flipper-get-name
+The `getName` function will return the unique name of this Flipper.
+
+```js
+let result = flipper.getName();
+print("Name:"+result); // prints "Name: Rim"
+```
+
+### flipper-get-battery-charge
+The `getBatteryCharge` function will return the current battery level of this Flipper.
+
+```js
+let result = flipper.getBatteryCharge();
+print("Battery:"+result); // prints "Battery: 98"
+```
+
 ## gpio
 ## keyboard
 ## math
