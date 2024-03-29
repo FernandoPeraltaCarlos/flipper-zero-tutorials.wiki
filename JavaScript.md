@@ -30,6 +30,17 @@ let badusb = require("badusb");
 
 badusb is used to simulate an HID device, sending various keystrokes to the attached computer.
 
+- [`setup`](#badusb-setup)`({ vid: number, pid: number, mfr_name: string, prod_name: string }): undefined | error`
+- [`quit`](#badusb-quit)`(): undefined | error`
+- [`isConnected`](#badusb-is-connected)`(): bool | error`
+- [`press`](#badusb-press)`(...keyAndModifiers: string | number): undefined | error`
+- [`hold`](#badusb-hold)`(...keyAndModifiers: string | number): undefined | error`
+- [`release`](#badusb-release)`(...keyAndModifiers: string | number | undefined): undefined | error`
+- [`print`](#badusb-print)`(text: string, delay: number | undefined): undefined | error`
+- [`println`](#badusb-println)`(text: string, delay: number | undefined): undefined | error`
+- [`altPrint`](#badusb-alt-print)`(text: string, delay: number | undefined): undefined | error`
+- [`altPrintln`](#badusb-alt-println)`(text: string, delay: number | undefined): undefined | error`
+
 ### badusb-setup
 The `setup` function takes an configuration object with the vendor id (`vid`), the product id (`pid`), the manufacturer name (`mfr_name`) and the product name (`prod_name`).  This function will change the USB port from the typical Flipper port into a device with the specified vid/pid, acting as a USB keyboard.  When you are done using the bad usb, you should call [quit](#badusb-quit).  You cannot call this method a second time without first calling `quit`.
 
