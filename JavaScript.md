@@ -22,6 +22,8 @@ As of 3/26/2024 the supported modules are as follows:
 |[textbox](#textbox)|Textbox|not implemented|||||
 |[subghz](#subghz)|Sub-GHz Radio|not implemented|||||
 |[usbdisk](#usbdisk)|USB disk images|not implemented|||||
+|[widget](#widget)|UI drawing|not implemented||not implemented|different: addIcon returns error|not implemented|
+
 
 ## badusb
 ```js
@@ -554,3 +556,4 @@ serial.write("uci\n");
 ## textbox
 ## subghz
 ## usbdisk
+## widget
