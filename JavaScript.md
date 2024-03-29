@@ -461,6 +461,48 @@ math is used to perform various math operations on numbers.
 - [`E`](#math-e)` : double`
 
 ## notification
+
+```js
+let notify = require("notification");
+```
+
+notification is used to blink the status LED, play tones, and vibrate the Flipper Zero.
+
+- `success() : undefined`
+- `error() : undefined`
+- `blink(color: string, type: string) : undefined | error`
+
+### notification-success
+
+The `success` function is called to indicate a successful action to the user.  Status light blinks green, vibrates, plays happy "do-de-da-lat" sound.
+
+```js
+notify.success();
+```
+
+### notification-error
+
+The `error` function is called to indicate an error to the user.  Status light blinks red, vibrates, plays mad "do-do" sound.
+
+```js
+notify.error();
+```
+
+### notification-blink
+
+The `blink` function is called to cause the status LED to blink.  Often this is called in a loop with a delay to have the LED blink multiple times.  NOTE: If the USB cable is plugged in the LED is turned to green and the blink may not be seen.
+
+The first parameter is the name of the color.  Supported colors are: "blue", "red", "green", "yellow", "cyan", "magenta".
+
+The second parameter is the type of notification.  Supported types are: "short", "long".
+
+```js
+for (let i = 0; i < 10; i++) {
+    notify.blink("red", "short");
+    delay(500);
+}
+```
+
 ## serial
 ## storage
 ## submenu
