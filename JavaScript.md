@@ -504,6 +504,51 @@ for (let i = 0; i < 10; i++) {
 ```
 
 ## serial
+
+```js
+let serial = require("serial");
+```
+
+serial is used for USART (pins 13, 14) and LPUART (pins 15, 16) communication on the Flipper Zero.
+
+- [`setup`](#serial-setup)`(port: string, baudrate: number) : undefined | error`
+- [`end`](#serial-end)`() : undefined | error`
+- [`write`](#serial-write)`(string | number | Uint8Array | [...number]) : undefined | error`
+- [`read`](#serial-read)`()`
+- [`readln`](#serial-readln)`()`
+- [`readBytes`](#serial-read-bytes)`()`
+- [`readAny`](#serial-read-any)`()`
+- [`expect`](#serial-expect)`()`
+
+### serial-setup
+
+The `setup` function is used to initialize the serial port.  Once it is initialized, it cannot be initialized again until `end` is called.
+
+The first parameter is the port.  The valid values are "usart" (for pins 13 & 14) or "lpuart" (for pins 15 & 16).
+
+The second parameter is the baud rate.
+
+```js
+serial.setup("lpuart", 115200);
+```
+
+### serial-end
+
+The `end` function is used to deinitialize the serial port.  It should only be called after the `setup` function is called.
+
+```js
+serial.end();
+```
+
+### serial-write
+
+The `write` function sends data on the serial port.  The port must already be initialized.  The parameter can be a string, number or array.  The numeric values must all be in the range of (0x00..0xFF).
+
+```js
+serial.write([0x0a]);
+serial.write("uci\n");
+```
+
 ## storage
 ## submenu
 ## textbox
