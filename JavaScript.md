@@ -46,7 +46,7 @@ As of 3/26/2024 the supported modules are as follows:
 let badusb = require("badusb");
 ```
 
-badusb is used to simulate an HID device, sending various keystrokes to the attached computer.
+badusb is used to simulate an HID (Human Interface Device), like a USB keyboard, sending various keystrokes to the attached computer.
 
 - [`setup`](#badusb-setup)`({ vid: number, pid: number, mfr_name: string, prod_name: string }): undefined | error`
 - [`quit`](#badusb-quit)`(): undefined | error`
