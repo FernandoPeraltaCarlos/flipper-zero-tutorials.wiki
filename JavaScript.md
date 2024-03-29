@@ -8,20 +8,20 @@ Just like JavaScript in the browser, Flipper JS has different levels of support 
 As of 3/26/2024 the supported modules are as follows:
 |Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
 |-|-|-|-|-|-|-|
-|[badusb](#badusb)|Send keystrokes|missing: [quit](#badusb-quit), [altPrint](#badusb-alt-print), [altPrintln](#badusb-alt-println), [num0-num9](#badusb-keys)|||||
+|[badusb](#badusb)|Send keystrokes as hid|missing: [quit](#badusb-quit), [altPrint](#badusb-alt-print), [altPrintln](#badusb-alt-println), [num0-num9](#badusb-keys)|||||
 |[blebeacon](#blebeacon)|Send BLE events|not implemented|||||
 |[dialog](#dialog)|Show dialog, select File|missing: [pickFile](#dialog-pick-file)|||||
 |[flipper](#flipper)|Device info||||||
-|[gpio](#gpio)|Input/Output|not implemented|||||
+|[gpio](#gpio)|Input/Output hardware pins|not implemented|||||
 |[keyboard](#keyboard)|Text and Byte input|not implemented|missing feature: add_illegal_symbols||||
 |[math](#math)|Math functions|not implemented|||||
 |[notification](#notification)|LED sequences||||||
 |[serial](#serial)|Serial port|missing: end, readAny|||||
-|[storage](#storage)|SD Card|not implemented|missing: append|not implemented|missing: append||
+|[storage](#storage)|Flipper SD Card files|not implemented|missing: append|not implemented|missing: append||
 |[submenu](#submenu)|Submenu|not implemented|||||
 |[textbox](#textbox)|Textbox|not implemented|||||
 |[subghz](#subghz)|Sub-GHz Radio|not implemented|||||
-|[usbdisk](#usbdisk)|USB Image|not implemented|||||
+|[usbdisk](#usbdisk)|USB disk images|not implemented|||||
 
 ## badusb
 ```js
