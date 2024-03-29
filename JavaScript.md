@@ -878,4 +878,57 @@ textbox.show();
 ```
 
 ## usbdisk
+
+```js
+let usbdisk = require("usbdisk");
+```
+
+usbdisk is used for exposing a special file on the SD Card as a USB thumb drive via the Flipper Zero's USB port.  This is helpful for copying files between the host computer and the Flipper Zero without needing any special software installed.
+
+- [`createImage`](#usbdisk-create-image)`(path: string, capacity: number) : undefined | error`
+- [`start`](#usbdisk-start)`(path: string) : undefined | error`
+- [`stop`](#usbdisk-stop)`() : undefined | error`
+- [`wasEjected`](#usbdisk-was-ejected)`() : boolean | error`
+
+### usbdisk-create-image
+
+The `createImage` function is used to create a special file that can be used as the USB drive.  Note: This file can also be used by [storage.virtualInit](#storage-virtual-init) to read and write files to it.
+
+The first parameter is the path to the file.
+
+The second parameter is the number of bytes to reserve for the image.
+
+```js
+usbdisk.createImage("/ext/apps_data/mass_storage/4MB.img", 4*1024*1024);
+```
+
+### usbdisk-start
+
+The `start` function will expose the file as a USB drive.
+
+The parameter is the path to the file.
+
+```js
+usbdisk.start("/ext/apps_data/mass_storage/4MB.img");
+```
+
+### usbdisk-stop
+
+The `stop` function will detach the USB drive.
+
+```js
+usbdisk.stop();
+``` 
+
+### usbdisk-was-ejected
+
+The `wasEjected` function will return `true` if the USB drive has been ejected from the host computer.
+
+```js
+// Wait for the disk to be ejected.
+while (usbdisk.wasEjected()) {
+  delay(1000);
+}
+```
+
 ## widget
