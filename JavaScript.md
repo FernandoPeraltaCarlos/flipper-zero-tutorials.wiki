@@ -333,6 +333,10 @@ let gpio = require("gpio");
 
 gpio is used to access the General Purpose Input/Output (GPIO) pins of the Flipper Zero.
 
+- [`init`](#gpio-init)`(pin: string, mode: string, pull: string) : undefined | error`
+- [`read`](#gpio-read)`(pin: string) : boolean | error`
+- [`write`](#gpio-write)`(pin: string, data: boolean) : undefined | error`
+
 ### gpio-init
 The `init` function configures the pin for the specified mode.
 
