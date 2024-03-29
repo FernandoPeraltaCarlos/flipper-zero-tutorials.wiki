@@ -4,6 +4,22 @@ The latest version of firmware now supports running JavaScript applications, usi
 
 Just like JavaScript in the browser, Flipper JS has different levels of support depending on which firmware you are running on.  😭  The implemented modules vary by firmware, so check your firmware's applications/system/js_app/modules folder to see what features are supported.
 
+## Globals
+|Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
+|-|-|-|-|-|-|-|
+|[require](#globals-require)|Import module||||||
+|[print](#globals-print)|Print message on screen and logs||||||
+|[delay](#globals-delay)|Waits num milliseconds||||||
+|[to_string](#globals-to-string)|Number to string||||||
+|[to_hex_string](#globals-to-hex-string)|Number to hex string||||||
+|[to_upper_case](#globals-to-upper-case)|Convert string to uppercase|not implemented|||||
+|[to_lower_case](#globals-to-lower-case)|Convert string to lowercase|not implemented|||||
+|[parse_int](#globals-parse-int)|String to number|not implemented|||||
+|[console](#globals-console)|Console object for logging||||||
+|[ffi_address](#globals-ffi-address)|Symbol to foreign||||||
+|[__filepath](#globals-filepath)|Path of script|not implemented||not implemented||not implemented|
+|[__dirpath](#globals-dirpath)|Path of script directory|not implemented||not implemented||not implemented|
+
 ## Supported Modules
 As of 3/26/2024 the supported modules are as follows:
 |Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
