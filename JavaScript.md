@@ -491,6 +491,32 @@ math is used to perform various math operations on numbers.
 - [`PI`](#math-pi)` : double`
 - [`E`](#math-e)` : double`
 
+### math-abs
+### math-acos
+### math-acosh
+### math-asin
+### math-asinh
+### math-atan
+### math-atab2
+### math-atanh
+### math-cbrt
+### math-ciel
+### math-clz32
+### math-cos
+### math-exp
+### math-floor
+### math-log
+### math-max
+### math-min
+### math-pos
+### math-random
+### math-sign
+### math-sin
+### math-sqrt
+### math-trunc
+### math-pi
+### math-e
+
 ## notification
 
 ```js
