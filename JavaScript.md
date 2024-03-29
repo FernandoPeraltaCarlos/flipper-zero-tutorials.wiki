@@ -428,6 +428,38 @@ if (result !== undefined) {
 ```
 
 ## math
+```js
+let math = require("math");
+```
+
+math is used to perform various math operations on numbers.
+
+- [`abs`](#math-abs)`(v : double) : double | error`
+- [`acos`](#math-acos)`(v : double) : double | error`
+- [`acosh`](#math-acosh)`(v : double) : double | error`
+- [`asin`](#math-asin)`(v : double) : double | error`
+- [`asinh`](#math-asinh)`(v : double) : double | error`
+- [`atan`](#math-atan)`(v : double) : double | error`
+- [`atan2`](#math-atan2)`(y : double, x : double) : double | error`
+- [`atanh`](#math-atanh)`(v : double) : double | error`
+- [`cbrt`](#math-cbrt)`(v : double) : double | error`
+- [`ceil`](#math-ciel)`(v : double) : double | error`
+- [`clz32`](#math-clz32)`(v : double) : double | error`
+- [`cos`](#math-cos)`(v : double) : double | error`
+- [`exp`](#math-exp)`(v : double) : double | error`
+- [`floor`](#math-floor)`(v : double) : double | error`
+- [`log`](#math-log)`(v : double) : double | error`
+- [`max`](#math-max)`(v : double, v2 : double) : double | error`
+- [`min`](#math-min)`(v : double, v2 : double) : double | error`
+- [`pow`](#math-pow)`(base : double, exponent : double) : double | error`
+- [`random`](#math-random)`() : double | error`
+- [`sign`](#math-sign)`(v : double) : double | error`
+- [`sin`](#math-sin)`(v : double) : double | error`
+- [`sqrt`](#math-sqrt)`(v : double) : double | error`
+- [`trunc`](#math-trunc)`(v : double) : double | error`
+- [`PI`](#math-pi)` : double`
+- [`E`](#math-e)` : double`
+
 ## notification
 ## serial
 ## storage
