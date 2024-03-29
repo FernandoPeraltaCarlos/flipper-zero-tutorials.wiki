@@ -15,10 +15,23 @@ Just like JavaScript in the browser, Flipper JS has different levels of support 
 |[require](#globals-require)|Import module||||||
 |[to_string](#globals-to-string)|Number to string||||||
 |[to_hex_string](#globals-to-hex-string)|Number to hex string||||||
-|[to_upper_case](#globals-to-upper-case)|Convert string to uppercase|not implemented|||||
 |[to_lower_case](#globals-to-lower-case)|Convert string to lowercase|not implemented|||||
+|[to_upper_case](#globals-to-upper-case)|Convert string to uppercase|not implemented|||||
 |[__filepath](#globals-filepath)|Path of script|not implemented||not implemented||not implemented|
 |[__dirpath](#globals-dirpath)|Path of script directory|not implemented||not implemented||not implemented|
+
+### globals-console
+### globals-delay
+### globals-ffi-address
+### globals-parse-int
+### globals-print
+### globals-require
+### globals-to-string
+### globals-to-hex-string
+### globals-to-lower-case
+### globals-to-upper-case
+### globals-filepath
+### globals-dirpath
 
 ## Supported Modules
 As of 3/26/2024 the supported modules are as follows:
