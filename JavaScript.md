@@ -587,6 +587,8 @@ storage is used for accessing the SD card in the Flipper Zero.
 ### storage-read
 The `read` function reads a file up to 128KB in size and returns the contents as a string.
 
+The parameter is the path of the file.
+
 ```js
 let data = storage.read("/ext/demo.txt");
 print(data);
@@ -594,6 +596,10 @@ print(data);
 
 ### storage-write
 The `write` function writes a string to a file, returning `true` if successful.  Overwrites existing file.
+
+The first parameter is the path of the file.
+
+The second parameter is the contents to write.
 
 ```js
 let result = storage.write("/ext/demo.txt", "Hello world");
@@ -603,6 +609,10 @@ if (!result) { print("Failed to write file."); }
 ### storage-append
 The `append` function appends a string to a file, returning `true` if successful.
 
+The first parameter is the path of the file.
+
+The second parameter is the contents to append.
+
 ```js
 let result = storage.append("/ext/demo.txt", "Line 2.");
 if (!result) { print("Failed to append to file."); }
@@ -610,6 +620,8 @@ if (!result) { print("Failed to append to file."); }
 
 ### storage-exists
 The `exists` function returns `true` if a file exists at the specified path, otherwise `false`.
+
+The parameter is the path of the file.
 
 ```js
 let result = storage.exists("/ext/demo.txt");
@@ -619,13 +631,17 @@ if (result) { print("File exists"); } else { print("File does not exist"); }
 ### storage-remove
 The `remove` function deletes a file at the specified path, returning `true` if successful.
 
+The parameter is the path of the file.
+
 ```js
 let result = storage.remove("/ext/demo.txt");
 if (!result) { print("Failed to remove file."); }
 ```
 
 ### storage-virtual-init
-The `virtualInit` function maps virtual storage to a file.  The file should be created with [usbdisk.createImage](#usbdisk-create-image).
+The `virtualInit` function maps virtual storage to a file.
+
+The first parameter is the path to the file to mount.  The file should be created with [usbdisk.createImage](#usbdisk-create-image).
 
 ```js
 let usb = require("usbdisk");
