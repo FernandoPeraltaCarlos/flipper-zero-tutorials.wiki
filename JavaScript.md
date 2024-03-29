@@ -654,6 +654,47 @@ storage.virtualQuit();
 ```
 
 ## submenu
+
+```js
+let submenu = require("submenu");
+```
+
+submenu is used for creating a scrollable menu of items and returning the selected one.
+
+- [`addItem`](#submenu-add-item)`(label: string, id: number) : undefined | error`
+- [`setHeader`](#submenu-set-header)`(label: string) : undefined | error`
+- [`show`](#submenu-show)`() : number : undefined`
+
+### submenu-add-item
+The `addItem` function adds a new entry to the menu.
+
+The first parameter is the name of the entry.
+
+The second parameter is the id associated with the entry, which will be returned when the user selects the item.
+
+```js
+submenu.addItem("Calculate tip", 0);
+```
+
+### submenu-set-header
+The `setHeader` function updates the header that is displayed at the top of the submenu.
+
+```js
+submenu.setHeader("Choose an item");
+```
+
+### submenu-show
+The `show` function displays the submenu and returns the id of the item selected.  If the user presses the `Back` button, then `undefined` is returned.
+
+```js
+let result = submenu.show();
+if (result === undefined) {
+  print("User pressed back");
+} else if (result === 0) {
+  print("User selected id 0.");
+}
+```
+
 ## textbox
 ## subghz
 ## usbdisk
