@@ -193,6 +193,13 @@ let blebeacon = require("blebeacon");
 
 blebeacon is used to send BLE (Bluetooth Low Energy) beacon messages.
 
+- [`isActive`](#blebeacon-is-active)`(): bool | error`
+- [`setConfig`](#blebeacon-set-config)`(mac: Uint8Array, power: number | undefined, intvMin: number | undefined, intvMax: number | undefined): undefined | error`
+- [`setData`](#blebeacon-set-data)`(data: Uint8Array): undefined | error`
+- [`start`](#blebeacon-start)`(): undefined | error`
+- [`stop`](#blebeacon-stop)`(): undefined | error`
+- [`keepAlive`](#blebeacon-keep-alive)`(keep: boolean): undefined | error`
+
 ### blebeacon-is-active
 The `isActive` function returns `true` if a BLE beacon is currently running, otherwise it returns `false`.  You can call [stop](#blebeacon-stop) to stop the running beacon.
 
