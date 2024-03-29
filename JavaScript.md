@@ -251,6 +251,10 @@ let dialog = require("dialog");
 
 dialog is used to show a message (with Left/Center/Right options) or allow user to select a file.
 
+- [`message`](#dialog-message)`({ header: string, text: string, button_left: string | undefined, button_center: string | undefined, button_right: string | undefined }): string | error`
+- [`custom`](#dialog-custom)`(header: string, text: string): boolean | error`
+- [`pickFile`](#dialog-pick-file)`(path: string, ext: string): string | error`
+
 ### dialog-custom
 The `custom` function will display a dialog with header, text, and LCR button choices.  If back is pressed it will return empty string.  You can set a button to `undefined` if you do not want it to be selectable.
 
