@@ -347,6 +347,19 @@ gpio.write("PA6", false); // Set the pin to 0 volts
 ```
 
 ## keyboard
+```js
+let keyboard = require("keyboard");
+```
+
+keyboard is used to input text or hex data.
+
+### keyboard-set-header
+The `setHeader` function 
+
+### keyboard-text
+### keyboard-byte
+
+
 ## math
 ## notification
 ## serial
