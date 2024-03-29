@@ -301,6 +301,51 @@ print("Battery:"+result); // prints "Battery: 98"
 ```
 
 ## gpio
+```js
+let gpio = require("gpio");
+```
+
+gpio is used to access the General Purpose Input/Output (GPIO) pins of the Flipper Zero.
+
+### gpio-init
+The `init` function configures the pin for the specified mode.
+
+The first parameter is the name of the pin:
+- "PA7", "PA6", "PA4", "PB3", "PB2", "PC3", "PA14" (pin 10), "PA13" (pin 12), "PB6" (pin 13), "PB7" (pin 14), "PC1", "PC0", "PB14" (pin 17).
+
+The second parameter supports the following:
+- "input", "outputPushPull", "outputOpenDrain", "analog", 
+it also supports these values (but lacks APIs to leverage the advanced state):
+- "altFunctionPushPull", "altFunctionOpenDrain", "interruptRise", "interruptFall", "interruptRiseFall", "eventRise", "eventFall", "eventRiseFall"
+
+The third parameter supports the following:
+- "no", "up" (applies an internal pull-up resistor to 3V3), "down" (applies an internal pull-down resistor to GND)
+
+```js
+gpio.init("PA7", "outputPushPull", "no"); // Configure pin 2 (Pin A7) as output with no pull-up resistor.
+gpio.init("PA6", "outputOpenDrain", "no"); // Configure pin 3 (Pin A6) as output (open-drain) with no pull-up resistor.
+gpio.init("PA4", "input", "up"); // Configure pin 4 (Pin A4) as input with a pull-up resistor.
+```
+
+### gpio-read
+The `read` function reads the status of a pin.  The pin should first be [init](#gpio-init) as "input".
+
+```js
+let result = gpio.read("PA4"); // returns false when pin PA4 is low, otherwise true.
+print(result); 
+```
+
+### gpio-write
+The `write` function changes the status of a pin.  The pin should first be [init](#gpio-init) as "outputPushPull" or "outputOpenDrain".
+
+If the pin is "outputPushPull", setting `false` will set the pin to 0 volts and `true` will set the pin to 3.3 volts.
+If the pin is "outputOpenDrain", setting `false` will set the pin to 0 volts and `true` will set the pin to floating.
+
+```js
+gpio.write("PA7", true); // Set the pin to 3.3 volts
+gpio.write("PA6", false); // Set the pin to 0 volts
+```
+
 ## keyboard
 ## math
 ## notification
