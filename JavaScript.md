@@ -9,7 +9,7 @@ Just like JavaScript in the browser, Flipper JS has different levels of support 
 |-|-|-|-|-|-|-|
 |[console](#globals-console)|Console object for logging||||||
 |[delay](#globals-delay)|Waits num milliseconds||||||
-|[ffi_address](#globals-ffi-address)|Symbol to foreign||||||
+|[ffi_address](#globals-ffi-address)|Resolve symbol to foreign address||||||
 |[parse_int](#globals-parse-int)|String to number|not implemented|||||
 |[print](#globals-print)|Print message on screen and logs||||||
 |[require](#globals-require)|Import module||||||
