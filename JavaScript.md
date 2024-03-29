@@ -383,10 +383,25 @@ let keyboard = require("keyboard");
 
 keyboard is used to input text or hex data.
 
+- [`setHeader`](#keyboard-set-header)`(header: string) : undefined | error`
+- [`text`](#keyboard-text)`(allocSize: number, defaultText: string, selected: boolean) : string | error`
+- [`byte`](#keyboard-byte)`(numBytes: number, data: Uint8Array) : Uint8Array | error`
+
 ### keyboard-set-header
-The `setHeader` function 
+The `setHeader` function sets the header text that will be displayed by the `byte` and `text` functions.
+
+```js
+keyboard.setHeader("Example Input");
+```
 
 ### keyboard-text
+The `text` function prompts the user to enter some text and then returns the inputted text.
+
+```js
+let result = keyboard.text(8+1, "demo", true);
+print("Text is:"+result);
+```
+
 ### keyboard-byte
 
 
