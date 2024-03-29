@@ -669,6 +669,54 @@ The `virtualQuit` function detaches virtual storage from the `/mnt/` folder.
 storage.virtualQuit();
 ```
 
+## subghz
+```js
+let subghz = require("subghz");
+```
+
+subghz is used for accessing the subghz radio (CC1101) on the Flipper Zero.
+
+- [`getFrequency`](#subghz-get-frequency)`() : number`
+- [`getRssi`](#subghz-get-rssi)`() : number | error`
+- [`getState`](#subghz-get-state)`() : string`
+- [`isExternal`](#subghz-is-external)`() : boolean`
+
+### subghz-get-frequency
+
+The `getFrequency` function returns the current frequency for the received or last sent signal.
+
+```
+let rssi = subghz.getRssi();
+print("rssi: ", rssi);
+```
+
+### subghz-get-rssi
+
+The `getRssi` function returns the current RSSI (Receive Signal Signal Indicator) for the received signal.  The subghz must be in receive mode.
+
+```
+let rssi = subghz.getRssi();
+print("rssi: ", rssi);
+```
+
+### subghz-get-state
+
+The `getState` function returns the current state of the radio.  Valid states are "RX", "TX", "IDLE" and "".
+
+```js
+let state = subghz.getState();
+print("state: ", state);
+```
+
+### subghz-is-external
+
+The `isExternal` function returns `true` if an external CC1101 radio is being used, otherwise it returns `false`.
+
+```js
+let result = subghz.isExternal();
+if (result) { print("external radio"); } else { print("internal radio"); }
+```
+
 ## submenu
 
 ```js
@@ -781,6 +829,5 @@ The `show` function displays the textbox.  It will be visible until it is closed
 textbox.show();
 ```
 
-## subghz
 ## usbdisk
 ## widget
