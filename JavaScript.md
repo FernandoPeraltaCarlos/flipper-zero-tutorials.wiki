@@ -7,16 +7,16 @@ Just like JavaScript in the browser, Flipper JS has different levels of support 
 ## Globals
 |Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
 |-|-|-|-|-|-|-|
-|[require](#globals-require)|Import module||||||
-|[print](#globals-print)|Print message on screen and logs||||||
+|[console](#globals-console)|Console object for logging||||||
 |[delay](#globals-delay)|Waits num milliseconds||||||
+|[ffi_address](#globals-ffi-address)|Symbol to foreign||||||
+|[parse_int](#globals-parse-int)|String to number|not implemented|||||
+|[print](#globals-print)|Print message on screen and logs||||||
+|[require](#globals-require)|Import module||||||
 |[to_string](#globals-to-string)|Number to string||||||
 |[to_hex_string](#globals-to-hex-string)|Number to hex string||||||
 |[to_upper_case](#globals-to-upper-case)|Convert string to uppercase|not implemented|||||
 |[to_lower_case](#globals-to-lower-case)|Convert string to lowercase|not implemented|||||
-|[parse_int](#globals-parse-int)|String to number|not implemented|||||
-|[console](#globals-console)|Console object for logging||||||
-|[ffi_address](#globals-ffi-address)|Symbol to foreign||||||
 |[__filepath](#globals-filepath)|Path of script|not implemented||not implemented||not implemented|
 |[__dirpath](#globals-dirpath)|Path of script directory|not implemented||not implemented||not implemented|
 
