@@ -568,6 +568,91 @@ serial.write("uci\n");
 ```
 
 ## storage
+
+```js
+let storage = require("storage");
+```
+
+storage is used for accessing the SD card in the Flipper Zero.
+
+- [`read`](#storage-read)`(path: string) : string | error`
+- [`write`](#storage-read)`(path: string, data: string) : boolean | error`
+- [`append`](#storage-read)`(path: string, data: string) : boolean | error`
+- [`exists`](#storage-exists)`(path: string) : boolean | error`
+- [`remove`](#storage-remove)`(path: string) : boolean | error`
+- [`virtualInit`](#storage-virtual-init)`(path: string) : boolean | error`
+- [`virtualMount`](#storage-virtual-mount)`() : undefined | error`
+- [`virtualQuit`](#storage-virtual-quit)`() : undefined | error`
+
+### storage-read
+The `read` function reads a file up to 128KB in size and returns the contents as a string.
+
+```js
+let data = storage.read("/ext/demo.txt");
+print(data);
+```
+
+### storage-write
+The `write` function writes a string to a file, returning `true` if successful.  Overwrites existing file.
+
+```js
+let result = storage.write("/ext/demo.txt", "Hello world");
+if (!result) { print("Failed to write file."); }
+```
+
+### storage-append
+The `append` function appends a string to a file, returning `true` if successful.
+
+```js
+let result = storage.append("/ext/demo.txt", "Line 2.");
+if (!result) { print("Failed to append to file."); }
+```
+
+### storage-exists
+The `exists` function returns `true` if a file exists at the specified path, otherwise `false`.
+
+```js
+let result = storage.exists("/ext/demo.txt");
+if (result) { print("File exists"); } else { print("File does not exist"); }
+```
+
+### storage-remove
+The `remove` function deletes a file at the specified path, returning `true` if successful.
+
+```js
+let result = storage.remove("/ext/demo.txt");
+if (!result) { print("Failed to remove file."); }
+```
+
+### storage-virtual-init
+The `virtualInit` function maps virtual storage to a file.  The file should be created with [usbdisk.createImage](#usbdisk-create-image).
+
+```js
+let usb = require("usbdisk");
+let path = __dirpath + "4MB.img";
+usbdisk.createImage(path, 4*1024*1024); // Create the image using usbdisk.createImage.
+storage.virtualInit(path);
+```
+
+### storage-virtual-mount
+The `virtualMount` function attaches virtual storage to the `/mnt/` folder.
+
+```js
+let result = storage.virtualMount();
+if (result) {
+  storage.write("/mnt/demo.txt", "Hello World");
+} else {
+  print("failed to mount");
+}
+```
+
+### storage-virtual-quit
+The `virtualQuit` function detaches virtual storage from the `/mnt/` folder.
+
+```js
+storage.virtualQuit();
+```
+
 ## submenu
 ## textbox
 ## subghz
