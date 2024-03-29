@@ -680,6 +680,11 @@ subghz is used for accessing the subghz radio (CC1101) on the Flipper Zero.
 - [`getRssi`](#subghz-get-rssi)`() : number | error`
 - [`getState`](#subghz-get-state)`() : string`
 - [`isExternal`](#subghz-is-external)`() : boolean`
+- [`setFrequency`](#subghz-set-frequency)`(frequency: number) : number | error`
+- [`setIdle`](#subghz-set-idle)`() : undefined`
+- [`setRx`](#subghz-set-rx)`() : undefined`
+- [`setup`](#subghz-setup)`() : undefined`
+- [`transmitFile`](#subghz-transmit-file)`(file: string) : boolean | undefined | error`
 
 ### subghz-get-frequency
 
@@ -715,6 +720,49 @@ The `isExternal` function returns `true` if an external CC1101 radio is being us
 ```js
 let result = subghz.isExternal();
 if (result) { print("external radio"); } else { print("internal radio"); }
+```
+
+### subghz-set-frequency
+
+The `setFrequency` function is used to set the frequency of the radio.  The state must be "IDLE" before setting the frequency.
+
+The first parameter is the frequency in hertz.  The frequency must be a frequency allowed by the firmware.
+
+```js
+subghz.setFrequency(433920000);
+```
+
+### subghz-set-idle
+
+The `setIdle` function is used to set the state of the radio to "IDLE".
+
+```js
+subghz.setIdle();
+```
+
+### subghz-set-rx
+
+The `setRx` function is used to set the state of the radio to "RX".
+
+```js
+subghz.setRx();
+```
+
+### subghz-setup
+
+The `setup` function initializes the subghz radio.  It configures to use the external radio based on firmware settings.  It sets the radio to "IDLE" and changes the default frequency to 433.92MHz.
+
+```js
+subghz.setup();
+```
+
+### subghz-transmit-file
+
+The `transmitFile` function sets a subghz file.  The '.sub' file can use a supported protocol or it can use `RAW` format.  The file is sent on the frequency specified in the file, and the `getFrequency` value is updated.  If the file is successful sent the function will return `true`.
+
+```js
+let result = subghz.transmitFile("/ext/subghz/demo.sub");
+if (result) { print("sent"); } else { print("failed to send"); }
 ```
 
 ## submenu
