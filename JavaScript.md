@@ -17,7 +17,7 @@ As of 3/26/2024 the supported modules are as follows:
 |[math](#math)|Math functions|not implemented|||||
 |[notification](#notification)|LED sequences||||||
 |[serial](#serial)|Serial port|missing: end, readAny|||||
-|[storage](#storage)|Flipper SD Card files|not implemented|missing: append|not implemented|missing: append||
+|[storage](#storage)|Flipper SD Card files|not implemented||not implemented||missing: append|
 |[submenu](#submenu)|Submenu|not implemented|||||
 |[textbox](#textbox)|Textbox|not implemented|||||
 |[subghz](#subghz)|Sub-GHz Radio|not implemented|||||
