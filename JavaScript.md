@@ -384,8 +384,8 @@ let keyboard = require("keyboard");
 keyboard is used to input text or hex data.
 
 - [`setHeader`](#keyboard-set-header)`(header: string) : undefined | error`
-- [`text`](#keyboard-text)`(allocSize: number, defaultText: string, selected: boolean) : string | error`
-- [`byte`](#keyboard-byte)`(numBytes: number, data: Uint8Array) : Uint8Array | error`
+- [`text`](#keyboard-text)`(allocSize: number, defaultText: string, selected: boolean) : string | undefined | error `
+- [`byte`](#keyboard-byte)`(numBytes: number, data: Uint8Array) : Uint8Array | undefined | error `
 
 ### keyboard-set-header
 The `setHeader` function sets the header text that will be displayed by the `byte` and `text` functions.
@@ -395,7 +395,13 @@ keyboard.setHeader("Example Input");
 ```
 
 ### keyboard-text
-The `text` function prompts the user to enter some text and then returns the inputted text.
+The `text` function prompts the user to enter some text and then returns the inputted text.  If the user presses the back button then `undefined` is returned.
+
+The first parameter is the number of bytes of memory to allocate for the response, which includes a byte for the null-terminator.  So if you want to allow entering up to 8 characters, you would pass a value of 8+1 to the function.
+
+The second parameter is the default text to display.
+
+The third parameter is `true` if the text should be selected otherwise `false`.  Having the text selected allows the user to quickly replace the text with something else.
 
 ```js
 let result = keyboard.text(8+1, "demo", true);
@@ -403,7 +409,23 @@ print("Text is:"+result);
 ```
 
 ### keyboard-byte
+The `byte` function prompts the user to enter a hex value and then returns the value.  If the user presses the back button then `undefined` is returned.
 
+The first parameter is the number of bytes for the hex value.
+
+The second parameter is the initial hex value to display.
+
+```js
+let result = keyboard.byte(6, Uint8Array([1, 2, 3, 4, 5, 6]));
+if (result !== undefined) {
+    let data = Uint8Array(result);
+    result = "0x";
+    for (let i = 0; i < data.byteLength; i++) {
+        if (data[i] < 0x10) result += "0";
+        result += to_hex_string(data[i]);
+    }
+}
+```
 
 ## math
 ## notification
