@@ -4,6 +4,26 @@ The latest version of firmware now supports running JavaScript applications, usi
 
 Just like JavaScript in the browser, Flipper JS has different levels of support depending on which firmware you are running on.  😭  The implemented modules vary by firmware, so check your firmware's applications/system/js_app/modules folder to see what features are supported.
 
+## Common Script Usage
+
+The most common JavaScript pattern seems to be:
+- Use badusb to connect the keyboard to computer
+- Press `Windows`+`R` and type powershell
+- Runs the following badusb script (which starts executing after the entire script is entered): 
+  - tell user to close window when window closes
+  - sleep 10 seconds
+  - figure out "Flipper Mass Storage" drive
+  - run commands (sometimes from USB drive, sometimes locally)
+  - copy output to USB drive
+  - delete MRU and history
+  - close window
+- Attach USB drive
+- Wait for USB drive to be ejected
+- Stop USB drive
+
+The most common request seems to be:
+- badusb.print and badusb.println only support US keyboard layout.  If you have a different layout, likely badusb scripts will have invalid characters, like `"` and `|` will get replaced by different symbols.
+
 ## Globals
 |Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
 |-|-|-|-|-|-|-|
