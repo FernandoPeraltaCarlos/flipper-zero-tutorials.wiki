@@ -22,7 +22,7 @@ The most common JavaScript pattern seems to be:
 - Stop USB drive
 
 The most common request seems to be:
-- badusb.print and badusb.println only support US keyboard layout.  If you have a different layout, likely badusb scripts will have invalid characters, like `"` and `|` will get replaced by different symbols.
+- badusb.print and badusb.println only support US keyboard layout.  If you have a different layout, likely badusb scripts will have invalid characters, like `"` and `|` will get replaced by different symbols.  altPrint and altPrintln may be able to avoid some of these issues; however windows like PowerShell often require that `NumLock` is turned on (or else they ignore the input).  Other windows like Notepad will accept the alt codes regardless of the `NumLock` state.  To successfully type in PowerShell you would have to do a `badusb.press("NUMLOCK"); altPrint(str); badusb.press("NUMLOCK"); altPrint(str); badusb.press("ENTER");` to ensure that the content was typed.
 
 ## Globals
 |Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
