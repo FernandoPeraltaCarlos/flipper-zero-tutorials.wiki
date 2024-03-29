@@ -298,6 +298,10 @@ let flipper = require("flipper");
 
 flipper is used to access information about the Flipper Zero device.
 
+- [`getModel`](#flipper-get-model)`() : string`
+- [`getName`](#flipper-get-name)`() : string`
+- [`getBatteryCharge`](#flipper-get-battery-charge)`() : number`
+
 ### flipper-get-model
 The `getModel` function will return the model of the device (like "flipper Zero")
 
