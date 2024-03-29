@@ -34,9 +34,9 @@ As of 3/26/2024 the supported modules are as follows:
 |[notification](#notification)|LED sequences||||||
 |[serial](#serial)|Serial port|missing: end, readAny|||||
 |[storage](#storage)|Flipper SD Card files|not implemented||not implemented||missing: append|
+|[subghz](#subghz)|Sub-GHz Radio|not implemented|||||
 |[submenu](#submenu)|Submenu|not implemented|||||
 |[textbox](#textbox)|Textbox|not implemented|||||
-|[subghz](#subghz)|Sub-GHz Radio|not implemented|||||
 |[usbdisk](#usbdisk)|USB disk images|not implemented|||||
 |[widget](#widget)|UI drawing|not implemented||not implemented|different: addIcon returns error|not implemented|
 
