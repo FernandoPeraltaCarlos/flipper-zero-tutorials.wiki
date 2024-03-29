@@ -712,6 +712,75 @@ if (result === undefined) {
 ```
 
 ## textbox
+
+```js
+let textbox = require("textbox");
+```
+
+textbox is used for creating a dynamic display of text on the Flipper Zero.  Contents are displayed in a non-blocking way, allowing the script to continue running and update the UI.  The user can scroll the textbox contents, however whenever it is updated, focus is reset.
+
+- [`addText`](#textbox-add-text)`(contents: string) : undefined | error`
+- [`close`](#textbox-close)`() : undefined`
+- [`emptyText`](#textbox-empty-text)`() : undefined`
+- [`isOpen`](#textbox-is-open)`() : boolean`
+- [`setConfig`](#textbox-set-config)`(focus: string, font: string) : undefined | error`
+- [`show`](#textbox-show)`() : undefined`
+
+### textbox-add-text
+
+The `addText` function appends the specified text to the end of the textbox.
+
+The parameter is the contents to append.
+
+```js
+textbox.addText("Hello world");
+```
+
+### textbox-close
+
+The `close` function closes the textbox.
+
+```js
+textbox.close();
+```
+
+### textbox-empty-text
+
+The `emptyText` function clears the contents of the textbox.
+
+```js
+textbox.emptyText();
+```
+
+### textbox-is-open
+
+The `isOpen` function returns `true` if the textbox is currently visible.  After a `show` command the textbox is visible until it is closed by either calling `close` or by the user pressing the `Back` button.
+
+```js
+let result = textbox.isOpen();
+if (!result) { print("textbox is closed"); } else { print("textbox is open"); }
+```
+
+### textbox-set-config
+
+The `setConfig` function configures the textbox.
+
+The first parameter is where focus should be set when it is updated.  Valid values are "start" (set focus to beginning of text) and "end" (set focus to the end of the text).
+
+The second parameter is the font to use.  Valid values are "text" and "hex".
+
+```js
+textbox.setConfig("end", "text");
+```
+
+### textbox-show
+
+The `show` function displays the textbox.  It will be visible until it is closed by either calling `close` or by the user pressing the `Back` button.
+
+```js
+textbox.show();
+```
+
 ## subghz
 ## usbdisk
 ## widget
