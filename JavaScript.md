@@ -945,3 +945,45 @@ while (usbdisk.wasEjected()) {
 ```
 
 ## widget
+
+```js
+let widget = require("widget");
+```
+
+widget is used for displaying non-blocking UI elements.
+
+- [`addBox`](#widget-add-box)`(x: number, y: number, w: number, h: number): number`
+- [`addCircle`](#widget-add-circle)`(x: number, y: number, r: number): number`
+- [`addDisc`](#widget-add-disc)`(x: number, y: number, r: number): number`
+- [`addDot`](#widget-add-dot)`(x: number, y: number): number`
+- [`addFrame`](#widget-add-frame)`(x: number, y: number, w: number, h: number): number`
+- [`addGlyph`](#widget-add-glyph)`(x: number, y: number, ch: number): number`
+- [`addIcon`](#widget-add-icon)`(x: number, y: number, icon: string): number`
+- [`addLine`](#widget-add-line)`(x1: number, y1: number, x2: number, y2: number): number`
+- [`addRbox`](#widget-add-rbox)`(x: number, y: number, w: number, h: number, r: number): number`
+- [`addRframe`](#widget-add-rframe)`(x: number, y: number, w: number, h: number, r: number): number`
+- [`addText`](#widget-add-text)`(x: number, y: number, font: string, text: string): number`
+- [`addXbm`](#widget-add-xbm)`(x: number, y: number, index: number): number`
+- [`close`](#widget-close)`(): undefined`
+- [`loadImageXbm`](#widget-load-image-xbm)`(path: string): number`
+- [`remove`](#widget-remove)`(id: number): boolean`
+- [`isOpen`](#widget-is-open)`(): boolean`
+- [`show`](#widget-show)`(): undefined`
+
+### widget-add-box
+### widget-add-circle
+### widget-add-disc
+### widget-add-dot
+### widget-add-frame
+### widget-add-glyph
+### widget-add-icon
+### widget-add-line
+### widget-add-rbox
+### widget-add-rframe
+### widget-add-text
+### widget-add-xbm
+### widget-close
+### widget-load-image-xbm
+### widget-remove
+### widget-is-open
+### widget-show
