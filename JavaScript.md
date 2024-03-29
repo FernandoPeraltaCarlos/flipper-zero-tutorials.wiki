@@ -13,7 +13,7 @@ As of 3/26/2024 the supported modules are as follows:
 |[dialog](#dialog)|Show dialog, select File|missing: [pickFile](#dialog-pick-file)|||||
 |[flipper](#flipper)|Device info||||||
 |[gpio](#gpio)|Input/Output hardware pins|not implemented|||||
-|[keyboard](#keyboard)|Text and Byte input|not implemented|missing feature: add_illegal_symbols||||
+|[keyboard](#keyboard)|Text and Byte input|not implemented||missing feature: add_illegal_symbols|missing feature: add_illegal_symbols|missing feature: add_illegal_symbols|
 |[math](#math)|Math functions|not implemented|||||
 |[notification](#notification)|LED sequences||||||
 |[serial](#serial)|Serial port|missing: end, readAny|||||
