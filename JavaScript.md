@@ -514,11 +514,11 @@ serial is used for USART (pins 13, 14) and LPUART (pins 15, 16) communication on
 - [`setup`](#serial-setup)`(port: string, baudrate: number) : undefined | error`
 - [`end`](#serial-end)`() : undefined | error`
 - [`write`](#serial-write)`(string | number | Uint8Array | [...number]) : undefined | error`
-- [`read`](#serial-read)`()`
-- [`readln`](#serial-readln)`()`
-- [`readBytes`](#serial-read-bytes)`()`
-- [`readAny`](#serial-read-any)`()`
-- [`expect`](#serial-expect)`()`
+- [`read`](#serial-read)`(readlen: number [, timeout: number] ) : string | undefined | error`
+- [`readln`](#serial-readln)`( [timeout: number] ) : string | undefined | error`
+- [`readBytes`](#serial-read-bytes)`(readlen: number [, timeout: number] ) : array | undefined | error`
+- [`readAny`](#serial-read-any)`( [timeout: number] ) : string | undefined | error`
+- [`expect`](#serial-expect)`(array | string [, timeout: number] ) : number | undefined | error`
 
 ### serial-setup
 
