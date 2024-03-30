@@ -50,9 +50,7 @@ delay(100); // wait 100 milliseconds
 ```
 
 ### globals-ffi-address
-The `ffi_address` function converts a method signature into an address.
-
-
+The `ffi_address` function converts a method signature into an address?  No examples use this method directly.
 
 ### globals-parse-int
 The `parse_int` function converts a string into number.
