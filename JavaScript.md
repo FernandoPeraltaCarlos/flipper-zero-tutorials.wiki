@@ -568,9 +568,9 @@ let math = require("math");
 
 math is used to perform various math operations on numbers.
 
-- [`abs`](#math-abs)`(x : double) : double | error`
-- [`acos`](#math-acos)`(x : double) : double | error`
-- [`acosh`](#math-acosh)`(x : double) : double | error`
+- [`abs`](#math-abs)`(x : double) : double | undefined`
+- [`acos`](#math-acos)`(x : double) : double | nan`
+- [`acosh`](#math-acosh)`(x : double) : double | undefined | error`
 - [`asin`](#math-asin)`(x : double) : double | error`
 - [`asinh`](#math-asinh)`(x : double) : double | error`
 - [`atan`](#math-atan)`(x : double) : double | error`
@@ -595,6 +595,12 @@ math is used to perform various math operations on numbers.
 - [`E`](#math-e)` : double`
 
 ### math-abs
+The `abs` function returns the absolute value of the input parameter.  Negative numbers become positive and positive numbers are unchanged.
+
+```js
+print(math.abs(-4)); // 4
+```
+
 ### math-acos
 ### math-acosh
 ### math-asin
@@ -610,15 +616,50 @@ math is used to perform various math operations on numbers.
 ### math-floor
 ### math-log
 ### math-max
+The `max` function returns the larger of the two parameters.
+
+```js
+print(math.max(15,4)); // 15
+```
+
 ### math-min
+The `min` function returns the smaller of the two parameters.
+
+```js
+print(math.max(15,4)); // 4
+```
+
 ### math-pos
 ### math-random
+The `random` function returns a random number between 0 and 2 (exclusive).
+
+```js
+print(math.random()); // 1.082337
+```
+
 ### math-sign
 ### math-sin
 ### math-sqrt
 ### math-trunc
+The `trunc` function removes the fractional part of a number.
+
+```js
+print(trunc(-3.432)); // -3.0
+```
+
 ### math-pi
+The `PI` constant is a double with value `3.14159265358979323846`.
+
+```js
+var pi = math.PI;
+```
+
 ### math-e
+The `E` constant is a double with value `2.7182818284590452354`.
+
+```js
+var e = math.E;
+```
 
 ## notification
 
