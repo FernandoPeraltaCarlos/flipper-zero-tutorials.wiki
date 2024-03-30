@@ -1017,19 +1017,259 @@ widget is used for displaying non-blocking UI elements.
 - [`show`](#widget-show)`(): undefined`
 
 ### widget-add-box
+The `addBox` function will add a filled in box at (x,y) with a width of (w,h).
+
+The first parameter is the x coordinate. 0 is left most. 127 is right most.
+
+The second parameter is the y coordinate. 0 is top most. 63 is bottom most.
+
+The third parameter is the width.
+
+The fourth parameter is the height.
+
+```js
+let x=10; // over
+let y=15; // down
+let w=20; // 20 pixels wide
+let h=10; // 10 pixels high
+let id = widget.addBox(x,y,w,h); // You can remove later with: remove(id);
+```
+
 ### widget-add-circle
+The `addCircle` function will add a circle centered at (x,y) with a radius of (r).
+
+The first parameter is the x coordinate. 0 is left most. 127 is right most.
+
+The second parameter is the y coordinate. 0 is top most. 63 is bottom most.
+
+The third parameter is the radius.
+
+```js
+let x=10; // over
+let y=15; // down
+let r=5; // 5 pixel radius
+let id = widget.addCircle(x,y,r); // You can remove later with: remove(id);
+```
+
 ### widget-add-disc
+The `addCircle` function will add a filled in disc centered at (x,y) with a radius of (r).
+
+The first parameter is the x coordinate. 0 is left most. 127 is right most.
+
+The second parameter is the y coordinate. 0 is top most. 63 is bottom most.
+
+The third parameter is the radius.
+
+```js
+let x=10; // over
+let y=15; // down
+let r=5; // 5 pixel radius
+let id = widget.addDisc(x,y,r); // You can remove later with: remove(id);
+```
+
 ### widget-add-dot
+The `addDot` function will set the pixel at (x,y).
+
+The first parameter is the x coordinate. 0 is left most. 127 is right most.
+
+The second parameter is the y coordinate. 0 is top most. 63 is bottom most.
+
+```js
+let x=10; // over
+let y=15; // down
+let id = widget.addDot(x,y); // You can remove later with: remove(id);
+```
+
 ### widget-add-frame
+The `addFrame` function will add an outlined rectangle at (x,y) with a width of (w,h).
+
+The first parameter is the x coordinate. 0 is left most. 127 is right most.
+
+The second parameter is the y coordinate. 0 is top most. 63 is bottom most.
+
+The third parameter is the width.
+
+The fourth parameter is the height.
+
+```js
+let x=10; // over
+let y=15; // down
+let w=20; // 20 pixels wide
+let h=10; // 10 pixels high
+let id = widget.addFrame(x,y,w,h); // You can remove later with: remove(id);
+```
+
 ### widget-add-glyph
+The `addGlyph` function will add a glyph at (x,y) using the character specified.
+
+The first parameter is the x coordinate. 0 is left most. 127 is right most.
+
+The second parameter is the y coordinate. 0 is top most. 63 is bottom most.
+
+The third parameter is the code of the glyph.
+
+```js
+let x=10; // over
+let y=15; // down
+let ch=35; // typically ascii code of glyph.
+let id = widget.addGlyph(x, y, ch); // You can remove later with: remove(id);
+```
+
 ### widget-add-icon
+The `addIcon` function will add an icon at (x,y) using the icon specified.
+
+The first parameter is the x coordinate. 0 is left most. 127 is right most.
+
+The second parameter is the y coordinate. 0 is top most. 63 is bottom most.
+
+The third parameter is the name of the icon.
+
+```js
+let x=10; // over
+let y=15; // down
+let icon="ButtonUp_7x4";
+let id = widget.addIcon(x, y, icon); // You can remove later with: remove(id);
+```
+
 ### widget-add-line
+The `addLine` function will draw a line from (x1,y1) to (x2,y2).
+
+The first parameter is the x coordinate of the first point. 0 is left most. 127 is right most.
+
+The second parameter is the y coordinate of the first point. 0 is top most. 63 is bottom most.
+
+The third parameter is the x coordinate of the second point. 0 is left most. 127 is right most.
+
+The fourth parameter is the y coordinate of the second point. 0 is top most. 63 is bottom most.
+
+```js
+let x1=10; // over
+let y1=15; // down
+let x2=100; // over
+let y2=35; // down
+let id = widget.addLine(x1, y1, x2, y2); // You can remove later with: remove(id);
+```
+
 ### widget-add-rbox
+The `addRbox` function will add a filled in box at (x,y) with a width of (w,h) with rounded corners of radius (r).
+
+The first parameter is the x coordinate. 0 is left most. 127 is right most.
+
+The second parameter is the y coordinate. 0 is top most. 63 is bottom most.
+
+The third parameter is the width.
+
+The fourth parameter is the height.
+
+The firth parameter is the radius.
+
+```js
+let x=10; // over
+let y=15; // down
+let w=20; // 20 pixels wide
+let h=10; // 10 pixels high
+let r=3; // 3 pixel radius
+let id = widget.addBox(x,y,w,h,r); // You can remove later with: remove(id);
+```
+
 ### widget-add-rframe
+The `addRbox` function will add an outlined rectangle at (x,y) with a width of (w,h) with rounded corners of radius (r).
+
+The first parameter is the x coordinate. 0 is left most. 127 is right most.
+
+The second parameter is the y coordinate. 0 is top most. 63 is bottom most.
+
+The third parameter is the width.
+
+The fourth parameter is the height.
+
+The firth parameter is the radius.
+
+```js
+let x=10; // over
+let y=15; // down
+let w=20; // 20 pixels wide
+let h=10; // 10 pixels high
+let r=3; // 3 pixel radius
+let id = widget.addRbox(x,y,w,h,r); // You can remove later with: remove(id);
+```
+
 ### widget-add-text
+The `addText` function will add text at (x,y) with the specified font.
+
+The first parameter is the x coordinate. 0 is left most. 127 is right most.
+
+The second parameter is the y coordinate. 0 is top most. 63 is bottom most.
+
+The third parameter is the font.  Valid values are: "Primary", "Secondary".
+
+The fourth parameter is the height.
+
+The firth parameter is the radius.
+
+```js
+let x=10; // over
+let y=15; // down
+let font="Primary"; // Large font
+let text="Hello!";
+let id = widget.addText(x,y,font,text); // You can remove later with: remove(id);
+```
+
 ### widget-add-xbm
+The `addXbm` function will render a XBM image at (x,y) with the specified image.
+
+The first parameter is the x coordinate. 0 is left most. 127 is right most.
+
+The second parameter is the y coordinate. 0 is top most. 63 is bottom most.
+
+The third parameter is the image identifier.  Use [`loadImageXbm`](#widget-load-image-xbm) to get the identifier.
+
+```js
+let x=10; // over
+let y=15; // down
+let identifier= widget.loadImageXbm(__dirpath + "/demo.xbm");
+let id = widget.addText(x,y,identifier); // You can remove later with: remove(id);
+```
+
 ### widget-close
+The `close` function will stop displaying the widget.
+
 ### widget-load-image-xbm
+The `loadImageXbm` function is used to load an image.  You can then pass the returned value to [`addXbm`](#widget-add-xbm).
+
+The parameter is the path to the xbm file.
+
+```js
+let identifier= widget.loadImageXbm(__dirpath + "/demo.xbm");
+```
+ 
 ### widget-remove
+The `remove` function is used to remove a previously added component.
+
+The parameter is the id that was returned from a previous add... method.
+
+```js
+let line = widget.addLine(10, 10, 100, 60);
+widget.show();
+delay(1000);
+widget.remove(line); // Remove the previously added component.
+delay(1000);
+widget.close();
+```
+
 ### widget-is-open
+The `isOpen` function is used to tell if the widget is being displayed.  When a user presses the `Back` button the widget will be dismissed and this function will return `false`.
+
+```js
+widget.show();
+while (widget.isOpen()) {
+  delay(100);
+}
+```
+
 ### widget-show
+The `show` function is used to display the widget.  The widget can be dismissed by pressing the `Back` button or by calling [`close`](#widget-close).
+
+```js
+widget.show();
+```
