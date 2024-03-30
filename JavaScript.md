@@ -25,6 +25,7 @@ The most common request seems to be:
 - badusb.print and badusb.println only support US keyboard layout.  If you have a different layout, likely badusb scripts will have invalid characters, like `"` and `|` will get replaced by different symbols.  altPrint and altPrintln may be able to avoid some of these issues; however windows like PowerShell often require that `NumLock` is turned on (or else they ignore the input).  Other windows like Notepad will accept the alt codes regardless of the `NumLock` state.  To successfully type in PowerShell you would have to do a `badusb.press("NUMLOCK"); altPrint(str); badusb.press("NUMLOCK"); altPrint(str); badusb.press("ENTER");` to ensure that the content was typed.
 
 ## Globals
+As of 3/28/2024 the supported modules are as follows:
 |Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
 |-|-|-|-|-|-|-|
 |[console](#globals-console)|Console object for logging||||||
@@ -42,19 +43,103 @@ The most common request seems to be:
 
 ### globals-console
 ### globals-delay
+The `delay` function delays for the specified number of milliseconds before continuing to the next statement.
+
+```js
+delay(100); // wait 100 milliseconds
+```
+
 ### globals-ffi-address
+The `ffi_address` function converts a method signature into an address.
+
+
+
 ### globals-parse-int
+The `parse_int` function converts a string into number.
+
+```js
+let str = "42";
+let num = parse_int(str); // num will be a number with a value of 42
+```
+
 ### globals-print
+The `print` function displays text on the screen and also in the logs.
+
+The function allows passing multiple parameters of various types.
+
+```js
+print("hello");
+print(42);
+let answer=true;
+print("got",answer);
+```
+
 ### globals-require
+The `require` function loads a module.  If the module is unknown it will throw an error.
+
+The parameter is the name of the module.
+
+```js
+let badusb = require("badusb");
+```
+
 ### globals-to-string
+The `to_string` function will convert a number into a string.
+
+The parameter is a number.
+
+```js
+let num = 42;
+let str = to_string(num); // str is the string "42".
+```
+
 ### globals-to-hex-string
+The `to_hex_string` function will convert a number into a hex string.
+
+The parameter is a number.
+
+```js
+let num = 1337;
+let str = to_hex_string(num); // str is the string "539" (because 1337 decimal is 0x539).
+```
+
 ### globals-to-lower-case
+The `to_lower_case` function converts a string to lowercase.
+
+The parameter is the string to convert.
+
+```js
+let str = "Hello World";
+print(to_lower_case(str)); // prints: hello world
+```
+
 ### globals-to-upper-case
+The `to_upper_case` function converts a string to uppercase.
+
+The parameter is the string to convert.
+
+```js
+let str = "Hello World";
+print(to_upper_case(str)); // prints: HELLO WORLD
+```
+
 ### globals-filepath
+The `__filepath` is the path to the JS file that is being run.
+
+```js
+print("This JS file is",__filepath);
+```
+
 ### globals-dirpath
+The `__dirpath` is the folder where the JS file is being run from.
+
+```js
+let otherFile = __dirpath + "/demo.img"; // path to another file in the same folder as our script.
+print(otherFile);
+```
 
 ## Supported Modules
-As of 3/26/2024 the supported modules are as follows:
+As of 3/28/2024 the supported modules are as follows:
 |Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
 |-|-|-|-|-|-|-|
 |[badusb](#badusb)|Send keystrokes as hid|missing: [quit](#badusb-quit), [altPrint](#badusb-alt-print), [altPrintln](#badusb-alt-println), [num0-num9](#badusb-keys)|||||
