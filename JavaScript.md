@@ -151,7 +151,7 @@ As of 4/20/2024 the supported modules are as follows:
 |[math](#math)|Math functions|not implemented|||||
 |[notification](#notification)|LED sequences||||||
 |[serial](#serial)|Serial port|missing: end, readAny|||||
-|[storage](#storage)|Flipper SD Card files|not implemented||not implemented||missing: [append](#storage-append), [copy](#storage-copy), [move](#storage-move)|
+|[storage](#storage)|Flipper SD Card files|not implemented||not implemented||missing: [append](#storage-append), [copy](#storage-copy), [move](#storage-move), [mkdir](#storage-mkdir)|
 |[subghz](#subghz)|Sub-GHz Radio|not implemented|||||
 |[submenu](#submenu)|Submenu|not implemented|||||
 |[textbox](#textbox)|Textbox|not implemented|||||
@@ -765,7 +765,10 @@ storage is used for accessing the SD card in the Flipper Zero.
 - [`write`](#storage-write)`(path: string, data: string) : boolean | error`
 - [`write v2`](#storage-write)`(path: string, data: array | string) : boolean | error`
 - [`append`](#storage-append)`(path: string, data: string) : boolean | error`
+- [`copy`](#storage-copy)`(sourcePath: string, targetPath: string) : boolean`
+- [`move`](#storage-move)`(originalPath: string, newPath: string) : boolean`
 - [`exists`](#storage-exists)`(path: string) : boolean | error`
+- [`mkdir`](#storage-mkdir)`(path: string) : boolean`
 - [`remove`](#storage-remove)`(path: string) : boolean | error`
 - [`virtualInit`](#storage-virtual-init)`(path: string) : boolean | error`
 - [`virtualMount`](#storage-virtual-mount)`() : undefined | error`
@@ -860,6 +863,20 @@ The parameter is the path of the file.
 ```js
 let result = storage.exists("/ext/demo.txt");
 if (result) { print("File exists"); } else { print("File does not exist"); }
+```
+
+### storage-mkdir
+The `mkdir` function create a new directory.  It returns `true` if successful, otherwise `false`.
+
+The parameter is the path of the directory.
+
+```js
+if (!storage.exists("/ext/demo")) {
+  let result = storage.mkdir("/ext/demo");
+  if (!result) {
+    print("Failed to create directory");
+  }
+}
 ```
 
 ### storage-remove
