@@ -156,6 +156,7 @@ As of 4/20/2024 the supported modules are as follows:
 |[submenu](#submenu)|Submenu|not implemented|||||
 |[textbox](#textbox)|Textbox|not implemented|||||
 |[usbdisk](#usbdisk)|USB disk images|not implemented|||||
+|[vgm](#vgm)|Video Game Module sensor|not implemented|not implemented|not implemented||not implemented|
 |[widget](#widget)|UI drawing|not implemented||missing: [addIcon](#widget-add-icon)|missing: [addIcon](#widget-add-icon)|missing: [addIcon](#widget-add-icon)|
 
 
@@ -1179,6 +1180,61 @@ The `wasEjected` function will return `true` if the USB drive has been ejected f
 // Wait for the disk to be ejected.
 while (usbdisk.wasEjected()) {
   delay(1000);
+}
+```
+
+## vgm
+```js
+let vgm = require("vgm");
+```
+
+vgm is used to access the sensors of the [Video Game Module](https://blog.flipper.net/introducing-video-game-module-powered-by-raspberry-pi). See [this project](https://github.com/jamisonderek/flipper-zero-tutorials/tree/main/vgm/imu_controller) for more details on pitch, roll and yaw.
+<img alt="VGM pitch-roll-yaw" src="https://github.com/jamisonderek/flipper-zero-tutorials/blob/main/vgm/imu_controller/flipper-pitch-roll-yaw.png" width="50%"/>
+
+- [`getPitch`](#vgm-get-pitch)`(): number`
+- [`getRoll`](#vgm-get-roll)`(): number`
+- [`getYaw`](#vgm-get-yaw)`(): number`
+- [`deltaYaw`](#vgm-delta-yaw)`(angle: number [, timeout: number]): number`
+
+#vgm-get-pitch
+The `getPitch` function returns the pitch of the VGM in degrees (-90 to 90).
+
+```js
+let pitch = vgm.getPitch();
+print("Pitch", pitch);
+```
+
+#vgm-get-roll
+The `getRoll` function returns the roll of the VGM in degrees (-180 to 180).
+
+```js
+let roll = vgm.getRoll();
+print("Roll", roll);
+```
+
+#vgm-get-yaw
+The `getYaw` function returns the yaw of the VGM in degrees (-180 to 180).
+
+```js
+let yaw = vgm.getYaw();
+print("Yaw", yaw);
+```
+
+#vgm-delta-yaw
+The `delyaYaw` function returns the amount of change in yaw of the VGM in degrees if it exceeds the threshold, otherwise 0.
+
+The first parameter is the threshold of yaw change.
+
+The second parameter is the timeout in milliseconds.
+
+```js
+let yaw = vgm.deltaYaw(45, 3000); // Wait for Flipper to be rotated at least 45 degrees in the next 3 seconds.
+if (yaw===0) {
+  print("Flipper was not rotated.");
+} if (yaw>0) {
+  print("Flipper was rotated clockwise");
+} else {
+  print("Flipper was rotated counter-clockwise");
 }
 ```
 
