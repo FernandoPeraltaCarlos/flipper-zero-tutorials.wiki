@@ -139,7 +139,7 @@ print(otherFile);
 ```
 
 ## Supported Modules
-As of 3/28/2024 the supported modules are as follows:
+As of 4/20/2024 the supported modules are as follows:
 |Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
 |-|-|-|-|-|-|-|
 |[badusb](#badusb)|Send keystrokes as hid|missing: [quit](#badusb-quit), [altPrint](#badusb-alt-print), [altPrintln](#badusb-alt-println), [num0-num9](#badusb-keys)||||missing: layout_path parameter in [setup](#badusb-setup)|
