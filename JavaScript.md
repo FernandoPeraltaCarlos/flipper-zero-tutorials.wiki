@@ -156,7 +156,7 @@ As of 4/20/2024 the supported modules are as follows:
 |[submenu](#submenu)|Submenu|not implemented|||||
 |[textbox](#textbox)|Textbox|not implemented|||||
 |[usbdisk](#usbdisk)|USB disk images|not implemented|||||
-|[widget](#widget)|UI drawing|not implemented||missing: [addIcon](#widget-add-icon)|missing: [addIcon](#widget-add-icon)|missing: [addIcon](#widget-add-icon))|
+|[widget](#widget)|UI drawing|not implemented||missing: [addIcon](#widget-add-icon)|missing: [addIcon](#widget-add-icon)|missing: [addIcon](#widget-add-icon)|
 
 
 ## badusb
