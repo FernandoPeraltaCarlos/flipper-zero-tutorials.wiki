@@ -151,7 +151,7 @@ As of 4/20/2024 the supported modules are as follows:
 |[math](#math)|Math functions|not implemented|||||
 |[notification](#notification)|LED sequences||||||
 |[serial](#serial)|Serial port|missing: end, readAny|||||
-|[storage](#storage)|Flipper SD Card files|not implemented||not implemented||missing: append|
+|[storage](#storage)|Flipper SD Card files|not implemented||not implemented||missing: [append](#storage-append),[copy](#storage-copy)|
 |[subghz](#subghz)|Sub-GHz Radio|not implemented|||||
 |[submenu](#submenu)|Submenu|not implemented|||||
 |[textbox](#textbox)|Textbox|not implemented|||||
@@ -822,6 +822,20 @@ The second parameter is the contents to append.
 ```js
 let result = storage.append("/ext/demo.txt", "Line 2.");
 if (!result) { print("Failed to append to file."); }
+```
+
+### storage-copy
+The `copy` function copies a file from one location to another, returning `undefined` if successful (otherwise returning the error description).
+
+The first parameter is the path of the source file.
+
+The second parameter is the path of the target file.
+
+```js
+let result = storage.copy("/ext/demo.txt", "/ext/demo2.txt");
+if (result !== undefined) {
+  print("Failed to copy file", result);
+}
 ```
 
 ### storage-exists
