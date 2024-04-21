@@ -761,8 +761,8 @@ let storage = require("storage");
 storage is used for accessing the SD card in the Flipper Zero.
 
 - [`read`](#storage-read)`(path: string) : string | error`
-- [`write`](#storage-read)`(path: string, data: string) : boolean | error`
-- [`append`](#storage-read)`(path: string, data: string) : boolean | error`
+- [`write`](#storage-write)`(path: string, data: string) : boolean | error`
+- [`append`](#storage-append)`(path: string, data: string) : boolean | error`
 - [`exists`](#storage-exists)`(path: string) : boolean | error`
 - [`remove`](#storage-remove)`(path: string) : boolean | error`
 - [`virtualInit`](#storage-virtual-init)`(path: string) : boolean | error`
