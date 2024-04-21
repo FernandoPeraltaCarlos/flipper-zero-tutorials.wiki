@@ -761,7 +761,9 @@ let storage = require("storage");
 storage is used for accessing the SD card in the Flipper Zero.
 
 - [`read`](#storage-read)`(path: string) : string | error`
+- [`read v2`](#storage-read)`(path: string, size: number, offset: number) : string | error`
 - [`write`](#storage-write)`(path: string, data: string) : boolean | error`
+- [`write v2`](#storage-write)`(path: string, data: array | string) : boolean | error`
 - [`append`](#storage-append)`(path: string, data: string) : boolean | error`
 - [`exists`](#storage-exists)`(path: string) : boolean | error`
 - [`remove`](#storage-remove)`(path: string) : boolean | error`
@@ -770,13 +772,32 @@ storage is used for accessing the SD card in the Flipper Zero.
 - [`virtualQuit`](#storage-virtual-quit)`() : undefined | error`
 
 ### storage-read
-The `read` function reads a file up to 128KB in size and returns the contents as a string.
+In Version 1.0 (still used by Xtreme) the `read` function reads a file up to 128KB in size and returns the contents as a string.
 
-The parameter is the path of the file.
+The first parameter is the path of the file.
 
 ```js
 let data = storage.read("/ext/demo.txt");
 print(data);
+```
+
+In Version 2.0 (Momentum and Unleashed) the `read` function reads a file up to 128KB in size, starting at the specified offset and returns the contents as a binary array.
+
+The first parameter is the path of the file.
+The second parameter is the size to read.
+The third parameter is the offset.
+
+```js
+function arraybuf_to_string(arraybuf) {
+    let string = "";
+    let data_view = Uint8Array(arraybuf);
+    for (let i = 0; i < data_view.length; i++) {
+        string += chr(data_view[i]);
+    }
+    return string;
+}
+let data = storage.read("/ext/demo.txt", 4096, 20480); // Read up to 4096 bytes, starting at offset 20480.
+print(arraybuf_to_string(data));
 ```
 
 ### storage-write
@@ -784,7 +805,7 @@ The `write` function writes a string to a file, returning `true` if successful. 
 
 The first parameter is the path of the file.
 
-The second parameter is the contents to write.
+The second parameter is the contents to write.  (In version 2, Momentum/RogueMaster you can also write binary data)
 
 ```js
 let result = storage.write("/ext/demo.txt", "Hello world");
