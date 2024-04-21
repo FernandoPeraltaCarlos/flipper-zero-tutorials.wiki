@@ -142,7 +142,7 @@ print(otherFile);
 As of 3/28/2024 the supported modules are as follows:
 |Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
 |-|-|-|-|-|-|-|
-|[badusb](#badusb)|Send keystrokes as hid|missing: [quit](#badusb-quit), [altPrint](#badusb-alt-print), [altPrintln](#badusb-alt-println), [num0-num9](#badusb-keys)|||||
+|[badusb](#badusb)|Send keystrokes as hid|missing: [quit](#badusb-quit), [altPrint](#badusb-alt-print), [altPrintln](#badusb-alt-println), [num0-num9](#badusb-keys)||||missing: layout_path parameter in [setup](#badusb-setup)|
 |[blebeacon](#blebeacon)|Send BLE events|not implemented|||||
 |[dialog](#dialog)|Show dialog, select File|missing: [pickFile](#dialog-pick-file)|||||
 |[flipper](#flipper)|Device info||||||
@@ -156,7 +156,7 @@ As of 3/28/2024 the supported modules are as follows:
 |[submenu](#submenu)|Submenu|not implemented|||||
 |[textbox](#textbox)|Textbox|not implemented|||||
 |[usbdisk](#usbdisk)|USB disk images|not implemented|||||
-|[widget](#widget)|UI drawing|not implemented||not implemented|different: addIcon returns error|not implemented|
+|[widget](#widget)|UI drawing|not implemented||missing: [addIcon](#widget-add-icon)|missing: [addIcon](#widget-add-icon)|missing: [addIcon](#widget-add-icon))|
 
 
 ## badusb
@@ -166,7 +166,7 @@ let badusb = require("badusb");
 
 badusb is used to simulate an HID (Human Interface Device), like a USB keyboard, sending various keystrokes to the attached computer.
 
-- [`setup`](#badusb-setup)`({ vid: number, pid: number, mfr_name: string, prod_name: string }): undefined | error`
+- [`setup`](#badusb-setup)`({ vid: number, pid: number, mfr_name: string, prod_name: string, layout: string }): undefined | error`
 - [`quit`](#badusb-quit)`(): undefined | error`
 - [`isConnected`](#badusb-is-connected)`(): bool | error`
 - [`press`](#badusb-press)`(...keyAndModifiers: string | number): undefined | error`
@@ -178,10 +178,10 @@ badusb is used to simulate an HID (Human Interface Device), like a USB keyboard,
 - [`altPrintln`](#badusb-alt-println)`(text: string, delay: number | undefined): undefined | error`
 
 ### badusb-setup
-The `setup` function takes an configuration object with the vendor id (`vid`), the product id (`pid`), the manufacturer name (`mfr_name`) and the product name (`prod_name`).  This function will change the USB port from the typical Flipper port into a device with the specified vid/pid, acting as a USB keyboard.  When you are done using the bad usb, you should call [quit](#badusb-quit).  You cannot call this method a second time without first calling `quit`.
+The `setup` function takes an configuration object with the vendor id (`vid`), the product id (`pid`), the manufacturer name (`mfr_name`) and the product name (`prod_name`).  This function will change the USB port from the typical Flipper port into a device with the specified vid/pid, acting as a USB keyboard.  When you are done using the bad usb, you should call [quit](#badusb-quit).  You cannot call this method a second time without first calling `quit`.  The layout parameter (`layout`) should be a fully qualified path to a `.kl` keyboard layout.
 
 ```js
-badusb.setup({ vid: 0xAAAA, pid: 0xBBBB, mfr_name: "Flipper", prod_name: "Zero" });
+badusb.setup({ vid: 0xAAAA, pid: 0xBBBB, mfr_name: "Flipper", prod_name: "Zero", layout: "/ext/badusb/assets/layouts/en-US.kl" });
 ```
 
 ### badusb-quit
@@ -1242,7 +1242,7 @@ let id = widget.addGlyph(x, y, ch); // You can remove later with: remove(id);
 ```
 
 ### widget-add-icon
-The `addIcon` function will add an icon at (x,y) using the icon specified.
+The `addIcon` function will add an icon at (x,y) using the icon specified.  `addIcon` requires the firmware to know the name of the icons, which takes additional memory and may not be possible to implement in all firmware.  For cross-firmware compatibility your script can use [addXbm](#widget-add-xbm) with local .xbm files instead.
 
 The first parameter is the x coordinate. 0 is left most. 127 is right most.
 
