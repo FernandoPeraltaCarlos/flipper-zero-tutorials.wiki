@@ -57,6 +57,9 @@ We need the SDK API version to match what we are running on our Flipper Zero. Th
   - Xtreme firmware:
     - `git clone --recursive https://github.com/Flipper-XFW/Xtreme-Firmware.git xtreme-firmware`
     - `cd xtreme-firmware`
+  - Momentum firmware:
+    - `git clone --recurisve https://github.com/Next-Flip/Momentum-Firmware momentum-firmware`
+    - `cd momentum`
 ## Step 4: Choose the branch
   - Official:
     - Release branch: (Stable release)
@@ -77,6 +80,10 @@ We need the SDK API version to match what we are running on our Flipper Zero. Th
       - `git checkout main`
     - Dev branch: (Latest, may be unstable)
       - `git checkout dev`
+  - Momentum
+    - Dev branch: (Latest, may be unstable)
+      - `git checkout dev`
+    - Release: (see tags and choose highest version)
 ## Step 5 (Optional): Install VS Code support
 
   The following command will update the `.vscode` folder so that it has all of the required files for VS Code.  If you have VS Code installed on your computer, I recommend doing this step, so that later if you choose to use VS Code you will already have the Flipper support files.
