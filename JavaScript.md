@@ -159,7 +159,7 @@ As of 6/21/2024 the supported modules are as follows:
 |[storage](#storage)|Flipper SD Card files|not implemented||not implemented||missing: [append](#storage-append), [copy](#storage-copy), [move](#storage-move), [mkdir](#storage-mkdir)|
 |[subghz](#subghz)|Sub-GHz Radio|not implemented|||||
 |[submenu](#submenu)|Submenu||||||
-|[textbox](#textbox)|Textbox||||||
+|[textbox](#textbox)|Textbox|||||emptyText instead of clearText|
 |[usbdisk](#usbdisk)|USB disk images|not implemented|||||
 |[vgm](#vgm)|Video Game Module sensor|not implemented||||not implemented|
 |[widget](#widget)|UI drawing|not implemented||missing: [addIcon](#widget-add-icon)|missing: [addIcon](#widget-add-icon)|missing: [addIcon](#widget-add-icon)|
@@ -575,7 +575,6 @@ let math = require("math");
 ```
 
 math is used to perform various math operations on numbers.
-
 - [`abs`](#math-abs)`(x : double) : double | undefined`
 - [`acos`](#math-acos)`(x : double) : double | nan`
 - [`acosh`](#math-acosh)`(x : double) : double | undefined | error`
@@ -590,6 +589,7 @@ math is used to perform various math operations on numbers.
 - [`cos`](#math-cos)`(x : double) : double | error`
 - [`exp`](#math-exp)`(x : double) : double | error`
 - [`floor`](#math-floor)`(x : double) : double | error`
+- [`is_equal`](#math-is-equal)`(x : double, y : double, delta : double) : boolean | error`
 - [`log`](#math-log)`(x : double) : double | error`
 - [`max`](#math-max)`(x : double, y : double) : double | error`
 - [`min`](#math-min)`(x : double, y : double) : double | error`
@@ -601,6 +601,7 @@ math is used to perform various math operations on numbers.
 - [`trunc`](#math-trunc)`(x : double) : double | error`
 - [`PI`](#math-pi)` : double`
 - [`E`](#math-e)` : double`
+- [`EPSILON`)(#math-epsilon)` : double`
 
 ### math-abs
 The `abs` function returns the absolute value of the input parameter.  Negative numbers become positive and positive numbers are unchanged.
@@ -622,6 +623,7 @@ print(math.abs(-4)); // 4
 ### math-cos
 ### math-exp
 ### math-floor
+### math-is-equal
 ### math-log
 ### math-max
 The `max` function returns the larger of the two parameters.
@@ -668,6 +670,14 @@ The `E` constant is a double with value `2.7182818284590452354`.
 ```js
 var e = math.E;
 ```
+
+#math-epsilon
+The `EPSILON` constant is a double with a value that represents the smallest positive double value that is greater than zero.
+
+```js
+var really_small_positive = math.EPSILON;
+```
+
 
 ## notification
 
@@ -1074,7 +1084,7 @@ textbox is used for creating a dynamic display of text on the Flipper Zero.  Con
 
 - [`addText`](#textbox-add-text)`(contents: string) : undefined | error`
 - [`close`](#textbox-close)`() : undefined`
-- [`emptyText`](#textbox-empty-text)`() : undefined`
+- [`clearText`](#textbox-clear-text)`() : undefined`
 - [`isOpen`](#textbox-is-open)`() : boolean`
 - [`setConfig`](#textbox-set-config)`(focus: string, font: string) : undefined | error`
 - [`show`](#textbox-show)`() : undefined`
@@ -1097,12 +1107,12 @@ The `close` function closes the textbox.
 textbox.close();
 ```
 
-### textbox-empty-text
+### textbox-clear-text
 
-The `emptyText` function clears the contents of the textbox.
+The `clearText` function clears the contents of the textbox.  NOTE: On Xtreme firmware, this is still called `emptyText`.
 
 ```js
-textbox.emptyText();
+textbox.clearText();
 ```
 
 ### textbox-is-open
