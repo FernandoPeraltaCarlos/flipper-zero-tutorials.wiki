@@ -151,7 +151,7 @@ As of 6/21/2024 the supported modules are as follows:
 |[blebeacon](#blebeacon)|Send BLE events|not implemented|||||
 |[dialog](#dialog)|Show dialog, select File|missing: [pickFile](#dialog-pick-file)|||||
 |[flipper](#flipper)|Device info||||||
-|[gpio](#gpio)|Input/Output hardware pins|not implemented|||||
+|[gpio](#gpio)|Input/Output hardware pins|not implemented|||missing readAnalog, startAnalog, stopAnalog|missing readAnalog, startAnalog, stopAnalog|
 |[keyboard](#keyboard)|Text and Byte input|not implemented||missing feature: add_illegal_symbols|missing feature: add_illegal_symbols|missing feature: add_illegal_symbols|
 |[math](#math)|Math functions||||||
 |[notification](#notification)|LED sequences||||||
@@ -478,6 +478,9 @@ gpio is used to access the General Purpose Input/Output (GPIO) pins of the Flipp
 - [`init`](#gpio-init)`(pin: string, mode: string, pull: string) : undefined | error`
 - [`read`](#gpio-read)`(pin: string) : boolean | error`
 - [`write`](#gpio-write)`(pin: string, data: boolean) : undefined | error`
+- [`startAnalog`](#gpio-start-analog)`([scale : double])`
+- [`stopAnalog`](#gpio-stop-analog)`()`
+- [`readAnalog`](#gpio-read-analog)`(pin: string) : double | error`
 
 ### gpio-init
 The `init` function configures the pin for the specified mode.
@@ -517,6 +520,31 @@ If the pin is "outputOpenDrain", setting `false` will set the pin to 0 volts and
 gpio.write("PA7", true); // Set the pin to 3.3 volts
 gpio.write("PA6", false); // Set the pin to 0 volts
 ```
+
+### gpio-start-analog
+The `startAnalog` function configures the Flipper Zero for reading analog signals.  You must call this prior to using readAnalog. You must call stopAnalog() prior to calling this function a second time.  You can pass an optional parameter with the reference voltage range to use (either 2048 or 2500).  Analog pins should not exceed this reference voltage.
+
+```js
+gpio.startAnalog(2048); // 2.048 volt reference [pins can be 0-2048mV].
+```
+
+### gpio-stop-analog
+The `stopAnalog` function configures the Flipper Zero to stop reading analog signals.  You must already have called startAnalog prior to calling this function.
+
+```js
+gpio.stopAnalog();
+gpio.startAnalog(2500); // Switch to a 2.5 Volt reference range.
+```
+### gpio-read-analog
+The `readAnalog` function reads the analog voltage on a GPIO pin.  Only PA7, PA6, PA4, PC3, PC1 and PC0 are supported.  The voltage on the pin should be between 0 volts and the reference voltage that was specified when startAnalog was called.  The measured circuit should have a 10K or less impedance for the value to be accurate.
+
+```js
+gpio.init("PA7", "analog", "no");
+gpio.startAnalog(2048); // 0 - 2.048 volts on analog pins.
+let millivolts = gpio.readAnalog("PA7");
+print(to_string(millivolts) + "mV");
+```
+
 
 ## keyboard
 ```js
