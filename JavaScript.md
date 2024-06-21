@@ -28,10 +28,6 @@ As of 6/21/2024 the supported modules are as follows:
 |Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
 |-|-|-|-|-|-|-|
 |[console](#globals-console)|Console object for logging||||||
-|[log](#globals-log)|Debugger log an info||||||
-|[warn](#globals-warn)|Debugger log a warning||||||
-|[error](#globals-error)|Debugger log an error||||||
-|[debug](#globals-debug)|Debugger log a debug message||||||
 |[delay](#globals-delay)|Waits num milliseconds||||||
 |[ffi_address](#globals-ffi-address)|Foreign Function Interface (FFI) address||||||
 |[parse_int](#globals-parse-int)|String to number|not implemented|||||
@@ -45,10 +41,15 @@ As of 6/21/2024 the supported modules are as follows:
 |[__dirpath](#globals-dirpath)|Path of script directory|not implemented|||||
 
 ### globals-console
-### globals-log
-### globals-warn
-### globals-error
-### globals-debug
+The `console` object exposes 4 levels of debugging that will get logged to the serial debugger.  Each parameter passed will be converted to a string and then concatenated with a space being added between displayed values.
+
+```js
+console.error("error message", 7.1, 'c', 'f', 12, false); // "[E][JS] error message 7.100000 c f 12 false"
+console.warn("warning"); // Warning
+console.log("info", 4.2); // Info
+console.debug("debug", 1); // Debug only
+```
+
 ### globals-delay
 The `delay` function delays for the specified number of milliseconds before continuing to the next statement.
 
