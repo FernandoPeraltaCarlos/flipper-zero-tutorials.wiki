@@ -629,7 +629,7 @@ math is used to perform various math operations on numbers.
 - [`trunc`](#math-trunc)`(x : double) : double | error`
 - [`PI`](#math-pi)` : double`
 - [`E`](#math-e)` : double`
-- [`EPSILON`)(#math-epsilon)` : double`
+- [`EPSILON`](#math-epsilon)` : double`
 
 ### math-abs
 The `abs` function returns the absolute value of the input parameter.  Negative numbers become positive and positive numbers are unchanged.
@@ -652,6 +652,12 @@ print(math.abs(-4)); // 4
 ### math-exp
 ### math-floor
 ### math-is-equal
+The `isEqual` function compares two values for equality (within specified delta).
+
+```js
+print(math.isEqual(3.0/9.0, 0.3333, 0.0001)); // true
+```
+
 ### math-log
 ### math-max
 The `max` function returns the larger of the two parameters.
