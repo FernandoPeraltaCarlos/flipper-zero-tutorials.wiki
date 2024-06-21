@@ -23,14 +23,15 @@ The most common JavaScript pattern seems to be:
 - Wait for USB drive to be ejected
 - Stop USB drive
 
-The most common request seems to be:
-- badusb.print and badusb.println only support US keyboard layout.  If you have a different layout, likely badusb scripts will have invalid characters, like `"` and `|` will get replaced by different symbols.  altPrint and altPrintln may be able to avoid some of these issues; however windows like PowerShell often require that `NumLock` is turned on (or else they ignore the input).  Other windows like Notepad will accept the alt codes regardless of the `NumLock` state.  To successfully type in PowerShell you would have to do a `badusb.press("NUMLOCK"); altPrint(str); badusb.press("NUMLOCK"); altPrint(str); badusb.press("ENTER");` to ensure that the content was typed.
-
 ## Globals
-As of 4/20/2024 the supported modules are as follows:
+As of 6/21/2024 the supported modules are as follows:
 |Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
 |-|-|-|-|-|-|-|
 |[console](#globals-console)|Console object for logging||||||
+|[log](#globals-log)|Debugger log an info||||||
+|[warn](#globals-warn)|Debugger log a warning||||||
+|[error](#globals-error)|Debugger log an error||||||
+|[debug](#globals-debug)|Debugger log a debug message||||||
 |[delay](#globals-delay)|Waits num milliseconds||||||
 |[ffi_address](#globals-ffi-address)|Foreign Function Interface (FFI) address||||||
 |[parse_int](#globals-parse-int)|String to number|not implemented|||||
@@ -44,6 +45,10 @@ As of 4/20/2024 the supported modules are as follows:
 |[__dirpath](#globals-dirpath)|Path of script directory|not implemented|||||
 
 ### globals-console
+### globals-log
+### globals-warn
+### globals-error
+### globals-debug
 ### globals-delay
 The `delay` function delays for the specified number of milliseconds before continuing to the next statement.
 
@@ -139,7 +144,7 @@ print(otherFile);
 ```
 
 ## Supported Modules
-As of 4/20/2024 the supported modules are as follows:
+As of 6/21/2024 the supported modules are as follows:
 |Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
 |-|-|-|-|-|-|-|
 |[badusb](#badusb)|Send keystrokes as hid|missing: [quit](#badusb-quit), [altPrint](#badusb-alt-print), [altPrintln](#badusb-alt-println), [num0-num9](#badusb-keys)||||missing: layout_path parameter in [setup](#badusb-setup)|
@@ -148,15 +153,15 @@ As of 4/20/2024 the supported modules are as follows:
 |[flipper](#flipper)|Device info||||||
 |[gpio](#gpio)|Input/Output hardware pins|not implemented|||||
 |[keyboard](#keyboard)|Text and Byte input|not implemented||missing feature: add_illegal_symbols|missing feature: add_illegal_symbols|missing feature: add_illegal_symbols|
-|[math](#math)|Math functions|not implemented|||||
+|[math](#math)|Math functions||||||
 |[notification](#notification)|LED sequences||||||
 |[serial](#serial)|Serial port|missing: end, readAny|||||
 |[storage](#storage)|Flipper SD Card files|not implemented||not implemented||missing: [append](#storage-append), [copy](#storage-copy), [move](#storage-move), [mkdir](#storage-mkdir)|
 |[subghz](#subghz)|Sub-GHz Radio|not implemented|||||
-|[submenu](#submenu)|Submenu|not implemented|||||
-|[textbox](#textbox)|Textbox|not implemented|||||
+|[submenu](#submenu)|Submenu||||||
+|[textbox](#textbox)|Textbox||||||
 |[usbdisk](#usbdisk)|USB disk images|not implemented|||||
-|[vgm](#vgm)|Video Game Module sensor|not implemented||not implemented||not implemented|
+|[vgm](#vgm)|Video Game Module sensor|not implemented||||not implemented|
 |[widget](#widget)|UI drawing|not implemented||missing: [addIcon](#widget-add-icon)|missing: [addIcon](#widget-add-icon)|missing: [addIcon](#widget-add-icon)|
 
 
