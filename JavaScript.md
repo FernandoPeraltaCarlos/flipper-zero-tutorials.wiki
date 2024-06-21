@@ -14,7 +14,7 @@ The most common JavaScript pattern seems to be:
 - Runs the following badusb script (which starts executing after the entire script is entered): 
   - tell user to close window when window closes
   - sleep 10 seconds
-  - figure out "Flipper Mass Storage" drive
+  - find "Flipper Mass Storage" drive
   - run commands (sometimes from USB drive, sometimes locally)
   - copy output to USB drive
   - delete MRU and history
