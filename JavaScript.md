@@ -192,9 +192,35 @@ print (isNaN(n)); // true
 let n2 = NaN;
 print (isNaN(n2)); // true
 
+function calc(a,b) {
+ if (a===b) { // Always use === instead of ==
+  return (a*b)+20;
+ }
+ if (a!==b) { // Always use !== instead of !=
+  return (a*b)+10;
+ }
+}
+
+print (calc(3,3)); // 29
+print (calc(2,3)); // 16
+
+// Example of calling native API calls...
+// Not great, because we might not call release() if user aborts scripts.
+let acquire = ffi("int furi_hal_speaker_acquire(int)");
+let start = ffi("void furi_hal_speaker_start(float, float)");
+let stop = ffi("void furi_hal_speaker_stop()");
+let release = ffi("void furi_hal_speaker_release()");
+let speaker = acquire(1000);
+if (speaker) {
+  start(1000,1.0);
+  delay(100);
+  stop();
+  release();
+}
+
 die("Crashing"); // Exits with error message.
 
-// What about: ffi, ffi_cb_free, mkstr, getMJS, s2o
+// What about: ffi_cb_free, mkstr, getMJS, s2o
 ```
 
 ## Supported Modules
