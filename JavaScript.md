@@ -6,8 +6,47 @@ This page is comparing the `dev` branch of the various firmware, since that is w
 
 Just like JavaScript in the browser, Flipper JS has different levels of support depending on which firmware you are running on.  😭  The implemented modules vary by firmware, so check your firmware's applications/system/js_app/modules folder to see what features are supported.
 
-## Common Script Usage
+## Capabilities
+### Supported
+It depends on your firmware, but this is the current list of capabilities that JavaScript on the Flipper supports:
+- BadUSB keyboard support, including different keyboard layouts.
+- BLE Beacon support.
+- Read and write to files on the Flipper.
+- Read and write to serial port (TX/RX or C1/C0 pins).
+- Transmit a Sub-GHz file.
+- See if a Sub-GHz frequency has strong signal on it.
+- Expose a virtual USB drive.
+- GPIO for digital input/output.
+- GPIO for analog input.
+- Dialog to pick a file.
+- Dialog with Left/Right/Center choices.
+- Menu with items to pick.
+- On-screen keyboard for text or hex input.
+- Dynamic textbox (update text contents while app still running).
+- Get the pitch, roll and yaw of the Video Game Module (VGM)
+- Widget support for rending more complex screens.
+- Success/Error notifications.
+- Math functions.
+- Get the battery level of the Flipper.
+- Get the name of the Flipper.
+- Conditional logic, Loops, Number to String, String to Number.
 
+### Not supported
+Here are some examples of features JavaScript on the Flipper cannot currently do.  In some cases, it may be possible to extend the firmware with additional support or to write an FFI (Foreign Function Interface) code that provides access to the needed APIs.  If you have ideas of features you would like supported, please [reach out on my Discord server](https://discord.gg/k7WX7Be3Vy).
+- Play tones or vibrate
+- Advanced protocols (SPI, I2C, etc.)
+- Read/Capture Sub-GHz signal (JavaScript can send Sub-GHz)
+- Anything with RFID signals
+- Anything NFC signals
+- Anything with IR signals
+- Anything with iButton signals
+- Anything with U2F
+- Render advanced UI screens
+- d-pad input callbacks
+- Precision timer
+- Callbacks
+
+## Common Script Usage
 The most common JavaScript pattern seems to be:
 - Use badusb to connect the keyboard to computer
 - Press `Windows`+`R` and type powershell
