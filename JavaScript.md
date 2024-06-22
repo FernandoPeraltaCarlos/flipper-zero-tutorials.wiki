@@ -144,6 +144,59 @@ let otherFile = __dirpath + "/demo.img"; // path to another file in the same fol
 print(otherFile);
 ```
 
+## MJS Internals
+There are some other concepts that are part of the MJS library, which all firmware seem to include without editing?
+
+```
+// There is a global called 'global'.
+global.abc = 123;
+print("global.abc =", global.abc); // prints "global.abc = 123"
+
+// Unsigned and Signed arrays of various sizes:
+// Uint8Array, Int8Array, Uint16Array, Int16Array, Uint32Array, Int32Array.
+// NOTE: You will get TYPE_ERROR for out of bounds!
+let b1 = Uint16Array(6); // 6 elements
+b1[0] = 1;
+b1[1] = 200;
+b1[2] = 2000;
+b1[3] = 42000;
+b1[4] = 4000;
+b1[5] = 1000;
+let b2 = Int16Array(b1.buffer); // Create using the ArrayBuffer.
+print(b1[1],b2[1]);
+print(b1.buffer.byteLength); // 12 bytes
+print(b1.length); // 6 elements
+let b3 = b1.buffer.slice(2,4); // The buffer is Bytes! [start index, stop index = not inclusive)
+let b4 = Uint16Array(b3);
+print(b4[0]); // 200
+let data = [1,13,45,66];
+data[2] = data[2] - 3;
+let b5 = Int8Array(data);
+data[2] = 55;
+data = data.splice(0,2); // elements 0 and 1 only.
+print(data.length, b5[2]); // 2 42
+
+print("12345".slice(2,4)); // "34"
+print("531234543215415412".indexOf("54", 7)); // 11
+let c1 = "123ABC".charCodeAt(3);
+let c2 = chr(c1);
+print (c1, c2); // 65 A
+
+let x = Object.create({y:42});
+x.z = 10;
+print (x.y, x.z); // 42 10
+
+let n = 42/0;
+print (n);
+print (isNaN(n)); // true
+let n2 = NaN;
+print (isNaN(n2)); // true
+
+die("Crashing"); // Exits with error message.
+
+// What about: ffi, ffi_cb_free, mkstr, getMJS, s2o
+```
+
 ## Supported Modules
 As of 6/21/2024 the supported modules are as follows:
 |Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
