@@ -8,7 +8,7 @@ Just like JavaScript in the browser, Flipper JS has different levels of support 
 
 ## Capabilities
 ### Supported
-It depends on your firmware, but this is the current list of capabilities that JavaScript on the Flipper supports:
+It depends on your firmware, but this is the current list of capabilities that JavaScript on the Flipper supports: (as of 6/22/2024)
 - BadUSB keyboard support, including different keyboard layouts.
 - BLE Beacon support.
 - Read and write to files on the Flipper.
