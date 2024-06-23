@@ -230,6 +230,8 @@ print (n);
 print (isNaN(n)); // true
 let n2 = NaN;
 print (isNaN(n2)); // true
+print (typeof n); // prints the text: 'number'
+// NOTE: (typeof foo) "gives [foo] in not defined error".
 
 function calc(a,b) {
  if (a===b) { // Always use === instead of ==
